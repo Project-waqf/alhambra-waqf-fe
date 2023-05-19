@@ -3,16 +3,17 @@ import { Progress } from "antd";
 import { Link } from "react-router-dom";
 import { CardSimples } from "./Styled";
 import "../Cards/Card.scss";
-import CustomButton from "../Button";
+import Button from "../Button";
 import Typography from "../Typography/Typography";
 import format from "../../helpers/formatRupiah";
 const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_wakaf }) => {
+  const resultPercent = Math.round((collected / fundTarget) * 100);
   return (
     <CardSimples
       className="capitalize shadow-custom "
       bg="white"
       height="auto"
-      width="23rem"
+      width="auto"
       br="12px"
     >
       <img
@@ -45,13 +46,13 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
       <div className="pt-3">
         <div className="flex justify-between">
           <Typography color="primary-90" type="normal" variant="body3">
-            {collected}
+            {format(collected, { withDashPostfix: false })}
           </Typography>
           <Typography color="text01" type="normal" variant="body3">
             {format(fundTarget)}
           </Typography>
         </div>
-        <Progress percent={30} strokeColor={"#3862A5"} showInfo={false} />
+        <Progress percent={resultPercent} strokeColor={"#3862A5"} showInfo={false} />
         <div className="flex justify-between">
           <Typography color="neutral-90" type="normal" variant="body3">
             Terkumpul
@@ -63,7 +64,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
       </div>
       <div className="flex justify-center pt-5">
         <Link to={`/kategori-wakaf/${id_wakaf}`} preventScrollReset={true}>
-          <CustomButton label="Wakaf Sekarang" color="Primary" />
+          <Button label="Wakaf Sekarang" color="orange" size="normal" />
         </Link>
       </div>
     </CardSimples>
