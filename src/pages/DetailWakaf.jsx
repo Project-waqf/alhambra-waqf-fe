@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useState } from "react";
 import { CardSimples } from "../components/Cards/Styled/index";
 import { Progress } from "antd";
 import { useWakaf } from "../api/wakaf";
@@ -10,19 +10,23 @@ import Typography from "../components/Typography/Typography";
 import CardWakaf from "../components/Cards/CardWakaf";
 import logoAlhambra from "../assets/logoAlhambra.png";
 import iconProfile from "../assets/svg/ic-profil.svg";
-import CustomButton from "../components/Button";
+import Button from "../components/Button";
 import "../styles/detailWakaf.scss";
+import format from "../helpers/formatRupiah";
+import ModalPayment from "../components/Modal";
 const DetailWakaf = () => {
   let { id_wakaf } = useParams();
+  const [showModal, setShowModal] = useState(false);
   const { wakaf, wakafErrorLoading } = useWakaf();
-  const { data: wakadById, error } = useWakafById(id_wakaf);
-
+  const { data: wakafById, error } = useWakafById(id_wakaf);
+  console.log(wakafById);
+  const resultPercent = Math.round((wakafById?.collected / wakafById?.fund_target) * 100);
   return (
     <>
       <div className="w-full">
         <img
           src={
-            wakadById?.picture ||
+            wakafById?.picture ||
             "https://images.pexels.com/photos/8148443/pexels-photo-8148443.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
           }
           alt="wakaf"
@@ -45,7 +49,7 @@ const DetailWakaf = () => {
                 color="navy"
                 variant="body1"
               >
-                {wakadById?.title}
+                {wakafById?.title}
               </Typography>
               <Typography variant="body2" color="text02" type="normal" className=" text-justify">
                 Warga Palestina, Sheraze Aliya Gaza membagikan video progress pembangunan masjid
@@ -54,7 +58,7 @@ const DetailWakaf = () => {
                 memasuki tahap akhir.
                 <br />
                 <br />
-                {wakadById?.detail}
+                {wakafById?.detail}
                 Warga Palestina, Sheraze Aliya Gaza membagikan video progress pembangunan masjid
                 tersebut lewat video yang diunggah di akun Instagramnya, @sheraze_aliya_gaza. Di
                 video tersebut, terlihat bahwa progres pembangunan Masjid Syaikh Ajlin sudah
@@ -75,7 +79,7 @@ const DetailWakaf = () => {
               <Typography color="text03" variant="body3" type="normal">
                 Kategori{" "}
                 <span className="text-sm text-btnColor font-semibold capitalize">
-                  {wakadById?.category}
+                  {wakafById?.category}
                 </span>
               </Typography>
               <div className="flex justify-between pt-6">
@@ -89,21 +93,27 @@ const DetailWakaf = () => {
               </div>
               <div className="flex justify-between pt-2">
                 <Typography color="primary-90" type="semibold" variant="body1">
-                  Rp.{wakadById?.fund_target}
+                  {format(wakafById?.collected)}
                 </Typography>
 
                 <Typography color="primary-90" type="semibold" variant="body1">
-                  {wakadById?.collected}
+                  {format(wakafById?.fund_target)}
                 </Typography>
               </div>
-              <Progress percent={30} strokeColor={"#3862A5"} showInfo={false} />
+              <Progress percent={resultPercent} strokeColor={"#3862A5"} showInfo={true} />
               <div className="flex justify-end pt-2">
                 <Typography color="text03" type="normal" variant="btnXS">
-                  {wakadById?.due_date} Hari lagi
+                  {wakafById?.due_date} Hari lagi
                 </Typography>
               </div>
               <div className="flex justify-center pt-6">
-                <CustomButton color="Primary" label="Wakaf Sekarang" className="w-12" />
+                <Button
+                  color="orange"
+                  size="normal"
+                  label="Wakaf Sekarang"
+                  className="w-12"
+                  onClick={() => setShowModal(true)}
+                />
               </div>
               <div className="social_button">
                 <div className="btn_logo bg-whatsapp">
@@ -135,7 +145,7 @@ const DetailWakaf = () => {
                     Penggalangan Wakaf Dimulai
                   </Typography>
                   <Typography color="text01" type="medium" variant="body2" className="pt-1">
-                    20 Januari 2021
+                    {wakafById?.created_at}
                   </Typography>
                 </div>
               </div>
@@ -152,6 +162,7 @@ const DetailWakaf = () => {
                 Doa dari Donatur
               </Typography>
               <div className="overflow-scroll">
+                {/* {wakafById.donors?.map((item) => { */}
                 <div className="flex gap-x-4 pt-4">
                   <img src={iconProfile} alt="icon-profile" className="w-10 h-10" />
                   <div>
@@ -166,6 +177,7 @@ const DetailWakaf = () => {
                     </Typography>
                   </div>
                 </div>
+                {/* })} */}
                 <hr className="my-3 border-t-0 bg-neutral-60 opacity-50 dark:opacity-50" />
               </div>
             </CardSimples>
@@ -195,6 +207,11 @@ const DetailWakaf = () => {
             ))}
           </div>
         </section>
+        <ModalPayment
+          isModalOpen={showModal}
+          handleCancel={() => setShowModal(false)}
+          handleOk={() => setShowModal(false)}
+        />
       </div>
     </>
   );
