@@ -1,12 +1,22 @@
-import React from "react";
+import React, { useState } from "react";
 import { CarouselBerita } from "../components/Carousel/CarouselBerita";
 import CardBeritaWakaf from "../components/Cards/CardBeritaWakaf";
 import { PaginationCard } from "../components/Pagination/Pagination";
-import useBerita from "../api/berita";
+import useNews from "../api/berita";
+import { Pagination } from "antd";
 
 const BeritaWakaf = () => {
-  const { berita, beritaErrorLoading } = useBerita();
-
+  const [pageIndex, setPageIndex] = useState(0);
+  const { news, beritaLoading } = useNews(pageIndex, status);
+  const itemRender = (_, type, originalElement) => {
+    if (type === "prev") {
+      return <a>Previous</a>;
+    }
+    if (type === "next") {
+      return <a>Next</a>;
+    }
+    return originalElement;
+  };
   return (
     <>
       <div className="container pb-[8rem]">
@@ -14,9 +24,8 @@ const BeritaWakaf = () => {
           <CarouselBerita />
         </section>
         <section className="space-y-9">
-          {berita?.map((item) => (
+          {news?.map((item) => (
             <CardBeritaWakaf
-              key={item.id_news}
               id_news={item.id_news}
               title={item.title}
               body={item.body}
@@ -26,7 +35,13 @@ const BeritaWakaf = () => {
           ))}
         </section>
         <div className="pt-14 flex justify-end">
-          <PaginationCard />
+          <Pagination
+            total={news?.total_data}
+            itemRender={itemRender}
+            showTitle={false}
+            showSizeChanger={false}
+            disabled={false}
+          />
         </div>
       </div>
     </>

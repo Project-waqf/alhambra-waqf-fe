@@ -1,35 +1,15 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React from "react";
 import Typography from "../components/Typography/Typography";
 import { CardDisplayBerita } from "../components/Cards/CardDisplayBerita";
-import useBeritaSingleById from "../api/beritaSingleById";
-import useBerita from "../api/berita";
-import { apiRequest } from "../api/apiRequest";
+import useNewsSingleById from "../api/beritaSingleById";
+import useNews from "../api/berita";
 import { useParams } from "react-router-dom";
-import { HOST } from "../strings";
 
 export default function DetailBerita() {
-  const URL = HOST + "/news/";
-  const params = useParams();
-  const [detailBerita, setDetailBerita] = useState([]);
-  const { berita, beritaErrorLoading } = useBerita();
-  // const { data: beritaSingle, loading: beritaSingleLoading } = useBeritaSingleById(currentId);
-
-  useEffect(() => {
-    getDetailBerita();
-  }, []);
-  const getDetailBerita = () => {
-    const { id_news } = params;
-    apiRequest(URL + `${id_news}`, "get")
-      .then((res) => {
-        const results = res.data;
-        setDetailBerita(results);
-        console.log(results);
-      })
-      .catch((err) => {
-        console.error(err);
-      });
-  };
-
+  let { id_news } = useParams();
+  const { news, beritaLoading } = useNews();
+  const { data: newsById, loading: newsLoading } = useNewsSingleById(id_news);
+  console.log(newsById);
   return (
     <div className="container pt-[8rem] pb-[5rem]">
       <div className="w-full">
@@ -42,7 +22,7 @@ export default function DetailBerita() {
 
       <article className="pt-6">
         <Typography variant="h3" type="medium" color="navy">
-          {detailBerita.title}
+          {newsById?.title}
         </Typography>
         <div className="flex gap-3 pt-6">
           <Typography type="normal" variant="body3" color="neutral-80">
@@ -52,7 +32,7 @@ export default function DetailBerita() {
             |
           </Typography>
           <Typography type="normal" variant="body3" color="neutral-80">
-            {detailBerita?.created_at}
+            {newsById?.created_at}
           </Typography>
         </div>
         <div className="pt-6 text-justify">
@@ -65,7 +45,7 @@ export default function DetailBerita() {
             merancangnya.
           </Typography>
           <Typography variant="body2" color="text02" type="normal" className="my-3 ">
-            {detailBerita?.body}
+            {newsById?.body}
           </Typography>
           <Typography variant="body2" color="text02" type="normal" className="my-3">
             Keberadaan Masjid Syaikh Ajlin merupakan hal yang sangat berharga bagi warga Gaza
@@ -90,7 +70,7 @@ export default function DetailBerita() {
           Berita Lainnya
         </Typography>
         <div className="pt-6 grid grid-cols-3 gap-8">
-          {berita?.slice(0, 3).map((item) => (
+          {news?.slice(0, 3).map((item) => (
             <CardDisplayBerita
               key={item.id_news}
               id={item.id_news}
