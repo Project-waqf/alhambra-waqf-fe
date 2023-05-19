@@ -5,18 +5,18 @@ import { HOST } from "../strings/index";
 const URL = HOST + "/news";
 const fetcher = async (url) => axios.get(URL).then((res) => res.data);
 
-export const useBerita = () => {
+export const useNews = (pageIndex, status) => {
   const {
-    data: berita,
+    data: news,
     mutate,
     error: beritaErrorLoading,
-  } = useSWR(URL, fetcher, { use: [immutable] });
-  const beritaLoading = !berita && !beritaErrorLoading;
+  } = useSWR(HOST + `/news?status=${status}&page=${pageIndex}`, fetcher, { use: [immutable] });
+  const beritaLoading = !news && !beritaErrorLoading;
   return {
     beritaLoading,
     beritaErrorLoading,
-    berita: berita?.data,
+    news: news?.data,
     mutate,
   };
 };
-export default useBerita;
+export default useNews;

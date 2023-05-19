@@ -1,23 +1,6 @@
-// import axios from "axios";
-// import useSWR from "swr";
-// import { HOST } from "../strings/index";
-// const URL = HOST + "/news";
-// const fetcher = async (id_news) => id_news && (await axios.get(URL + id_news)).data;
-
-// export const useBeritaSingleById = (id_news) => {
-//   const { data, mutate, error: beritaSingleErrorLoading } = useSWR([URL, id_news], fetcher);
-
-//   const payload = data?.values;
-
-//   return {
-//     beritaSingleErrorLoading,
-//     data: payload,
-//     mutate,
-//   };
-// };
-// export default useBeritaSingleById;
 import useSWR from "swr";
 import axios from "axios";
+import { useMemo } from "react";
 
 export const useBeritaSingleById = (id_news) => {
   const { data, mutate, error } = useSWR(
@@ -30,7 +13,7 @@ export const useBeritaSingleById = (id_news) => {
   return {
     loading,
     error,
-    data,
+    data: data?.data,
     mutate,
   };
 };
