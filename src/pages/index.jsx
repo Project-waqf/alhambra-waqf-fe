@@ -10,16 +10,16 @@ import { Link } from "react-router-dom";
 import CardBeritaHome from "../components/Cards/CardBeritaHome";
 import CardCategory from "../components/Cards/CardCategory";
 import CardWakaf from "../components/Cards/CardWakaf";
-import CustomButton from "../components/Button";
+import Button from "../components/Button";
 import Player from "../components/VideoPlayer/Player";
 import Typography from "../components/Typography/Typography";
 import { useWakaf } from "../api/wakaf";
 import useBerita from "../api/berita";
 import CardIcon from "../components/Cards/CardIcon";
-import { CarouselGambar } from "../components/Carousel/Carousel";
 import { MitraWakaf } from "../components/Carousel/MitraWakaf";
 import useSummary from "../api/summary";
-
+import format from "../helpers/formatRupiah";
+import hero from "../assets/Hero.png";
 const Home = () => {
   const { wakaf, wakafErrorLoading } = useWakaf();
   const { berita, beritaErrorLoading } = useBerita();
@@ -38,11 +38,11 @@ const Home = () => {
                 memberikan perasaan suka cita. ayo berwakaf bersama kami
               </Typography>
               <Link to={"/kategori-wakaf"}>
-                <CustomButton color="Primary" label="Mulai Berwakaf" />
+                <Button color="orange" label="Mulai Berwakaf" size="normal" />
               </Link>
             </div>
             <div className="md:w-[45%] pl-4 ">
-              <CarouselGambar />
+              <img src={hero} alt="hero" className="w-full" />
             </div>
           </div>
         </div>
@@ -52,10 +52,10 @@ const Home = () => {
           <div className="md:flex ">
             <div className="md:w-[58%] flex ">
               <div className="grid grid-cols-2 gap-6 md:gap-8">
-                <CardCategory text="Wakaf Pendidikan" icon={education} />
-                <CardCategory text="Wakaf Bangunan" icon={building} />
-                <CardCategory text="Wakaf Kesehatan" icon={health} />
-                <CardCategory text="Wakaf Umum" icon={ribbon} />
+                <CardCategory title="Wakaf Pendidikan" icon={education} />
+                <CardCategory title="Wakaf Bangunan" icon={building} />
+                <CardCategory title="Wakaf Kesehatan" icon={health} />
+                <CardCategory title="Wakaf Umum" icon={ribbon} />
               </div>
             </div>
             <div className="md:w-[42%] ">
@@ -64,10 +64,13 @@ const Home = () => {
                 <Typography className="pt-9" variant="h2" color="primary-90" type="bold">
                   Beberapa Program Wakaf kami untuk anda
                 </Typography>
-                <Typography className="pt-8 md:pt-10" variant="body3" color="neutral-90">
+                <Typography className="py-8 md:pt-10 " variant="body3" color="neutral-90">
                   Kami memiliki beberapa kategori wakaf yang memambantu anda untuk menyalurkan wakaf
                   anda
                 </Typography>
+                <Link to={"/kategori-wakaf"}>
+                  <Button label="Lihat Program Lainnya" color="orange" size="normal" />
+                </Link>
               </div>
             </div>
           </div>
@@ -80,7 +83,7 @@ const Home = () => {
               Ayo Mulai Berwakaf
             </Typography>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-y-7">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
             {wakaf?.slice(0, 3).map((item) => (
               <CardWakaf
                 key={item.id}
@@ -111,7 +114,7 @@ const Home = () => {
       </section>
       <section className="bg-whiteBg ">
         <div className="container">
-          <div className="text-center pbs-9">
+          <div className="text-center pb-9">
             <Typography variant="h3" color="navy" type="bold">
               Berita Wakaf
             </Typography>
@@ -140,7 +143,7 @@ const Home = () => {
       </section>
       <section className="container flex py-[6rem] items-center justify-evenly">
         <CardIcon icon={jmlProgram} text="Jumlah Program" jumlah={summaryWakaf?.total_program} />
-        <CardIcon icon={totalwakaf} text="Total Wakaf" jumlah={`Rp.${summaryWakaf?.total_wakaf}`} />
+        <CardIcon icon={totalwakaf} text="Total Wakaf" jumlah={format(summaryWakaf?.total_wakaf)} />
         <CardIcon icon={investing} text="Jumlah Wakif" jumlah={summaryWakaf?.total_wakif} />
       </section>
 
