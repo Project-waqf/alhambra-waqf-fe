@@ -1,25 +1,37 @@
 import React from "react";
-
-const CustomButton = ({ id, label, onClick, color, disabled }) => {
-  const btn_color = {
-    Primary: "bg-btnColor py-2 px-4 md:py-2 md:px-6 lg:py-3 lg:px-6 ",
-    Biru: "bg-task py-1 px-3 md:py-2 md:px-4 text-primary-90 text-[8px] md:text-[10px]",
-  };
-  const colorClassname = btn_color[color || "Primary"];
-
+import clsx from "clsx";
+const Button = ({ id, label, onClick, onSubmit, color, size, disabled, type }) => {
   return (
     <button
-      className={
-        ` text-white rounded-[8px] font-normal text-sm border-none cursor-pointer
-       ` + colorClassname
-      }
+      type={type}
+      disabled={disabled}
+      className={clsx(
+        `rounded-[8px] font-normal text-sm cursor-pointer ${
+          disabled ? "cursor-not-allowed" : "cursor-pointer"
+        }`,
+        {
+          "bg-btnColor border-none text-whiteBg hover:text-whiteBg hover:border-btnColor hover:bg-btnHover disabled:bg-disable ":
+            color === "orange",
+          "border border-btnColor outline-none bg-white text-btnColor": color === "orangeBorder",
+          "border-none bg-white text-btnColor": color === "whiteOrange",
+          "border-primary-100 bg-white text-primary-100": color === "primaryBorder",
+        },
+        {
+          "w-full py-3 px-4": size === "full",
+          "w-fit py-3 px-4": size === "fit",
+          "w-96 py-3 px-4": size === "large",
+          "w-80 py-3 px-4": size === "semiLarge",
+          "w-[230px] py-3": size === "normal",
+          "w-40 py-3 px-4": size === "base",
+        },
+      )}
       id={id}
       onClick={onClick}
-      disabled={disabled}
+      onSubmit={onSubmit}
     >
       {label}
     </button>
   );
 };
 
-export default CustomButton;
+export default Button;
