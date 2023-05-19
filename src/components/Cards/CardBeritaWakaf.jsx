@@ -2,7 +2,7 @@ import React from "react";
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { Link, useParams } from "react-router-dom";
 import Typography from "../Typography/Typography";
-const CardBeritaWakaf = ({ key, title, body, picture, updated_at, id_news }) => {
+const CardBeritaWakaf = ({ title, body, picture, updated_at, id_news }) => {
   return (
     <div className="flex">
       <div className="w-[40%]">
@@ -10,8 +10,8 @@ const CardBeritaWakaf = ({ key, title, body, picture, updated_at, id_news }) => 
       </div>
       <div className="pl-9 w-[60%] flex flex-col justify-between">
         <div>
-          <Link to={`/berita-wakaf/${id_news}`} className="no-underline">
-            <Typography className="pb-1" color="navy" type="medium" variant="h3">
+          <Link to={`/berita-wakaf/${id_news}`} className="no-underline decoration-transparent">
+            <Typography className="pb-1" color="text01" type="medium" variant="h3">
               {title}
             </Typography>
           </Link>

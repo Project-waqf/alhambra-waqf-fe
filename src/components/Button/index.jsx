@@ -1,3 +1,3 @@
-import CustomButton from "./CustomButton";
+import Button from "./CustomButton";
 
-export default CustomButton;
+export default Button;
