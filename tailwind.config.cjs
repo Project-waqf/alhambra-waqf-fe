@@ -24,6 +24,7 @@ module.exports = {
         subText: "#3F4753",
         btnColor: "#F98D3E",
         btnHover: "#BB9171",
+        btnDisabled: "#C9C9C9",
         whiteBg: "#FBFBFB",
         twitter: "#54ACEE",
         facebook: "#4C76BE",
