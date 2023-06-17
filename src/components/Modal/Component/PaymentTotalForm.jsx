@@ -1,5 +1,5 @@
 import Typography from "../../Typography/Typography";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Progress } from "antd";
 import { Radio, Row } from "antd";
 import { useWakafById } from "../../../api/wakafSingle";
@@ -7,7 +7,13 @@ import { useParams } from "react-router-dom";
 import format from "../../../helpers/formatRupiah";
 import "../Modal.scss";
 
-export const PaymentTotalForm = ({ onChangeBtn, valueWakaf, updateFields }) => {
+export const PaymentTotalForm = ({
+  inputRef,
+  onChangeBtn,
+  valueWakaf,
+  onChangeValueWakaf,
+  register,
+}) => {
   let { id_wakaf } = useParams();
   const { data: wakadById, error } = useWakafById(id_wakaf);
 
@@ -45,6 +51,10 @@ export const PaymentTotalForm = ({ onChangeBtn, valueWakaf, updateFields }) => {
       value: wakadById?.fund_target - wakadById?.collected,
     },
   ];
+  const resultPercent = Math.round((valueWakaf / wakadById?.fund_target) * 100);
+
+  const resultValue = wakadById?.collected + valueWakaf;
+  console.log(valueWakaf);
   return (
     <>
       <div className="flex flex-row">
@@ -69,13 +79,13 @@ export const PaymentTotalForm = ({ onChangeBtn, valueWakaf, updateFields }) => {
         </div>
         <div className="between">
           <Typography color="primary-90" type="medium" variant="body2">
-            {format(wakadById?.collected)}
+            {format(resultValue)}
           </Typography>
           <Typography color="text01" type="medium" variant="body2">
             {format(wakadById?.fund_target)}
           </Typography>
         </div>
-        <Progress percent={0} strokeColor={"#3862A5"} showInfo={false} />
+        <Progress percent={resultPercent} strokeColor={"#3862A5"} showInfo={false} />
         <Typography className="flex justify-end">{wakadById?.due_date} Hari lagi</Typography>
       </div>
       <div className="pt-1">
@@ -95,12 +105,14 @@ export const PaymentTotalForm = ({ onChangeBtn, valueWakaf, updateFields }) => {
       </div>
       <div className="pt-4">
         <input
-          onChange={(e) => updateFields({ valueWakaf: e.target.value })}
+          ref={inputRef}
+          onChange={onChangeValueWakaf}
           value={format(valueWakaf)}
           placeholder="Rp."
           className="input-pembayaran w-full"
           id="input-pembayaran"
-          // type="number"
+          type="text"
+          // {...register("valueWakaf", { required: true })}
         />
         <Typography color="primary-90" variant="normal" type="body1" className="italic">
           Minimal wakaf Rp 5.000
