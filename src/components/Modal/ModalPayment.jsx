@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Modal } from "antd";
 import { PaymentTotalForm } from "./Component/PaymentTotalForm";
 import { UserForm } from "./Component/UserForm";
@@ -9,8 +9,8 @@ import { useParams } from "react-router-dom";
 import { apiRequest } from "../../api/apiRequest";
 import { HOST, CLIENT_KEY } from "../../strings";
 import { useWakafById } from "../../api/wakafSingle";
-import { userSchemaForm } from "../../schema/userFormSchema";
-import { yupResolver } from "@hookform/resolvers/yup";
+import format from "../../helpers/formatRupiah";
+
 import Button from "../Button";
 import "./Modal.scss";
 const INITIAL_DATA = {
@@ -24,9 +24,25 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   const [data, setData] = useState(INITIAL_DATA);
   const [token, setToken] = useState("");
   const [valueWakaf, setValueWakaf] = useState(5000);
-  const titleModal = ["", "Lengkapi Data Berikut", "Detail Pembayaran"];
   const [loading, setLoading] = useState(false);
   const { data: wakadById, error } = useWakafById(id_wakaf);
+  const methods = useForm();
+  const titleModal = ["", "Lengkapi Data Berikut", "Detail Pembayaran"];
+  const inputRef = useRef(null);
+  const {
+    handleSubmit,
+    register,
+    watch,
+    setValue,
+    formState: { errors },
+  } = methods;
+
+  useEffect(() => {
+    if (inputRef.current) {
+      inputRef.current.value = format(valueWakaf);
+    }
+  }, [valueWakaf]);
+
   const onChangeBtn = ({ target: { value } }) => {
     setValueWakaf(value);
   };
@@ -36,11 +52,12 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
       return { ...prev, ...fields };
     });
   };
-  const updateFieldsValue = () => {
-    setValueWakaf((prev) => {
-      return { ...prev };
-    });
+  const onChangeValueWakaf = (event) => {
+    const newValue = event.target.value.replace(/[^0-9]/g, "");
+    setValueWakaf(newValue);
+    setValue("valueWakaf", newValue); // Update the form value
   };
+  const newValueWakaf = parseInt(valueWakaf);
   Window.prototype.snap = null;
   useEffect(() => {
     const snapSrcURL = "https://app.sandbox.midtrans.com/snap/snap.js";
@@ -56,15 +73,14 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
     };
   }, []);
 
-  const onCheckout = async (e) => {
+  const onCheckout = async (data) => {
     setLoading(true);
-    e.preventDefault();
     if (!isLastStep) return next();
     const body = {
       email: data.email,
       name: data.name,
       doa: data.doa,
-      gross_amount: valueWakaf,
+      gross_amount: newValueWakaf,
       id_wakaf: wakadById.id,
     };
 
@@ -94,24 +110,18 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
         console.log(err.response);
       });
   };
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm({
-    resolver: yupResolver(userSchemaForm),
-  });
+
   const { currentIndex, step, isFirstStep, back, next, isLastStep } = useMuliStepForm([
     <PaymentTotalForm
       {...data}
       onChangeBtn={onChangeBtn}
-      valueWakaf={valueWakaf}
-      updateFields={updateFieldsValue}
+      valueWakaf={newValueWakaf}
+      onChangeValueWakaf={onChangeValueWakaf}
+      inputRef={inputRef}
       register={register}
-      error={errors}
     />,
-    <UserForm {...data} updateFields={updateFields} register={register} error={errors} />,
-    <PaymentDetailForm {...data} valueWakaf={valueWakaf} wakafById={wakadById} />,
+    <UserForm {...data} updateFields={updateFields} register={register} errors={errors} />,
+    <PaymentDetailForm {...data} watch={watch} valueWakaf={newValueWakaf} wakafById={wakadById} />,
   ]);
 
   return (
@@ -134,7 +144,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
                 label={isLastStep ? "Bayar Sekarang" : "Selanjutnya"}
                 size="normal"
                 color="orange"
-                onClick={onCheckout}
+                onClick={handleSubmit(onCheckout)}
               />
             </div>
           </div>
@@ -145,7 +155,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
         onCancel={handleCancel}
         centered
       >
-        <form onSubmit={handleSubmit}>{step}</form>
+        <form onSubmit={onCheckout}>{step}</form>
       </Modal>
     </>
   );
