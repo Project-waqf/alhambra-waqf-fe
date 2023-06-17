@@ -1,3 +1,3 @@
-import { CarouselGambar } from "./Carousel";
+import { CategorySlider } from "./CategorySlider";
 import { MitraWakaf } from "./MitraWakaf";
-export default { CarouselGambar, MitraWakaf };
+export default { CategorySlider, MitraWakaf };
