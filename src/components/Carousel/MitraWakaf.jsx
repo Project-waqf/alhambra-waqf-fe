@@ -1,62 +1,50 @@
 // @ts-nocheck
 import React, { useState, useEffect } from "react";
-import { useKeenSlider } from "keen-slider/react";
-import "keen-slider/keen-slider.min.css";
-import mitraWakaf from "../../data/mitraWakaf";
-
-const animation = { duration: 50000, easing: (t) => t };
+import useMitra from "../../api/mitraWakaf";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { CardSimples } from "../Cards/Styled";
+// const animation = { duration: 50000, easing: (t) => t };
 export const MitraWakaf = () => {
-  const [isSliderLoaded, setIsSliderLoaded] = useState(false);
-  const [sliderRef, slider] = useKeenSlider({
-    initial: 0,
-    loop: true,
-    mode: "free-snap",
-    drag: false,
+  const { data: mitraWakaf } = useMitra();
 
-    slides: {
-      perView: () => {
-        let slidesPerView = Number(slider.current?.container.clientWidth / 216);
-        slidesPerView = Math.floor(slidesPerView || 0);
-        slidesPerView = Math.max(slidesPerView, 2);
-        return slidesPerView;
-      },
-      spacing: 30,
-    },
-    created: () => {
-      setIsSliderLoaded(true);
-    },
-    created(s) {
-      s.moveToIdx(5, true, animation);
-    },
-    updated(s) {
-      s.moveToIdx(s.track.details.abs + 5, true, animation);
-    },
-    animationEnded(s) {
-      s.moveToIdx(s.track.details.abs + 5, true, animation);
-    },
-  });
-
+  const settings = {
+    dots: false,
+    infinite: true,
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 2000,
+    centerPadding: "100px",
+    pauseOnHover: true,
+    arrows: false,
+  };
   return (
     <>
-      <div className="container-mitra" ref={sliderRef}>
-        <div className="innerContainer">
-          <div className="sliderContainer">
-            <div className="keen-slider" ref={sliderRef}>
-              {mitraWakaf.map((mitra, i) => (
-                <a href={mitra.link} target="_blank" rel="noopener noreferrer">
-                  <div className="keen-slider__slide slide">
-                    <img
-                      src={mitra.image}
-                      alt={"logo-mitra" + i}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
+      <Slider {...settings}>
+        {mitraWakaf?.map((item) => {
+          return (
+            <div>
+              <div
+                // bg="white"
+                // height="11rem"
+                // width="11rem"
+                // br="12px"
+                className="p-6 rounded-md h-[12rem] w-[12rem] flex items-center justify-center cursor-pointer"
+              >
+                <a href={item.link} target="_blank" rel="noopener noreferrer">
+                  <img
+                    src={item.picture}
+                    alt={item.name}
+                    className="h-[11rem] w-[11rem] object-cover"
+                  />
                 </a>
-              ))}
+              </div>
             </div>
-          </div>
-        </div>
-      </div>
+          );
+        })}
+      </Slider>
     </>
   );
 };
