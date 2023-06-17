@@ -19,7 +19,6 @@ const DetailWakaf = () => {
   const [showModal, setShowModal] = useState(false);
   const { wakaf, wakafErrorLoading } = useWakaf();
   const { data: wakafById, error } = useWakafById(id_wakaf);
-  console.log(wakafById);
   const resultPercent = Math.round((wakafById?.collected / wakafById?.fund_target) * 100);
   return (
     <>
