@@ -19,5 +19,12 @@
   height: 100%;
 }
 .shadow-custom {
-  box-shadow: 0px 0px 25px rgba(0, 0, 0, 0.25);
+  box-shadow: 0px 2px 10px rgba(53, 51, 51, 0.279);
+}
+.card-wrapper.clicked {
+  box-shadow: none;
+}
+.ant-card-body {
+  height: max-content !important;
+  // background: rebeccapurple;
 }
