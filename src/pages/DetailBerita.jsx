@@ -2,14 +2,14 @@ import React from "react";
 import Typography from "../components/Typography/Typography";
 import { CardDisplayBerita } from "../components/Cards/CardDisplayBerita";
 import useNewsSingleById from "../api/beritaSingleById";
-import useNews from "../api/berita";
+import useNews from "../api/newsPagination";
 import { useParams } from "react-router-dom";
 
 export default function DetailBerita() {
   let { id_news } = useParams();
   const { news, beritaLoading } = useNews();
   const { data: newsById, loading: newsLoading } = useNewsSingleById(id_news);
-  console.log(newsById);
+
   return (
     <div className="container pt-[8rem] pb-[5rem]">
       <div className="w-full">
