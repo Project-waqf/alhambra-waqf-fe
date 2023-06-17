@@ -1,7 +1,4 @@
-import education from "../assets/education.png";
-import building from "../assets/building.png";
-import health from "../assets/health.png";
-import ribbon from "../assets/ribbon.png";
+import React, { useMemo, useState } from "react";
 import jmlProgram from "../assets/svg/Product.svg";
 import totalwakaf from "../assets/svg/Investing.svg";
 import investing from "../assets/svg/Ecology.svg";
@@ -14,16 +11,27 @@ import Button from "../components/Button";
 import Player from "../components/VideoPlayer/Player";
 import Typography from "../components/Typography/Typography";
 import { useWakaf } from "../api/wakaf";
-import useBerita from "../api/berita";
+import useNewsSingle from "../api/news";
 import CardIcon from "../components/Cards/CardIcon";
 import { MitraWakaf } from "../components/Carousel/MitraWakaf";
 import useSummary from "../api/summary";
 import format from "../helpers/formatRupiah";
 import hero from "../assets/Hero.png";
+import Skeleton from "../components/Skeleton/Skeleton";
+import data from "../data/categories";
 const Home = () => {
   const { wakaf, wakafErrorLoading } = useWakaf();
-  const { berita, beritaErrorLoading } = useBerita();
+  const { newsSingle, newsLoading } = useNewsSingle();
   const { data: summaryWakaf } = useSummary();
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const filterItem = (category) => {
+    const selectCategory = data.find((x) => x.category === category);
+    if (selectCategory) {
+      setSelectedCategory(selectCategory.category);
+    } else {
+      setSelectedCategory(...selectedCategory, category);
+    }
+  };
   return (
     <>
       <section className="bg-whiteBg pt-[8rem] pb-[5rem] ">
@@ -52,10 +60,22 @@ const Home = () => {
           <div className="md:flex ">
             <div className="md:w-[58%] flex ">
               <div className="grid grid-cols-2 gap-6 md:gap-8">
-                <CardCategory title="Wakaf Pendidikan" icon={education} />
-                <CardCategory title="Wakaf Bangunan" icon={building} />
-                <CardCategory title="Wakaf Kesehatan" icon={health} />
-                <CardCategory title="Wakaf Umum" icon={ribbon} />
+                {data?.slice(0, 4)?.map((item, idx) => (
+                  <Link
+                    to={"/kategori-wakaf"}
+                    preventScrollReset={true}
+                    className="no-underline decoration-transparent"
+                  >
+                    <CardCategory
+                      id={item.id}
+                      title={item.title}
+                      icon={item.icon}
+                      category={item.category}
+                      key={item.id}
+                      filterItem={filterItem}
+                    />
+                  </Link>
+                ))}
               </div>
             </div>
             <div className="md:w-[42%] ">
@@ -120,16 +140,24 @@ const Home = () => {
             </Typography>
           </div>
           <div className="grid md:grid-cols-2 gap-8">
-            {berita?.slice(0, 2).map((item) => (
-              <CardBeritaHome
-                key={item.id_news}
-                id_news={item.id_news}
-                title={item.title}
-                body={item.body}
-                picture={item.picture}
-                updated_at={item.updated_at}
-              />
-            ))}
+            {newsLoading ? (
+              <div>
+                <Skeleton width={200} height={200} />
+              </div>
+            ) : (
+              newsSingle
+                ?.slice(0, 2)
+                .map((item) => (
+                  <CardBeritaHome
+                    key={item.id_news}
+                    id_news={item.id_news}
+                    title={item.title}
+                    body={item.body}
+                    picture={item.picture}
+                    updated_at={item.updated_at}
+                  />
+                ))
+            )}
           </div>
           <div className=" flex justify-center py-7">
             <Link to={"/berita-wakaf"} className="no-underline">
@@ -146,7 +174,6 @@ const Home = () => {
         <CardIcon icon={totalwakaf} text="Total Wakaf" jumlah={format(summaryWakaf?.total_wakaf)} />
         <CardIcon icon={investing} text="Jumlah Wakif" jumlah={summaryWakaf?.total_wakif} />
       </section>
-
       <section className="bg-whiteBg py-[6rem] ">
         <div className="container">
           <div className="text-center pb-9">
