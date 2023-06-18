@@ -2,21 +2,21 @@ import axios from "axios";
 import useSWR from "swr";
 import { immutable } from "swr/immutable";
 import { HOST } from "../strings/index";
-const URL = HOST + "/news";
+const URL = HOST + "/wakaf?page=1&category=&isUser=true&status=online";
 const fetcher = async (url) => axios.get(URL).then((res) => res.data);
 
-export const useBerita = () => {
+export const useWakaf = () => {
   const {
-    data: berita,
+    data: wakaf,
     mutate,
-    error: beritaErrorLoading,
+    error: wakafErrorLoading,
   } = useSWR(URL, fetcher, { use: [immutable] });
-  const beritaLoading = !berita && !beritaErrorLoading;
+  const wakafLoading = !wakaf && !wakafErrorLoading;
   return {
-    beritaLoading,
-    beritaErrorLoading,
-    berita: berita?.data,
+    wakafLoading,
+    wakafErrorLoading,
+    wakaf: wakaf?.data,
     mutate,
   };
 };
-export default useBerita;
+export default useWakaf;

@@ -1,18 +1,101 @@
 import React, { useMemo, useState } from "react";
 import CardCategory from "../components/Cards/CardCategory";
 import CardWakaf from "../components/Cards/CardWakaf";
-import { PaginationCard } from "../components/Pagination/Pagination";
 import Typography from "../components/Typography/Typography";
-import { useWakaf } from "../api/wakaf ";
 import data from "../data/categories";
+import useWakafPagination from "../api/wakafPagination";
+import { Pagination } from "antd";
+import Slider from "react-slick";
+import chevronLeft from "../assets/svg/chevronLeft.svg";
+import { Empty } from "antd";
+import "../styles/category.scss";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 const Kategori = () => {
-  const [categories, setCategories] = useState(data);
-  const { wakaf, wakafErrorLoading } = useWakaf();
-  const categoryWakaf = wakaf?.map((item) => item.category);
+  const [pageIndex, setPageIndex] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState("pembangunan");
+  const { wakafPagination, wakafPaginationLoading } = useWakafPagination(
+    pageIndex,
+    selectedCategory,
+  );
 
-  const filterCategory = useMemo(() => {
-    return data.filter((item) => item.categories === categoryWakaf);
-  });
+  const filterItem = (category) => {
+    const selectCategory = data.find((x) => x.category === category);
+    if (selectCategory) {
+      setSelectedCategory(selectCategory.category);
+    } else {
+      setSelectedCategory(...selectedCategory, category);
+    }
+  };
+
+  const itemRender = (_, type, originalElement) => {
+    if (type === "prev") {
+      return <a>Previous</a>;
+    }
+    if (type === "next") {
+      return <a>Next</a>;
+    }
+    return originalElement;
+  };
+  const onChangePage = (pageIndex) => {
+    setPageIndex(pageIndex);
+  };
+  function LeftNavButton(props) {
+    const { onClick } = props;
+    return (
+      <div className="slick-arrow absolute bottom-[6.5rem] z-10 left-[-1rem]" onClick={onClick}>
+        <img src={chevronLeft} alt="arrow_left" height={20} width={20} />
+      </div>
+    );
+  }
+  function RightNavButton(props) {
+    const { onClick } = props;
+    return (
+      <div className="slick-arrow rotate-180 absolute right-0 bottom-[6.5rem]" onClick={onClick}>
+        <img src={chevronLeft} alt="arrow_right" height={20} width={20} />
+      </div>
+    );
+    0.5;
+  }
+  const isDataEmpty = Array.isArray(wakafPagination?.data) && wakafPagination?.data;
+  const settings = {
+    dots: true,
+    infinite: false,
+    speed: 500,
+    slidesToShow: 4,
+    slidesToScroll: 4,
+    initialSlide: 0,
+    centerPadding: "100px",
+    nextArrow: <RightNavButton />,
+    prevArrow: <LeftNavButton />,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 3,
+          infinite: true,
+          dots: true,
+        },
+      },
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          initialSlide: 2,
+        },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 1,
+          slidesToScroll: 1,
+        },
+      },
+    ],
+  };
+
   return (
     <>
       <section className="pt-[8rem] pb-[5rem] ">
@@ -22,43 +105,63 @@ const Kategori = () => {
               Pilihan Kategori Wakaf
             </Typography>
           </div>
-          <div className="grid grid-cols-4  place-items-center">
-            {categories?.map((item) => (
-              <CardCategory
-                title={item.title}
-                icon={item.icon}
-                category={categories}
-                key={item.id}
-                filterCategory={filterCategory}
-              />
+          <Slider {...settings}>
+            {data?.map((item) => (
+              <div>
+                <CardCategory
+                  id={item.id}
+                  title={item.title}
+                  icon={item.icon}
+                  category={item.category}
+                  key={item.id}
+                  filterItem={filterItem}
+                  isActive={selectedCategory.includes(item.category)}
+                />
+              </div>
             ))}
-          </div>
+          </Slider>
         </div>
       </section>
       <section className="bg-[#FBFBFB] py-[4rem]">
         <div className=" container">
           <div className="md:flex pb-7 ">
-            <Typography variant="h3" type="bold" color="navy">
-              Program Wakaf Pendidikan
+            <Typography variant="h3" type="bold" color="navy" className="capitalize">
+              Program Wakaf {selectedCategory}
             </Typography>
           </div>
-          <div className="grid grid-cols-3 gap-8">
-            {wakaf?.map((item, i) => (
-              <CardWakaf
-                key={item.id}
-                id={item.id}
-                img={item.picture}
-                category={item.category}
-                collected={item.collected}
-                fundTarget={item.fund_target}
-                title={item.title}
-                due_date={item.due_date}
-              />
-            ))}
-          </div>
+          {isDataEmpty ? (
+            <div className="grid grid-cols-3 gap-8">
+              {wakafPagination?.data?.map((item) => (
+                <CardWakaf
+                  key={item.id}
+                  id_wakaf={item.id}
+                  img={item.picture}
+                  category={item.category}
+                  collected={item.collected}
+                  fundTarget={item.fund_target}
+                  title={item.title}
+                  due_date={item.due_date}
+                />
+              ))}
+            </div>
+          ) : (
+            <div>
+              <Empty description="Maaf, Kategori wakaf ini belum tersedia" />
+            </div>
+          )}
         </div>
         <div className="container pt-14 flex justify-end">
-          <PaginationCard />
+          {isDataEmpty ? (
+            <Pagination
+              total={wakafPagination?.total_online}
+              itemRender={itemRender}
+              showTitle={false}
+              showSizeChanger={false}
+              disabled={false}
+              onChange={onChangePage}
+              // defaultCurrent={1}
+            />
+          ) : null}
         </div>
       </section>
     </>

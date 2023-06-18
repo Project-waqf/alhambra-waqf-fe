@@ -76,16 +76,8 @@ export default function PembayaranWakaf() {
             </div>
           </div>
         </div>
-        <button type="primary" onClick={() => setShowModal(true)}>
-          Open Modal
-        </button>
       </div>
       <Toaster position="top-center" reverseOrder={false} />
-      <ModalPayment
-        isModalOpen={showModal}
-        handleCancel={() => setShowModal(false)}
-        handleOk={() => setShowModal(false)}
-      />
     </section>
   );
 }

@@ -5,6 +5,7 @@ import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 // import "../Header/Header.scss";
 import { HiOutlineChevronDown } from "react-icons/hi";
 import { Dropdown, message, Space } from "antd";
+import Search from "../Search";
 
 const items = [
   {
@@ -35,7 +36,7 @@ const Header = () => {
   };
   const navLinkStyle = ({ isActive }) => {
     return {
-      color: isActive ? "#204C94" : "#A5A6AC",
+      color: isActive ? "#F98D3E" : "#A5A6AC",
     };
   };
 
@@ -74,10 +75,12 @@ const Header = () => {
             </ul>
           </div>
           <div className="hidden sm:hidden md:hidden lg:flex items-center ">
-            <input
+            <Search />
+            {/* <input
+              type="search"
               placeholder="Cari Program"
               className="rounded-3xl h-[2.2rem] w-[15rem] px-3 text-black text-xs focus:outline-none focus:border-white bg-[#EDEEF4] border-none"
-            />
+            /> */}
           </div>
           {/* mobile */}
           <div className="block lg:hidden pt-3 text-TitleText" onClick={handleNav}>
