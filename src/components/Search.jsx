@@ -9,7 +9,7 @@ const Search = () => {
   const [loading, setLoading] = useState(false);
   const [wordEntered, setWordEntered] = useState("");
   const [option, setOption] = useState([]);
-  const { data: dataSearch, searchLoading } = useSearch(wordEntered);
+  const { data: dataSearch, searchLoading } = useSearch();
   const navigate = useNavigate();
 
   const searchResult = async (query) => {

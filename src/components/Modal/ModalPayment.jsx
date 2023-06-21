@@ -4,7 +4,7 @@ import { PaymentTotalForm } from "./Component/PaymentTotalForm";
 import { UserForm } from "./Component/UserForm";
 import { PaymentDetailForm } from "./Component/PaymentDetailForm";
 import { useMuliStepForm } from "./useMuliStepForm";
-import { useForm, FormProvider } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import { apiRequest } from "../../api/apiRequest";
 import { HOST, CLIENT_KEY } from "../../strings";
@@ -22,7 +22,6 @@ const INITIAL_DATA = {
 export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   let { id_wakaf } = useParams();
   const [data, setData] = useState(INITIAL_DATA);
-  const [token, setToken] = useState("");
   const [valueWakaf, setValueWakaf] = useState(5000);
   const [loading, setLoading] = useState(false);
   const { data: wakadById, error } = useWakafById(id_wakaf);
@@ -157,7 +156,6 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
         }
         title={titleModal[currentIndex]}
         open={isModalOpen}
-        // onOk={onCheckout}
         onCancel={handleCancel}
         centered
       >
