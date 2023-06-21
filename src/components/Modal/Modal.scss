@@ -23,16 +23,7 @@
   display: flex;
   justify-content: space-between;
 }
-.input-pembayaran {
-  border: 1px solid #d6d7de;
-  outline: none;
-  background-color: #ffffff;
-  padding: 14px;
-  border-radius: 12px;
-  :disabled {
-    color: #969a9f;
-  }
-}
+
 .ant-modal-content {
   height: 100%;
   display: flex;
@@ -50,12 +41,11 @@
 }
 .input-text {
   outline: none;
-  padding: 12px;
+  padding: 1.1rem 1rem;
   color: #27303e;
-  background-color: #edeef4;
-  border: none;
+  background: #fbfbfb;
+  border: 1px solid #c9c9c9;
   border-radius: 12px;
-  height: 48px;
   font-size: 14px;
   line-height: 20px;
   font-family: "Inter";
@@ -73,10 +63,10 @@
   line-height: 24px;
   color: #27303e;
   outline: none;
-  border: none;
-  background-color: #edeef4;
+  background: #fbfbfb;
+  border: 1px solid #c9c9c9;
   font-family: "Inter";
-  padding-top: 16px;
+  padding-top: 12px;
   padding-left: 16px;
 }
 .required-field::before {
@@ -127,18 +117,17 @@
   @apply justify-between;
   @apply items-center;
 }
-.btn-nominal {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.input-nominal {
+  padding: 1.1rem 1rem;
   width: 100%;
-  border: none;
+  outline: none;
   background-color: #fbfbfb;
   border: 1px solid #91a8cd;
-  height: 58px;
   color: #204c94;
-  padding: 16px;
   border-radius: 12px;
+
+  font-size: 20px;
+  line-height: 27px;
 }
 .ant-modal-title {
   font-size: 20px !important;

@@ -5,6 +5,7 @@ import "../Modal.scss";
 
 export const UserForm = ({ updateFields, register, errors }) => {
   const [hideName, setHideName] = useState(false);
+  const [characterCount, setCharacterCount] = useState(0);
   const onChangeCheckbox = (e) => {
     const isChecked = e.target.checked;
     setHideName(isChecked);
@@ -15,9 +16,14 @@ export const UserForm = ({ updateFields, register, errors }) => {
     }
   };
 
+  const handleTextChange = (e) => {
+    const input = e.target.value;
+    setCharacterCount(input.length);
+    console.log(setCharacterCount);
+  };
   return (
     <div className="pt-4">
-      <div className="group-input">
+      <div className="group-input pb-6">
         <label className=" text-lg text-text01 pb-1">
           Nama <span className="required-field"></span>
         </label>
@@ -47,22 +53,20 @@ export const UserForm = ({ updateFields, register, errors }) => {
           />
         )}
 
-        {errors?.name?.message ? (
-          <p className="text-red-700 text-sm">{errors.name.message}</p>
-        ) : null}
+        {errors?.name?.message && <p className="text-red-700 text-sm">{errors.name.message}</p>}
+        <Checkbox onChange={onChangeCheckbox} className="pt-2">
+          <Typography type="text" color="text03" variant="normal">
+            Sembunyikan nama saya (Hamba Allah)
+          </Typography>
+        </Checkbox>
       </div>
-      <Checkbox onChange={onChangeCheckbox} className="pt-2">
-        <Typography type="body3" color="text03" variant="normal">
-          Sembunyikan nama saya (Hamba Allah)
-        </Typography>
-      </Checkbox>
-      <div className="group-input">
+
+      <div className="group-input pb-6">
         <label className=" text-lg text-text01 pb-1">
           Email <span className="required-field"></span>
         </label>
         <input
           type="email"
-          // value={email}
           placeholder="example@gmail.com"
           className="input-text"
           onChange={(e) => updateFields({ email: e.target.value })}
@@ -74,25 +78,32 @@ export const UserForm = ({ updateFields, register, errors }) => {
             },
           })}
         />
-        {errors?.email?.message ? (
-          <p className="text-red-700 text-sm">{errors.email.message}</p>
-        ) : null}
+        {errors?.email?.message && <p className="text-red-700 text-sm">{errors.email.message}</p>}
       </div>
-      <div className="group-input pt-7">
+      <div className="group-input">
         <label className="text-lg text-text01 pb-1">
           Tulis Doa atau dukungan <span className="text-text03">(Optional)</span>
         </label>
         <textarea
           typeof="text"
-          // value={doa}
           placeholder="Tuliskan sesuatu..."
           className="input-textArea"
-          onChange={(e) => updateFields({ doa: e.target.value })}
+          onChange={(e) => {
+            handleTextChange(e);
+            updateFields({ doa: e.target.value });
+          }}
+          {...register("doa", {
+            maxLength: {
+              value: 80,
+              message: "Masukkan minimal 80 karakter",
+            },
+          })}
         />
-        <Typography className="flex justify-end">0/80</Typography>
+        {errors?.doa?.message && <p className="text-red-700 text-sm">{errors.doa.message}</p>}
+        <Typography className="flex justify-end">{characterCount}/80</Typography>
       </div>
-      <Checkbox onChange={onChangeCheckbox} checked={true} className="pt-3 pb-2">
-        <Typography type="body3" color="text03" variant="normal">
+      <Checkbox onChange={onChangeCheckbox} className="pb-4 pt-3">
+        <Typography type="text" color="text03" variant="normal">
           Saya menyetujui syarat dan ketentuan yang berlaku
         </Typography>
       </Checkbox>

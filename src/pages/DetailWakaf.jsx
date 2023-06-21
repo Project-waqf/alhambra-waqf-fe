@@ -76,7 +76,7 @@ const DetailWakaf = () => {
           <div className="w-[35%]">
             <CardSimples bg="white" height="auto" width="auto" br="12px" className="shadow-custom ">
               <Typography color="text03" variant="body3" type="normal">
-                Kategori{" "}
+                Kategori
                 <span className="text-sm text-btnColor font-semibold capitalize">
                   {wakafById?.category}
                 </span>
@@ -160,24 +160,28 @@ const DetailWakaf = () => {
               <Typography color="text01" variant="body1" type="medium">
                 Doa dari Donatur
               </Typography>
-              <div className="overflow-scroll">
-                {/* {wakafById.donors?.map((item) => { */}
-                <div className="flex gap-x-4 pt-4">
-                  <img src={iconProfile} alt="icon-profile" className="w-10 h-10" />
-                  <div>
-                    <Typography color="text01" type="normal" variant="body3">
-                      Hamba Allah <span className="text-text03">20/01/2023 13:45</span>
-                    </Typography>
-                    <Typography color="primary-90" variant="body3">
-                      Rp 1.000.000
-                    </Typography>
-                    <Typography color="text02" variant="body3">
-                      Semoga berkah dan menjadi amal pahala
-                    </Typography>
-                  </div>
-                </div>
-                {/* })} */}
-                <hr className="my-3 border-t-0 bg-neutral-60 opacity-50 dark:opacity-50" />
+              <div className="overflow-x-hidden">
+                {wakafById?.donors?.map((item, idx) => {
+                  return (
+                    <div className="flex gap-x-4 pt-4 ">
+                      <img src={iconProfile} alt="icon-profile" className="w-10 h-10" />
+                      <div className="overflow-hidden">
+                        <Typography color="text01" type="normal" variant="body3">
+                          {item?.name}
+                        </Typography>
+                        <Typography color="primary-90" variant="body3">
+                          {format(item?.fund)}
+                        </Typography>
+                        <Typography color="text02" variant="body3" className="">
+                          {item?.doa}
+                        </Typography>
+                      </div>
+                      <div className="lineDivider" />
+                    </div>
+                  );
+                })}
+
+                {/* <hr className="my-3 border-t-0 bg-neutral-60 opacity-50 dark:opacity-50" /> */}
               </div>
             </CardSimples>
           </div>

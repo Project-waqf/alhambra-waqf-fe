@@ -6,7 +6,7 @@ import { HOST } from "../strings/index";
 const fetcher = async (url) => axios.get(url).then((res) => res.data);
 
 export const useSearch = (wordEntered) => {
-  const { data, mutate, error } = useSWR(HOST + `/wakaf?isUser=false`, fetcher, {
+  const { data, mutate, error } = useSWR(HOST + `/wakaf?isUser=true&status=online`, fetcher, {
     use: [immutable],
   });
   const searchLoading = !data && !error;

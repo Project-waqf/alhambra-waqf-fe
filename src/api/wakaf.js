@@ -2,7 +2,7 @@ import axios from "axios";
 import useSWR from "swr";
 import { immutable } from "swr/immutable";
 import { HOST } from "../strings/index";
-const URL = HOST + "/wakaf?page=1&category=&isUser=true&status=online";
+const URL = HOST + "/wakaf?isUser=true&status=online";
 const fetcher = async (url) => axios.get(URL).then((res) => res.data);
 
 export const useWakaf = () => {

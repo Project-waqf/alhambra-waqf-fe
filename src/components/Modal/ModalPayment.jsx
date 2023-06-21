@@ -111,6 +111,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
       });
   };
 
+  const watchValueName = watch("name");
   const { currentIndex, step, isFirstStep, back, next, isLastStep } = useMuliStepForm([
     <PaymentTotalForm
       {...data}
@@ -121,7 +122,12 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
       register={register}
     />,
     <UserForm {...data} updateFields={updateFields} register={register} errors={errors} />,
-    <PaymentDetailForm {...data} watch={watch} valueWakaf={newValueWakaf} wakafById={wakadById} />,
+    <PaymentDetailForm
+      {...data}
+      watchValueName={watchValueName}
+      valueWakaf={newValueWakaf}
+      wakafById={wakadById}
+    />,
   ]);
 
   return (
