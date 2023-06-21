@@ -103,18 +103,18 @@ export const PaymentTotalForm = ({
           />
         </Row>
       </div>
-      <div className="pt-4">
+      <div className="pt-4 pb-4">
         <input
           ref={inputRef}
           onChange={onChangeValueWakaf}
           value={format(valueWakaf)}
           placeholder="Rp."
-          className="input-pembayaran w-full"
+          className="input-text w-full"
           id="input-pembayaran"
           type="text"
           // {...register("valueWakaf", { required: true })}
         />
-        <Typography color="primary-90" variant="normal" type="body1" className="italic">
+        <Typography color="text03" variant="normal" type="text">
           Minimal wakaf Rp 5.000
         </Typography>
       </div>
