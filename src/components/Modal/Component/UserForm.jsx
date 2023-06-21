@@ -5,23 +5,17 @@ import "../Modal.scss";
 
 export const UserForm = ({ updateFields, register, errors }) => {
   const [hideName, setHideName] = useState(false);
-  // const [characterCount, setCharacterCount] = useState(0);
 
-  // const onChangeCheckbox = (e) => {
-  //   const isChecked = e.target.checked;
-  //   setHideName(isChecked);
-  //   if (isChecked) {
-  //     updateFields({ name: "" });
-  //   } else {
-  //     updateFields({ name: "Hamba Allah" });
-  //   }
-  // };
+  const onChangeCheckbox = (e) => {
+    const isChecked = e.target.checked;
+    setHideName(isChecked);
+    if (isChecked) {
+      updateFields({ name: "" });
+    } else {
+      updateFields({ name: "Hamba Allah" });
+    }
+  };
 
-  // const handleTextChange = (e) => {
-  //   const input = e.target.value;
-  //   setCharacterCount(input.length);
-  //   console.log(setCharacterCount);
-  // };
   return (
     <div className="pt-4">
       <div className="group-input pb-6">
@@ -54,7 +48,7 @@ export const UserForm = ({ updateFields, register, errors }) => {
         )}
 
         {errors?.name?.message && <p className="text-red-700 text-sm">{errors.name.message}</p>}
-        <Checkbox checked={true} className="pt-2">
+        <Checkbox onChange={onChangeCheckbox} className="pt-2">
           <Typography type="text" color="text03" variant="normal">
             Sembunyikan nama saya (Hamba Allah)
           </Typography>
@@ -89,7 +83,6 @@ export const UserForm = ({ updateFields, register, errors }) => {
           placeholder="Tuliskan sesuatu..."
           className="input-textArea"
           onChange={(e) => {
-            // handleTextChange(e);
             updateFields({ doa: e.target.value });
           }}
           {...register("doa", {
@@ -100,7 +93,7 @@ export const UserForm = ({ updateFields, register, errors }) => {
           })}
         />
         {errors?.doa?.message && <p className="text-red-700 text-sm">{errors.doa.message}</p>}
-        <Typography className="flex justify-end">{characterCount}/80</Typography>
+        <Typography className="flex justify-end">1/80</Typography>
       </div>
       <Checkbox checked={true} className="pb-4 pt-3">
         <Typography type="text" color="text03" variant="normal">

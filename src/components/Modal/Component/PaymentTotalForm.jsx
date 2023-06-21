@@ -112,7 +112,6 @@ export const PaymentTotalForm = ({
           className="input-text w-full"
           id="input-pembayaran"
           type="text"
-          // {...register("valueWakaf", { required: true })}
         />
         <Typography color="text03" variant="normal" type="text">
           Minimal wakaf Rp 5.000

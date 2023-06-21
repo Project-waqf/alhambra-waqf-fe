@@ -22,7 +22,7 @@ import data from "../data/categories";
 const Home = () => {
   const { wakaf, wakafErrorLoading } = useWakaf();
   const { newsSingle, newsLoading } = useNewsSingle();
-  const { data: summaryWakaf } = useSummary();
+  const { data: summaryWakaf, loading } = useSummary();
   const [selectedCategory, setSelectedCategory] = useState("");
   const filterItem = (category) => {
     const selectCategory = data.find((x) => x.category === category);
