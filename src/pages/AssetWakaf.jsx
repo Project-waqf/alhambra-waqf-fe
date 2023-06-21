@@ -21,7 +21,7 @@ const AssetWakaf = () => {
   return (
     <section className="container pt-[8rem] pb-[5rem]">
       <Typography color="primary-90" type="medium" variant="h3">
-        Aset Wakaf
+        Aset Wakafasasa
       </Typography>
 
       <div className="pt-6">
