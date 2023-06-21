@@ -41,6 +41,6 @@ jobs:
           port: ${{ secrets.PORT }}
           script: |
             docker stop wakaf-fe
-             docker rm wakaf-fe
-             docker rmi faturfawkes/alhambra-fe
-             docker run --name wakaf-fe -p 5173:5173 -e VITE_REACT_APP_BASE_URL=${{ secrets.BASE_URL }} -d faturfawkes/alhambra-fe:latest
+            docker rm wakaf-fe
+            docker rmi faturfawkes/alhambra-fe
+            docker run --name wakaf-fe -p 5173:5173 -e VITE_REACT_APP_BASE_URL=${{ secrets.BASE_URL }} -d faturfawkes/alhambra-fe:latest
