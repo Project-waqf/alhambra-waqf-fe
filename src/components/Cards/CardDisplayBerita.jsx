@@ -1,7 +1,7 @@
 import Typography from "../Typography/Typography";
 import React from "react";
 
-export const CardDisplayBerita = ({ id, title, updated_at, picture }) => {
+export const CardDisplayBerita = ({ id, title, created_at, picture }) => {
   return (
     <div className="w-[18rem]" key={id}>
       <img src={picture} alt="gbrWakaf" className="h-[15rem] w-full rounded-xl object-cover" />
@@ -10,11 +10,11 @@ export const CardDisplayBerita = ({ id, title, updated_at, picture }) => {
           Artikel
         </Typography>
         <Typography variant="body3" color="neutral-80">
-          {updated_at}
+          {created_at}
         </Typography>
       </div>
       <div className="pt-6">
-        <Typography color="navy" variant="bbody1">
+        <Typography color="navy" variant="body1" className="capitalize">
           {title}
         </Typography>
       </div>
