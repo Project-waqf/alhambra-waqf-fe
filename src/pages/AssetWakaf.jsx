@@ -3,6 +3,7 @@ import CardAssetWakaf from "../components/Cards/CardAssetWakaf";
 import Typography from "../components/Typography/Typography";
 import useAsset from "../api/asset";
 import { Pagination } from "antd";
+
 const AssetWakaf = () => {
   const [pageIndex, setPageIndex] = useState(1);
   const { data: assetWakaf } = useAsset(pageIndex);
@@ -25,7 +26,7 @@ const AssetWakaf = () => {
       </Typography>
 
       <div className="pt-6">
-        <div className="grid grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
           <CardAssetWakaf data={assetWakaf?.data} />
         </div>
       </div>

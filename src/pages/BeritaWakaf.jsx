@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { CarouselBerita } from "../components/Carousel/CarouselBerita";
 import CardBeritaWakaf from "../components/Cards/CardBeritaWakaf";
 import useNewsPagination from "../api/newsPagination";
 import { Pagination } from "antd";
 
-const BeritaWakaf = ({ status = "online" }) => {
+const BeritaWakaf = () => {
   const [pageIndex, setPageIndex] = useState(1);
-  const { news, beritaLoading } = useNewsPagination(pageIndex, status);
+  const { news, beritaLoading } = useNewsPagination(pageIndex);
 
   const itemRender = (_, type, originalElement) => {
     if (type === "prev") {
@@ -20,10 +20,11 @@ const BeritaWakaf = ({ status = "online" }) => {
   const onChangePage = (pageIndex) => {
     setPageIndex(pageIndex);
   };
+
   return (
     <>
       <div className="container pb-[8rem]">
-        <section className="pt-[8rem] pb-[5rem]">
+        <section className="pt-[6rem] md:pt-[8rem] md:pb-[5rem]">
           <CarouselBerita />
         </section>
         <section className="space-y-9">
@@ -33,7 +34,7 @@ const BeritaWakaf = ({ status = "online" }) => {
               title={item.title}
               body={item.body}
               picture={item.picture}
-              updated_at={item.updated_at}
+              created_at={item.created_at}
             />
           ))}
         </section>
@@ -46,7 +47,6 @@ const BeritaWakaf = ({ status = "online" }) => {
             disabled={false}
             onChange={onChangePage}
             defaultCurrent={1}
-            // defaultPageSize={2}
           />
         </div>
       </div>

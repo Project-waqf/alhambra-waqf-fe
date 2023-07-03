@@ -19,11 +19,14 @@ import format from "../helpers/formatRupiah";
 import hero from "../assets/Hero.png";
 import Skeleton from "../components/Skeleton/Skeleton";
 import data from "../data/categories";
+import { useMedia } from "use-media";
 const Home = () => {
   const { wakaf, wakafErrorLoading } = useWakaf();
   const { newsSingle, newsLoading } = useNewsSingle();
   const { data: summaryWakaf, loading } = useSummary();
   const [selectedCategory, setSelectedCategory] = useState("");
+  const isMobile = useMedia({ maxWidth: "768px" });
+
   const filterItem = (category) => {
     const selectCategory = data.find((x) => x.category === category);
     if (selectCategory) {
@@ -36,12 +39,12 @@ const Home = () => {
     <>
       <section className="bg-whiteBg pt-[8rem] pb-[5rem] ">
         <div className=" container">
-          <div className=" md:flex ">
-            <div className="md:w-[55%] ">
+          <div className=" md:grid md:grid-cols-2 ">
+            <div>
               <Typography variant="h2" type="bold" color="primary-90">
                 Mari Berlomba dan Ayo Berwakaf
               </Typography>
-              <Typography className="py-8 " variant="body3" color="neutral-90">
+              <Typography className="py-5 md:py-8 " variant="body3" color="neutral-90">
                 Berbagi kepada sesama memberi jiwa rasa damai. Berbagi dengan tulus tanpa pamrih
                 memberikan perasaan suka cita. ayo berwakaf bersama kami
               </Typography>
@@ -49,22 +52,22 @@ const Home = () => {
                 <Button color="orange" label="Mulai Berwakaf" size="normal" />
               </Link>
             </div>
-            <div className="md:w-[45%] pl-4 ">
+            <div className="pt-5 md:pt-3">
               <img src={hero} alt="hero" className="w-full" />
             </div>
           </div>
         </div>
       </section>
-      <section className="py-[4rem]">
-        <div className=" container">
-          <div className="md:flex ">
-            <div className="md:w-[58%] flex ">
+      <section className="py-[2.2rem] md:py-[4rem]">
+        <div className="container">
+          <div className="flex flex-col-reverse md:grid md:grid-cols-2 md:gap-x-6">
+            <div>
               <div className="grid grid-cols-2 gap-6 md:gap-8">
                 {data?.slice(0, 4)?.map((item, idx) => (
                   <Link
                     to={"/kategori-wakaf"}
                     preventScrollReset={true}
-                    className="no-underline decoration-transparent"
+                    className="no-underline decoration-transparent text-text01"
                   >
                     <CardCategory
                       id={item.id}
@@ -77,26 +80,35 @@ const Home = () => {
                   </Link>
                 ))}
               </div>
+              <div className="flex justify-center items-center pt-6">
+                {isMobile ? (
+                  <Link to={"/kategori-wakaf"}>
+                    <Button label="Lihat Program Lainnya" color="orange" size="normal" />
+                  </Link>
+                ) : null}
+              </div>
             </div>
-            <div className="md:w-[42%] ">
-              <div className="py-[4rem]">
+            <div className="md:pl-8">
+              <div className="md:py-[4rem]">
                 <Typography color="btnColor">Kategori</Typography>
                 <Typography className="pt-9" variant="h2" color="primary-90" type="bold">
                   Beberapa Program Wakaf kami untuk anda
                 </Typography>
-                <Typography className="py-8 md:pt-10 " variant="body3" color="neutral-90">
+                <Typography className="py-5  md:py-8 md:pt-10 " variant="body3" color="neutral-90">
                   Kami memiliki beberapa kategori wakaf yang memambantu anda untuk menyalurkan wakaf
                   anda
                 </Typography>
-                <Link to={"/kategori-wakaf"}>
-                  <Button label="Lihat Program Lainnya" color="orange" size="normal" />
-                </Link>
+                {!isMobile ? (
+                  <Link to={"/kategori-wakaf"}>
+                    <Button label="Lihat Program Lainnya" color="orange" size="normal" />
+                  </Link>
+                ) : null}
               </div>
             </div>
           </div>
         </div>
       </section>
-      <section className="bg-whiteBg py-[4rem]">
+      <section className="bg-whiteBg py-[2.2rem] md:py-[4rem]">
         <div className="container">
           <div className="text-center pb-8">
             <Typography variant="h3" color="navy" type="bold">
@@ -117,7 +129,7 @@ const Home = () => {
               />
             ))}
           </div>
-          <div className="flex justify-center pt-4">
+          <div className="flex justify-center pt-4 pb-9">
             <Link to={"/kategori-wakaf"} className="no-underline">
               <Typography className="flex items-center text-center cursor-pointer" color="btnColor">
                 Lihat Lainnya
@@ -125,39 +137,28 @@ const Home = () => {
               </Typography>
             </Link>
           </div>
-        </div>
-      </section>
-      <section className="bg-whiteBg">
-        <div className="container">
           <Player />
         </div>
       </section>
+
       <section className="bg-whiteBg ">
         <div className="container">
-          <div className="text-center pb-9">
+          <div className="text-center py-9">
             <Typography variant="h3" color="navy" type="bold">
               Berita Wakaf
             </Typography>
           </div>
-          <div className="grid md:grid-cols-2 gap-8">
-            {newsLoading ? (
-              <div>
-                <Skeleton width={200} height={200} />
-              </div>
-            ) : (
-              newsSingle
-                ?.slice(0, 2)
-                .map((item) => (
-                  <CardBeritaHome
-                    key={item.id_news}
-                    id_news={item.id_news}
-                    title={item.title}
-                    body={item.body}
-                    picture={item.picture}
-                    updated_at={item.updated_at}
-                  />
-                ))
-            )}
+          <div className="md:grid md:grid-cols-2 gap-8">
+            {newsSingle?.slice(0, 2).map((item) => (
+              <CardBeritaHome
+                key={item.id_news}
+                id_news={item.id_news}
+                title={item.title}
+                body={item.body}
+                picture={item.picture}
+                updated_at={item.updated_at}
+              />
+            ))}
           </div>
           <div className=" flex justify-center py-7">
             <Link to={"/berita-wakaf"} className="no-underline">
@@ -169,12 +170,12 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <section className="container flex py-[6rem] items-center justify-evenly">
+      <section className="container flex py-9 md:py-[6rem] items-center justify-evenly ">
         <CardIcon icon={jmlProgram} text="Jumlah Program" jumlah={summaryWakaf?.total_program} />
         <CardIcon icon={totalwakaf} text="Total Wakaf" jumlah={format(summaryWakaf?.total_wakaf)} />
         <CardIcon icon={investing} text="Jumlah Wakif" jumlah={summaryWakaf?.total_wakif} />
       </section>
-      <section className="bg-whiteBg py-[6rem] ">
+      <section className="bg-whiteBg py-9 md:py-[6rem] ">
         <div className="container">
           <div className="text-center pb-9">
             <Typography variant="h3" color="navy" type="bold">
