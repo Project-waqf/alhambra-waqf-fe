@@ -5,12 +5,14 @@ import { HOST } from "../strings/index";
 
 const fetcher = async (url) => axios.get(url).then((res) => res.data);
 
-export const useNewsPagination = (pageIndex, status) => {
+export const useNewsPagination = (pageIndex) => {
   const {
     data: news,
     mutate,
     error: beritaErrorLoading,
-  } = useSWR(HOST + `/news?status=${status}&page=${pageIndex}`, fetcher, { use: [immutable] });
+  } = useSWR(HOST + `/news?status=online&page=${pageIndex}&isUser=true`, fetcher, {
+    use: [immutable],
+  });
   const beritaLoading = !news && !beritaErrorLoading;
   return {
     beritaLoading,

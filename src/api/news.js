@@ -10,7 +10,7 @@ export const useNewsSingle = () => {
     data: newsSingle,
     mutate,
     error: newsErrorLoading,
-  } = useSWR(HOST + `/news?status=online`, fetcher, { use: [immutable] });
+  } = useSWR(HOST + `/news?status=online&isUser=true`, fetcher, { use: [immutable] });
   const newsLoading = !newsSingle && !newsErrorLoading;
   return {
     newsLoading,
