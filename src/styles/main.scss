@@ -17,8 +17,12 @@ body {
   box-sizing: border-box;
 }
 .container {
-  max-width: 85%;
+  max-width: 90%;
   margin: 0 auto;
+  @media (min-width: 992px) {
+    max-width: 85%;
+    margin: 0 auto;
+  }
 }
 .shadownav {
   box-shadow: 0px 0px 50px rgba(0, 0, 0, 0.15);
@@ -120,4 +124,9 @@ body {
   -webkit-line-clamp: 2;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.ant-select-selector {
+  @media (max-width: 768px) {
+    width: 200px !important;
+  }
 }
