@@ -81,24 +81,6 @@ body {
   gap: 10px;
   border-radius: 8px;
 }
-.slide {
-  // width: 100%;
-  height: fit-content;
-
-  // display: flex;
-  // justify-content: center;
-  // align-items: center;
-
-  cursor: pointer;
-  filter: grayscale(1);
-  & > * {
-    display: flex;
-  }
-
-  &:hover {
-    filter: grayscale(0);
-  }
-}
 
 // berita
 .slider-berita {
@@ -108,13 +90,22 @@ body {
   height: 23rem;
   max-height: 100vh;
   object-position: center;
+  @media (max-width: 768px) {
+    height: 10rem;
+  }
+}
+// .slick-list {
+//   width: auto;
+//   height: auto;
+// }
+.slick-dots {
+  position: absolute;
+  // bottom: 0.5rem;
 }
 .title-news {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  position: relative;
+  top: -3rem;
   background: rgba(165, 166, 172, 0.6);
-  backdrop-filter: blur(2.5px);
+
   border-radius: 0px 0px 12px 12px;
 }
