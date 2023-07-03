@@ -54,16 +54,24 @@ export const PaymentTotalForm = ({
   const resultPercent = Math.round((valueWakaf / wakadById?.fund_target) * 100);
 
   const resultValue = wakadById?.collected + valueWakaf;
-  console.log(valueWakaf);
+
   return (
     <>
       <div className="flex flex-row">
-        <img src={wakadById?.picture} className="h-[6rem] w-[10rem] object-cover rounded-xl" />
-        <div className="ml-5 flex flex-col justify-between">
-          <Typography color="neutral-90">
+        <img
+          src={wakadById?.picture}
+          className="h-[5rem] w-[8rem] md:h-[6rem]  md:w-[10rem] object-cover rounded-xl"
+        />
+        <div className=" ml-3 md:ml-5 flex flex-col">
+          <Typography color="neutral-90" variant="body3">
             Kategori <span className="text-btnColor capitalize">Wakaf {wakadById?.category}</span>
           </Typography>
-          <Typography type="semibold" variant="body1" color="text01" className="multiline-ellipsis">
+          <Typography
+            type="semibold"
+            variant="body1"
+            color="text01"
+            className="multiline-ellipsis capitalize pt-2"
+          >
             {wakadById?.title}
           </Typography>
         </div>
@@ -92,17 +100,41 @@ export const PaymentTotalForm = ({
         <Typography variant="body1" color="text01" type="medium" className="pb-3">
           Nominal Donasi
         </Typography>
-        <Row>
-          <Radio.Group
+        {/* <Row> */}
+        {/* <Radio.Group
             options={optionsWithButton}
             onChange={onChangeBtn}
             value={valueWakaf}
             optionType="button"
-            buttonStyle="solid"
+            buttonStyle="outline"
             style={{ gap: 30 }}
-          />
-        </Row>
+            size="small"
+          /> */}
+        <div className="container-input">
+          {optionsWithButton?.map((item) => (
+            <label
+              htmlFor={`btnRadio-${item.value}`}
+              key={item.value}
+              className={`btnRadio cursor-pointer ${
+                valueWakaf === item.value ? "bg-btnColor" : ""
+              }`}
+            >
+              <input
+                id={`btnRadio-${item.value}`}
+                type="radio"
+                name="wakafAmount" // Use the same name for all radio buttons in the group
+                value={item.value}
+                checked={valueWakaf === item.value} // Mark the selected radio button as checked
+                onChange={onChangeBtn} // Handle the onChange event
+                className="hidden inputLabel"
+              />
+              {item.label}
+            </label>
+          ))}
+        </div>
+        {/* </Row> */}
       </div>
+
       <div className="pt-4 pb-4">
         <input
           ref={inputRef}
