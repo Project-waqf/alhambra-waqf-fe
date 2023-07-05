@@ -28,8 +28,9 @@ const BeritaWakaf = () => {
           <CarouselBerita />
         </section>
         <section className="space-y-9">
-          {news?.data?.map((item) => (
+          {news?.data?.map((item, i) => (
             <CardBeritaWakaf
+              key={i}
               id_news={item.id_news}
               title={item.title}
               body={item.body}

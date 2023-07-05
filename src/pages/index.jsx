@@ -74,7 +74,7 @@ const Home = () => {
                       title={item.title}
                       icon={item.icon}
                       category={item.category}
-                      key={item.id}
+                      key={idx}
                       filterItem={filterItem}
                     />
                   </Link>
@@ -116,9 +116,9 @@ const Home = () => {
             </Typography>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-            {wakaf?.slice(0, 3).map((item) => (
+            {wakaf?.slice(0, 3).map((item, i) => (
               <CardWakaf
-                key={item.id}
+                key={i}
                 id_wakaf={item.id}
                 img={item.picture}
                 category={item.category}
@@ -149,9 +149,9 @@ const Home = () => {
             </Typography>
           </div>
           <div className="md:grid md:grid-cols-2 gap-8">
-            {newsSingle?.slice(0, 2).map((item) => (
+            {newsSingle?.slice(0, 2).map((item, i) => (
               <CardBeritaHome
-                key={item.id_news}
+                key={i}
                 id_news={item.id_news}
                 title={item.title}
                 body={item.body}

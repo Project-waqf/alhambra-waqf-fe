@@ -73,7 +73,8 @@ const Kategori = () => {
     slidesToShow: 4,
     slidesToScroll: 4,
     initialSlide: 0,
-    centerPadding: "100px",
+    centerPadding: "10px",
+
     nextArrow: <RightNavButton />,
     prevArrow: <LeftNavButton />,
     responsive: [
@@ -115,14 +116,14 @@ const Kategori = () => {
             </Typography>
           </div>
           <Slider {...settings} className="">
-            {data?.map((item) => (
+            {data?.map((item, i) => (
               <div>
                 <CardCategory
                   id={item.id}
                   title={item.title}
                   icon={item.icon}
                   category={item.category}
-                  key={item.id}
+                  key={i}
                   filterItem={filterItem}
                   isActive={selectedCategory.includes(item.category)}
                 />
@@ -140,9 +141,9 @@ const Kategori = () => {
           </div>
           {isDataEmpty ? (
             <div className="grid grid-cols-1 md:grid md:grid-cols-3 gap-8">
-              {sortedWakaf?.map((item) => (
+              {sortedWakaf?.map((item, i) => (
                 <CardWakaf
-                  key={item.id}
+                  key={i}
                   id_wakaf={item.id}
                   img={item.picture}
                   category={item.category}
@@ -168,7 +169,6 @@ const Kategori = () => {
               showSizeChanger={false}
               disabled={false}
               onChange={onChangePage}
-              // defaultCurrent={1}
             />
           ) : null}
         </div>
