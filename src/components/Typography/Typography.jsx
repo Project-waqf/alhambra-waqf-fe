@@ -3,7 +3,7 @@ import clsx from "clsx";
 
 export default function Typography({ children, color, variant, type, className }) {
   return (
-    <div
+    <p
       className={clsx(
         {
           "text-white": color === "white",
@@ -21,17 +21,17 @@ export default function Typography({ children, color, variant, type, className }
         },
         {
           "text-[52px] leading-[64px]": variant === "h1",
-          "text-5xl leading-[52px]": variant === "h2",
-          "text-[32px] leading-9": variant === "h3",
+          "text-2xl leading-[32px] md:text-5xl md:leading-[52px]": variant === "h2",
+          "text-xl leading-7 md:text-[32px] md:leading-9": variant === "h3",
           "text-2xl leading-7": variant === "h4",
-          "text-xl leading-6": variant === "h5",
+          "text-xs leading-5 md:text-xl md:leading-6": variant === "h5",
           "text-lg leading-7": variant === "body1",
-          "text-base leading-6": variant === "body2",
-          "text-sm leading-5": variant === "body3",
+          "text-xs leading-5 md:text-base md:leading-6": variant === "body2",
+          "text-xs md:text-sm md:leading-5": variant === "body3",
           "text-lg leading-6": variant === " btnL",
           "text-sm leading-4": variant === "btnS",
           "text-xs leading-4": variant === "btnXS",
-          "text-xs": variant === "text",
+          "text-[10px] md:text-xs md:leading-5": variant === "text",
         },
         {
           "font-normal": type === "normal",
@@ -44,6 +44,6 @@ export default function Typography({ children, color, variant, type, className }
       )}
     >
       {children}
-    </div>
+    </p>
   );
 }

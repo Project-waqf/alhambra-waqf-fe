@@ -1,27 +1,32 @@
-import React from "react";
+import React, { useMemo } from "react";
 import Typography from "../components/Typography/Typography";
 import { CardDisplayBerita } from "../components/Cards/CardDisplayBerita";
 import useNewsSingleById from "../api/beritaSingleById";
-import useNews from "../api/newsPagination";
+import useNewsSingle from "../api/news";
 import { useParams } from "react-router-dom";
+import parser from "html-react-parser";
 
 export default function DetailBerita() {
   let { id_news } = useParams();
-  const { news, beritaLoading } = useNews();
+  const { newsSingle } = useNewsSingle();
   const { data: newsById, loading: newsLoading } = useNewsSingleById(id_news);
 
+  const outputText = useMemo(() => {
+    const body = newsById?.body || "";
+    return parser(body);
+  }, [newsById?.body]);
   return (
     <div className="container pt-[8rem] pb-[5rem]">
       <div className="w-full">
         <img
           src="https://i0.wp.com/konsultasisyariah.com/wp-content/uploads/2017/02/tanah-wakaf-masjid.jpg"
           alt="berita"
-          className="w-full h-[25rem] object-cover rounded-[5px]"
+          className="w-full h-32 md:h-[25rem] object-cover rounded-[5px]"
         />
       </div>
 
       <article className="pt-6">
-        <Typography variant="h3" type="medium" color="navy">
+        <Typography variant="h3" type="medium" color="navy" className="capitalize">
           {newsById?.title}
         </Typography>
         <div className="flex gap-3 pt-6">
@@ -45,7 +50,7 @@ export default function DetailBerita() {
             merancangnya.
           </Typography>
           <Typography variant="body2" color="text02" type="normal" className="my-3 ">
-            {newsById?.body}
+            {outputText}
           </Typography>
           <Typography variant="body2" color="text02" type="normal" className="my-3">
             Keberadaan Masjid Syaikh Ajlin merupakan hal yang sangat berharga bagi warga Gaza
@@ -70,13 +75,13 @@ export default function DetailBerita() {
           Berita Lainnya
         </Typography>
         <div className="pt-6 grid grid-cols-3 gap-8">
-          {news?.slice(0, 3).map((item) => (
+          {newsSingle?.slice(0, 3).map((item) => (
             <CardDisplayBerita
               key={item.id_news}
               id={item.id_news}
               title={item.title}
               picture={item.picture}
-              updated_at={item.updated_at}
+              created_at={item.created_at}
             />
           ))}
         </div>

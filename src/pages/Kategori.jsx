@@ -43,21 +43,29 @@ const Kategori = () => {
   function LeftNavButton(props) {
     const { onClick } = props;
     return (
-      <div className="slick-arrow absolute bottom-[6.5rem] z-10 left-[-1rem]" onClick={onClick}>
-        <img src={chevronLeft} alt="arrow_left" height={20} width={20} />
+      <div
+        className="slick-arrow absolute bottom-[4.3rem] md:bottom-[6.5rem] z-10 md:left-[-1rem] left-[-8px]"
+        onClick={onClick}
+      >
+        <img src={chevronLeft} alt="arrow_left" className="h-3 w-3" />
       </div>
     );
   }
   function RightNavButton(props) {
     const { onClick } = props;
     return (
-      <div className="slick-arrow rotate-180 absolute right-0 bottom-[6.5rem]" onClick={onClick}>
-        <img src={chevronLeft} alt="arrow_right" height={20} width={20} />
+      <div
+        className="slick-arrow rotate-180  absolute right-0 bottom-[4.3rem] md:bottom-[6.5rem]"
+        onClick={onClick}
+      >
+        <img src={chevronLeft} alt="arrow_right" className="h-3 w-3" />
       </div>
     );
     0.5;
   }
   const isDataEmpty = Array.isArray(wakafPagination?.data) && wakafPagination?.data;
+  const sortedWakaf = wakafPagination?.data?.sort((a, b) => b.id - a.id);
+
   const settings = {
     dots: true,
     infinite: false,
@@ -65,7 +73,8 @@ const Kategori = () => {
     slidesToShow: 4,
     slidesToScroll: 4,
     initialSlide: 0,
-    centerPadding: "100px",
+    centerPadding: "10px",
+
     nextArrow: <RightNavButton />,
     prevArrow: <LeftNavButton />,
     responsive: [
@@ -89,8 +98,9 @@ const Kategori = () => {
       {
         breakpoint: 480,
         settings: {
-          slidesToShow: 1,
-          slidesToScroll: 1,
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          initialSlide: 2,
         },
       },
     ],
@@ -105,15 +115,15 @@ const Kategori = () => {
               Pilihan Kategori Wakaf
             </Typography>
           </div>
-          <Slider {...settings}>
-            {data?.map((item) => (
+          <Slider {...settings} className="">
+            {data?.map((item, i) => (
               <div>
                 <CardCategory
                   id={item.id}
                   title={item.title}
                   icon={item.icon}
                   category={item.category}
-                  key={item.id}
+                  key={i}
                   filterItem={filterItem}
                   isActive={selectedCategory.includes(item.category)}
                 />
@@ -130,10 +140,10 @@ const Kategori = () => {
             </Typography>
           </div>
           {isDataEmpty ? (
-            <div className="grid grid-cols-3 gap-8">
-              {wakafPagination?.data?.map((item) => (
+            <div className="grid grid-cols-1 md:grid md:grid-cols-3 gap-8">
+              {sortedWakaf?.map((item, i) => (
                 <CardWakaf
-                  key={item.id}
+                  key={i}
                   id_wakaf={item.id}
                   img={item.picture}
                   category={item.category}
@@ -159,7 +169,6 @@ const Kategori = () => {
               showSizeChanger={false}
               disabled={false}
               onChange={onChangePage}
-              // defaultCurrent={1}
             />
           ) : null}
         </div>

@@ -12,18 +12,17 @@
   left: 0;
   right: 0;
   bottom: 0;
-  top: -15rem;
+  top: -9rem;
 }
 .ant-card-body {
   padding: 18px !important;
 }
 .container_card {
   display: flex;
+  justify-content: space-between;
   gap: 3rem;
 }
-.container_cardWakaf {
-  @apply top-[-10rem] relative bottom-0;
-}
+
 .lineDivider {
   border-bottom: solid 1px #e0e0e0;
 }

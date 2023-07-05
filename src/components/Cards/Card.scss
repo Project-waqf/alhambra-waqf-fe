@@ -28,3 +28,12 @@
   height: max-content !important;
   // background: rebeccapurple;
 }
+.card-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 12px;
+  background: #fff;
+}

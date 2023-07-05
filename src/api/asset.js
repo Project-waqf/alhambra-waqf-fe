@@ -9,7 +9,9 @@ export const useAsset = (pageIndex) => {
     data,
     mutate,
     error: assetErrorLoading,
-  } = useSWR(HOST + `/asset?status=online&page=${pageIndex}`, fetcher, { use: [immutable] });
+  } = useSWR(HOST + `/asset?status=online&page=${pageIndex}&sort=desc`, fetcher, {
+    use: [immutable],
+  });
   const assetLoading = !data && !assetErrorLoading;
   return {
     assetLoading,

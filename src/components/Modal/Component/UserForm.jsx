@@ -1,18 +1,29 @@
 import React, { useState } from "react";
-import { Checkbox } from "antd";
 import Typography from "../../Typography/Typography";
+// import CheckBox from "../../Checkbox";
+
+import Checkbox from "antd/es/checkbox/Checkbox";
 import "../Modal.scss";
 
 export const UserForm = ({ updateFields, register, errors }) => {
   const [hideName, setHideName] = useState(false);
+  const [input, setInput] = useState("");
+
+  const inputHandler = (e) => {
+    const data = e.target.value;
+    setInput(data);
+    updateFields({ doa: data });
+  };
+  const maxLength = 80;
+  const remainingCharacters = input.length;
 
   const onChangeCheckbox = (e) => {
     const isChecked = e.target.checked;
     setHideName(isChecked);
     if (isChecked) {
-      updateFields({ name: "" });
-    } else {
       updateFields({ name: "Hamba Allah" });
+    } else {
+      updateFields({ name: "" });
     }
   };
 
@@ -40,19 +51,31 @@ export const UserForm = ({ updateFields, register, errors }) => {
           <input
             type="text"
             value="Hamba Allah"
-            placeholder="Hamba Allah"
+            placeholder=""
             className="input-text"
             onChange={(e) => updateFields({ name: "Hamba Allah" })}
-            disabled
           />
         )}
 
-        {errors?.name?.message && <p className="text-red-700 text-sm">{errors.name.message}</p>}
-        <Checkbox onChange={onChangeCheckbox} className="pt-2">
+        {errors?.name?.message && (
+          <p className="text-red-700 text-xs pb-1">{errors.name.message}</p>
+        )}
+        <Checkbox onChange={onChangeCheckbox} checked={hideName} className="pt-2">
           <Typography type="text" color="text03" variant="normal">
             Sembunyikan nama saya (Hamba Allah)
           </Typography>
         </Checkbox>
+        {/* <div className="flex gap-2 pt-3">
+          <CheckBox
+            id="checkBox"
+            className="flex w-[18px] h-[18px] rounded-md"
+            onChange={onChangeCheckbox}
+            {...register("name")}
+          />
+          <label htmlFor="checkBox" className="text-xs text-text03 text-center">
+            Sembunyikan nama saya (Hamba Allah)
+          </label>
+        </div> */}
       </div>
 
       <div className="group-input pb-6">
@@ -72,19 +95,19 @@ export const UserForm = ({ updateFields, register, errors }) => {
             },
           })}
         />
-        {errors?.email?.message && <p className="text-red-700 text-sm">{errors.email.message}</p>}
+        {errors?.email?.message && <p className="text-red-700 text-xs">{errors.email.message}</p>}
       </div>
       <div className="group-input">
         <label className="text-lg text-text01 pb-1">
           Tulis Doa atau dukungan <span className="text-text03">(Optional)</span>
         </label>
         <textarea
+          maxLength={maxLength}
           typeof="text"
           placeholder="Tuliskan sesuatu..."
           className="input-textArea"
-          onChange={(e) => {
-            updateFields({ doa: e.target.value });
-          }}
+          // value={input}
+          onChange={() => inputHandler()}
           {...register("doa", {
             maxLength: {
               value: 80,
@@ -92,14 +115,27 @@ export const UserForm = ({ updateFields, register, errors }) => {
             },
           })}
         />
-        {errors?.doa?.message && <p className="text-red-700 text-sm">{errors.doa.message}</p>}
-        <Typography className="flex justify-end">1/80</Typography>
+        {errors?.doa?.message && <p className="text-red-700 text-xs">{errors.doa.message}</p>}
+        <Typography className="flex justify-end">
+          {remainingCharacters}/{maxLength}
+        </Typography>
       </div>
       <Checkbox checked={true} className="pb-4 pt-3">
         <Typography type="text" color="text03" variant="normal">
           Saya menyetujui syarat dan ketentuan yang berlaku
         </Typography>
       </Checkbox>
+      {/* <div className="flex gap-2">
+        <CheckBox
+          id="checkBoxID"
+          className="flex w-[18px] h-[18px] rounded-md"
+          onChange={() => setChecked(!checked)}
+          checked={!checked}
+        />
+        <label htmlFor="checkBoxID" className="text-xs text-text03 text-center">
+          Saya menyetujui syarat dan ketentuan yang berlaku
+        </label>
+      </div> */}
     </div>
   );
 };

@@ -13,6 +13,10 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  @media (max-width: 768px) {
+    width: 24px;
+    height: 24px;
+  }
 }
 .slick-track {
   padding: 20px 0px !important;

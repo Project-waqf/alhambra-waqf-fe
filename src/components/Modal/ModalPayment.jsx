@@ -10,9 +10,10 @@ import { apiRequest } from "../../api/apiRequest";
 import { HOST, CLIENT_KEY } from "../../strings";
 import { useWakafById } from "../../api/wakafSingle";
 import format from "../../helpers/formatRupiah";
-
 import Button from "../Button";
 import "./Modal.scss";
+import Spinner from "../Spinner";
+
 const INITIAL_DATA = {
   name: "",
   doa: "",
@@ -31,6 +32,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   const {
     handleSubmit,
     register,
+    reset,
     watch,
     setValue,
     formState: { errors },
@@ -73,19 +75,17 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   }, []);
 
   const onCheckout = async (data) => {
-    setLoading(true);
     if (!isLastStep) return next();
     const body = {
-      email: data.email,
-      name: data.name,
-      doa: data.doa,
+      email: methods.getValues("email"),
+      name: methods.getValues("name"),
+      doa: methods.getValues("doa"),
       gross_amount: newValueWakaf,
       id_wakaf: wakadById.id,
     };
-
+    setLoading(true);
     await apiRequest(`${HOST}/wakaf/pay`, "post", body)
       .then((res) => {
-        setLoading(false);
         const snapToken = res.token;
         snap.pay(snapToken, {
           onSuccess: function (result) {
@@ -104,13 +104,19 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
             console.log("customer closed the popup without finishing the payment");
           },
         });
+        // reset();
+        // handleCancel();
       })
       .catch((err) => {
         console.log(err.response);
+      })
+      .finally(() => {
+        setLoading(false);
       });
   };
 
-  const watchValueName = watch("name");
+  const watchValueName = watch("name", "");
+  console.log(watchValueName);
   const { currentIndex, step, isFirstStep, back, next, isLastStep } = useMuliStepForm([
     <PaymentTotalForm
       {...data}
@@ -143,15 +149,14 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
                 onClick={back}
               />
             )}
-            <div>
-              <Button
-                type="submit"
-                label={isLastStep ? "Bayar Sekarang" : "Selanjutnya"}
-                size="normal"
-                color="orange"
-                onClick={handleSubmit(onCheckout)}
-              />
-            </div>
+            <button
+              onClick={handleSubmit(onCheckout)}
+              className="button-payment flex justify-center items-center"
+              disabled={isLastStep ? loading : null}
+            >
+              {loading ? isLastStep ? <Spinner /> : null : null}
+              <p className="ml-2">{isLastStep ? "Bayar Sekarang" : "Selanjutnya"}</p>
+            </button>
           </div>
         }
         title={titleModal[currentIndex]}
@@ -159,7 +164,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
         onCancel={handleCancel}
         centered
       >
-        <form onSubmit={onCheckout}>{step}</form>
+        <form>{step}</form>
       </Modal>
     </>
   );
