@@ -15,7 +15,7 @@ import "../styles/detailWakaf.scss";
 import format from "../helpers/formatRupiah";
 import ModalPayment from "../components/Modal";
 import { Empty } from "antd";
-import { useMedia } from "use-media";
+import { useMediaQuery } from "react-responsive";
 import { Link } from "react-router-dom";
 import parser from "html-react-parser";
 
@@ -27,7 +27,7 @@ const DetailWakaf = () => {
   const resultPercent = Math.round((wakafById?.collected / wakafById?.fund_target) * 100);
 
   const isDataEmpty = Array.isArray(wakafById?.donors) && wakafById?.donors;
-  const isMobile = useMedia({ maxWidth: "768px" });
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
 
   const outputTextBody = useMemo(() => {
     const body = wakafById?.detail || "";

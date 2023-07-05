@@ -9,10 +9,8 @@ import useNewsSingle from "../../api/news";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { useMedia } from "use-media";
 export const CarouselBerita = () => {
   const { newsSingle, newsLoading } = useNewsSingle();
-  const isMobile = useMedia({ maxWidth: "768px" });
   const settings = {
     dots: false,
     infinite: true,

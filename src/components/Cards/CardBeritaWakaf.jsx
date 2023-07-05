@@ -4,13 +4,13 @@ import { Link, useParams } from "react-router-dom";
 import Typography from "../Typography/Typography";
 import ImageWithFallback from "../ImageWithFallback";
 import parser from "html-react-parser";
-import { useMedia } from "use-media";
+import { useMediaQuery } from "react-responsive";
 const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
   const outputText = useMemo(() => {
     const bodyNews = body || "";
     return parser(bodyNews);
   }, [body]);
-  const isMobile = useMedia({ maxWidth: "768px" });
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
 
   return (
     <div className="flex">

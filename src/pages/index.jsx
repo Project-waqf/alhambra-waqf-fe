@@ -19,13 +19,13 @@ import format from "../helpers/formatRupiah";
 import hero from "../assets/Hero.png";
 import Skeleton from "../components/Skeleton/Skeleton";
 import data from "../data/categories";
-import { useMedia } from "use-media";
+import { useMediaQuery } from "react-responsive";
 const Home = () => {
   const { wakaf, wakafErrorLoading } = useWakaf();
   const { newsSingle, newsLoading } = useNewsSingle();
   const { data: summaryWakaf, loading } = useSummary();
   const [selectedCategory, setSelectedCategory] = useState("");
-  const isMobile = useMedia({ maxWidth: "768px" });
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
 
   const filterItem = (category) => {
     const selectCategory = data.find((x) => x.category === category);

@@ -5,10 +5,10 @@ import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { HiOutlineChevronDown } from "react-icons/hi";
 import { Drawer, Dropdown, message, Space } from "antd";
 import Search from "../Search";
-import { useMedia } from "use-media";
+import { useMediaQuery } from "react-responsive";
 
 const Header = () => {
-  const isMobile = useMedia({ maxWidth: "768px" });
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
   const [open, setOpen] = useState(false);
 
   const navLinkStyle = ({ isActive }) => {
