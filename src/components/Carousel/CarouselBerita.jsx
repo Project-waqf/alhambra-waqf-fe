@@ -26,7 +26,7 @@ export const CarouselBerita = () => {
 
   return (
     <>
-      <Slider {...settings} className="relative ">
+      <Slider {...settings} className="relative">
         {newsSingle?.slice(0, 5)?.map((item, i) => {
           return (
             <div className="slider-berita">
