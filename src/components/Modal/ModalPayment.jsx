@@ -60,6 +60,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   };
   const newValueWakaf = parseInt(valueWakaf);
   Window.prototype.snap = null;
+
   useEffect(() => {
     const snapSrcURL = `${SNAP_URL}`;
     const midtransClientKey = `${CLIENT_KEY}`;
