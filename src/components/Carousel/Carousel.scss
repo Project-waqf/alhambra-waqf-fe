@@ -90,13 +90,14 @@ body {
   height: 23rem;
   max-height: 100vh;
   object-position: center;
+  border: none;
   @media (max-width: 768px) {
-    height: 10rem;
+    height: 14rem;
   }
 }
-// .slick-list {
-//   width: auto;
-// }
+.slick-list {
+  width: auto;
+}
 // .slick-dots {
 //   position: absolute;
 //   // bottom: 0.5rem;
