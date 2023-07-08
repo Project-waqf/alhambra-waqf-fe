@@ -20,11 +20,12 @@ export const CarouselBerita = () => {
     speed: 2500,
     arrows: false,
     cssEase: "linear",
+    pauseOnHover: true,
   };
 
   return (
     <>
-      <Slider {...settings} className="relative">
+      <Slider {...settings} className="relative w-[23.3rem] md:w-full">
         {newsSingle?.slice(0, 5)?.map((item, i) => {
           return (
             <div className="slider-berita">

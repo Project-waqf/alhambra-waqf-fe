@@ -7,11 +7,12 @@ import "../styles/main.scss";
 
 const Search = () => {
   const [wordEntered, setWordEntered] = useState("");
+  const [selectedTitle, setSelectedTitle] = useState("");
   const [options, setOptions] = useState([]);
   const { data: dataSearch } = useSearch();
   const navigate = useNavigate();
 
-  const handleSearch = async (value) => {
+  const handleSearch = async (value, valueTitle) => {
     setWordEntered(value);
     if (value.trim() === "") {
       setOptions([]);
@@ -46,7 +47,7 @@ const Search = () => {
     const selectedId = parseInt(value);
     const selectedItem = dataSearch.find((item) => item.id === selectedId);
     if (selectedItem) {
-      setWordEntered(option.label);
+      setSelectedTitle(selectedItem.title);
       navigate(`/kategori-wakaf/${selectedItem.id}`, {
         state: {
           query: selectedItem.title,
@@ -87,7 +88,7 @@ const Search = () => {
             prefix={<FiSearch className="text-text03" />}
             onChange={(e) => setWordEntered(e.target.value)}
             placeholder="Cari Program Wakaf"
-            value={wordEntered}
+            value={selectedTitle !== "" ? selectedTitle : wordEntered}
           />
         </AutoComplete>
       </form>

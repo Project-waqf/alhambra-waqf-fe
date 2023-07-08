@@ -50,7 +50,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
                 </Typography>
               </Link>
             </div>
-            <div className="w-full md:pt-3">
+            <div className="md:pt-3">
               <div className="flex justify-between">
                 <Typography color="primary-90" type="normal" variant="body3">
                   {format(collected, { withDashPostfix: false })}

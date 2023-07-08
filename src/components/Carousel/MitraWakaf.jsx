@@ -17,10 +17,37 @@ export const MitraWakaf = () => {
     centerPadding: "10px",
     pauseOnHover: true,
     arrows: false,
+    responsive: [
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 3,
+          slidesToScroll: 3,
+          infinite: true,
+          dots: true,
+        },
+      },
+      {
+        breakpoint: 600,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          initialSlide: 2,
+        },
+      },
+      {
+        breakpoint: 480,
+        settings: {
+          slidesToShow: 2,
+          slidesToScroll: 2,
+          initialSlide: 2,
+        },
+      },
+    ],
   };
   return (
     <>
-      <Slider {...settings} centerMode>
+      <Slider {...settings} className="">
         {mitraWakaf?.map((item, i) => {
           return (
             <div
