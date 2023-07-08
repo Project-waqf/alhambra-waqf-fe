@@ -72,7 +72,7 @@ const Kategori = () => {
     speed: 500,
     slidesToShow: 4,
     slidesToScroll: 4,
-    initialSlide: 0,
+    initialSlide: 1,
     centerPadding: "10px",
 
     nextArrow: <RightNavButton />,
@@ -115,7 +115,7 @@ const Kategori = () => {
               Pilihan Kategori Wakaf
             </Typography>
           </div>
-          <Slider {...settings} className="">
+          <Slider {...settings}>
             {data?.map((item, i) => (
               <div>
                 <CardCategory

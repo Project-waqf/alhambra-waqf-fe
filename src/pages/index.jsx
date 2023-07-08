@@ -37,14 +37,23 @@ const Home = () => {
   };
   return (
     <>
-      <section className="bg-whiteBg pt-[8rem] pb-[5rem] ">
+      <section className="bg-whiteBg pt-[7rem] pb-[5rem] ">
         <div className=" container">
           <div className=" md:grid md:grid-cols-2 ">
             <div>
-              <Typography variant="h2" type="bold" color="primary-90">
+              <Typography
+                variant="h2"
+                type="bold"
+                color="primary-90"
+                className="text-2xl leading-[32px]"
+              >
                 Mari Berlomba dan Ayo Berwakaf
               </Typography>
-              <Typography className="py-5 md:py-8 " variant="body3" color="neutral-90">
+              <Typography
+                className="py-5 md:py-8 text-xs leading-5"
+                variant="body3"
+                color="neutral-90"
+              >
                 Berbagi kepada sesama memberi jiwa rasa damai. Berbagi dengan tulus tanpa pamrih
                 memberikan perasaan suka cita. ayo berwakaf bersama kami
               </Typography>
@@ -62,7 +71,7 @@ const Home = () => {
         <div className="container">
           <div className="flex flex-col-reverse md:grid md:grid-cols-2 md:gap-x-6">
             <div>
-              <div className="grid grid-cols-2 gap-6 md:gap-8">
+              <div className="grid grid-cols-2 gap-y-6 md:gap-8 justify-items-center">
                 {data?.slice(0, 4)?.map((item, idx) => (
                   <Link
                     to={"/kategori-wakaf"}
@@ -90,11 +99,22 @@ const Home = () => {
             </div>
             <div className="md:pl-8">
               <div className="md:py-[4rem]">
-                <Typography color="btnColor">Kategori</Typography>
-                <Typography className="pt-9" variant="h2" color="primary-90" type="bold">
+                <Typography color="btnColor" className="text-sm leading-5">
+                  Kategori
+                </Typography>
+                <Typography
+                  className="pt-2 md:pt-9 text-2xl leading-[32px]"
+                  variant="h2"
+                  color="primary-90"
+                  type="bold"
+                >
                   Beberapa Program Wakaf kami untuk anda
                 </Typography>
-                <Typography className="py-5  md:py-8 md:pt-10 " variant="body3" color="neutral-90">
+                <Typography
+                  className="py-5 text-xs leading-5 md:py-8 md:pt-10 "
+                  variant="body3"
+                  color="neutral-90"
+                >
                   Kami memiliki beberapa kategori wakaf yang memambantu anda untuk menyalurkan wakaf
                   anda
                 </Typography>
@@ -108,10 +128,10 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <section className="bg-whiteBg py-[2.2rem] md:py-[4rem]">
+      <section className="bg-whiteBg pt-6 md:py-[4rem]">
         <div className="container">
           <div className="text-center pb-8">
-            <Typography variant="h3" color="navy" type="bold">
+            <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
               Ayo Mulai Berwakaf
             </Typography>
           </div>
@@ -129,7 +149,7 @@ const Home = () => {
               />
             ))}
           </div>
-          <div className="flex justify-center pt-4 pb-9">
+          <div className="flex justify-center pt-4">
             <Link to={"/kategori-wakaf"} className="no-underline">
               <Typography className="flex items-center text-center cursor-pointer" color="btnColor">
                 Lihat Lainnya
@@ -137,36 +157,39 @@ const Home = () => {
               </Typography>
             </Link>
           </div>
-          <Player />
-        </div>
-      </section>
 
-      <section className="bg-whiteBg ">
-        <div className="container">
-          <div className="text-center py-9">
-            <Typography variant="h3" color="navy" type="bold">
-              Berita Wakaf
-            </Typography>
+          <div className="pt-9">
+            <Player />
           </div>
-          <div className="md:grid md:grid-cols-2 gap-8">
-            {newsSingle?.slice(0, 2).map((item, i) => (
-              <CardBeritaHome
-                key={i}
-                id_news={item.id_news}
-                title={item.title}
-                body={item.body}
-                picture={item.picture}
-                updated_at={item.updated_at}
-              />
-            ))}
-          </div>
-          <div className=" flex justify-center py-7">
-            <Link to={"/berita-wakaf"} className="no-underline">
-              <Typography className="flex items-center text-center cursor-pointer" color="btnColor">
-                Lihat Lainnya
-                <IoIosArrowRoundForward size={30} className="pl-2" />
+          <div className="berita">
+            <div className="text-center py-9">
+              <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
+                Berita Wakaf
               </Typography>
-            </Link>
+            </div>
+            <div className="md:grid md:grid-cols-2 gap-8">
+              {newsSingle?.slice(0, 2).map((item, i) => (
+                <CardBeritaHome
+                  key={i}
+                  id_news={item.id_news}
+                  title={item.title}
+                  body={item.body}
+                  picture={item.picture}
+                  updated_at={item.updated_at}
+                />
+              ))}
+            </div>
+            <div className=" flex justify-center py-7">
+              <Link to={"/berita-wakaf"} className="no-underline">
+                <Typography
+                  className="flex items-center text-center cursor-pointer"
+                  color="btnColor"
+                >
+                  Lihat Lainnya
+                  <IoIosArrowRoundForward size={30} className="pl-2" />
+                </Typography>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
