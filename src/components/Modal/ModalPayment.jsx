@@ -7,7 +7,7 @@ import { useMuliStepForm } from "./useMuliStepForm";
 import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import { apiRequest } from "../../api/apiRequest";
-import { HOST, CLIENT_KEY } from "../../strings";
+import { HOST, CLIENT_KEY, SNAP_URL } from "../../strings";
 import { useWakafById } from "../../api/wakafSingle";
 import format from "../../helpers/formatRupiah";
 import Button from "../Button";
@@ -61,7 +61,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   const newValueWakaf = parseInt(valueWakaf);
   Window.prototype.snap = null;
   useEffect(() => {
-    const snapSrcURL = "https://app.sandbox.midtrans.com/snap/snap.js";
+    const snapSrcURL = `${SNAP_URL}`;
     const midtransClientKey = `${CLIENT_KEY}`;
     const script = document.createElement("script");
     script.src = snapSrcURL;

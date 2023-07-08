@@ -3,8 +3,8 @@ name: wakaf-fe
 # Controls when the workflow will run
 on:
   # Triggers the workflow on push or pull request events but only for the master branch
-  push:
-    branches: [main]
+  # push:
+  #   branches: [main]
   pull_request:
     branches: [main]
   # Allows you to run this workflow manually from the Actions tab
@@ -43,4 +43,4 @@ jobs:
             docker stop wakaf-fe
             docker rm wakaf-fe
             docker rmi faturfawkes/alhambra-fe
-            docker run --name wakaf-fe -p 5173:5173 -e VITE_REACT_APP_BASE_URL=${{ secrets.BASE_URL }} -e REACT_APP_CLIENT_KEY=${{secrets.REACT_APP_CLIENT_KEY}} -d faturfawkes/alhambra-fe:latest
+            docker run --name wakaf-fe -p 5173:5173 -e VITE_REACT_APP_BASE_URL=${{ secrets.BASE_URL }} -e REACT_APP_CLIENT_KEY=${{secrets.REACT_APP_CLIENT_KEY}} -e REACT_APP_SNAP=${{secrets.REACT_APP_SNAP}} -d faturfawkes/alhambra-fe:latest
