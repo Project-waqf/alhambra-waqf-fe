@@ -63,9 +63,11 @@
   &:disabled {
     background: var(--neutral-400, #edeef4);
   }
-}
-.label-input {
-  @apply text-base text-text03 font-medium pb-1;
+  @media (max-width: 768px) {
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+  }
 }
 
 .input-textArea {
@@ -138,6 +140,11 @@
 
   font-size: 20px;
   line-height: 27px;
+  @media (max-width: 768px) {
+    padding: 1rem;
+    font-size: 16px;
+    line-height: 20px;
+  }
 }
 .ant-modal-title {
   font-size: 20px !important;
@@ -153,8 +160,7 @@
   -webkit-box-orient: vertical;
 }
 .button-payment {
-  padding: 12px 30px;
-  width: 50%;
+  padding: 12px;
   border-radius: 8px;
   border: none;
   outline: none;
@@ -171,6 +177,32 @@
     background: #feeee2;
     cursor: not-allowed;
   }
+  @media (max-width: 768px) {
+    padding: 12px;
+  }
+}
+.button-back {
+  padding: 12px 30px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  background-color: inherit;
+  border: 1px solid #f98d3e;
+
+  font-size: 14px;
+  font-family: "Inter";
+  color: #f98d3e;
+  &:hover {
+    background: #bb9171;
+  }
+  &:disabled {
+    background: #feeee2;
+    cursor: not-allowed;
+  }
+  @media (max-width: 768px) {
+    padding: 12px;
+  }
 }
 // ------------ radio button input -----------
 .btnRadio {
@@ -180,10 +212,15 @@
   padding: 4px 12px;
   border-radius: 8px;
   background-color: #fff;
+  color: #f98d3e;
   &:hover {
     background-color: #f98d3e;
+    color: #fff;
   }
   transition: background-color 0.3s;
+  @media (max-width: 768px) {
+    padding: 4px 7px;
+  }
 }
 
 .container-input {
@@ -193,7 +230,16 @@
   grid-row-gap: 16px;
 }
 
-// .btnRadio input[type="radio"]:checked + label {
-//   background-color: #20b8be;
-//   border-radius: 4px;
-// }
+input[type="radio"].inputLabel {
+  /* Hide the default radio button appearance */
+  display: none;
+}
+
+input[type="radio"]:checked + .btnRadio {
+  background-color: #f98d3e;
+  color: #fff;
+}
+.btnRadio.active {
+  background-color: #f98d3e;
+  color: #fff;
+}

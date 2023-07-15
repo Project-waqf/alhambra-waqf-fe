@@ -25,23 +25,23 @@ const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
       <div className="ml-3 md:pl-9 md:w-[60%] flex flex-col justify-between">
         <div>
           <Link to={`/berita-wakaf/${id_news}`} className="no-underline decoration-transparent">
-            <p className="pb-1 capitalize text-xs text-text01 leading-5">{title}</p>
+            <p className="pb-1 capitalize md:text-base text-xs text-text01 leading-5">{title}</p>
           </Link>
           {!isMobile ? (
-            <Typography className="pt-2" type="body3" color="neutral-80">
+            <Typography className="pt-2" variant="btnS" color="neutral-80">
               {created_at}
             </Typography>
           ) : null}
 
           <Typography
             className="leading-snug pt-4 multiline-ellipsis-three text-[10px]"
-            // variant="body3"
+            variant="body3"
             color="neutral-90"
           >
             {outputText}
           </Typography>
         </div>
-        <div className="fles justify-start">
+        <div className={`flex ${isMobile ? "justify-start" : "justify-end"}`}>
           <Link to={`/berita-wakaf/${id_news}`} className="no-underline decoration-transparent">
             <Typography
               className="pt-4 cursor-pointer items-center flex text-[10px] left-4"
@@ -49,7 +49,6 @@ const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
               variant="body3"
             >
               Baca Selengkapnya
-              {/* <IoIosArrowRoundForward size={30} className="pl-1" /> */}
             </Typography>
           </Link>
         </div>

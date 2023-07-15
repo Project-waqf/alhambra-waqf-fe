@@ -1,7 +1,7 @@
 import Typography from "../../Typography/Typography";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { Progress } from "antd";
-import { Radio, Row } from "antd";
+
 import { useWakafById } from "../../../api/wakafSingle";
 import { useParams } from "react-router-dom";
 import format from "../../../helpers/formatRupiah";
@@ -63,44 +63,56 @@ export const PaymentTotalForm = ({
           className="h-[5rem] w-[8rem] md:h-[6rem]  md:w-[10rem] object-cover rounded-xl"
         />
         <div className=" ml-3 md:ml-5 flex flex-col">
-          <Typography color="neutral-90" variant="body3">
+          <Typography color="neutral-90" variant="body3" className="text-[10px] leading-5">
             Kategori <span className="text-btnColor capitalize">Wakaf {wakadById?.category}</span>
           </Typography>
           <Typography
             type="semibold"
             variant="body1"
             color="text01"
-            className="multiline-ellipsis capitalize pt-2"
+            className="multiline-ellipsis capitalize pt-2 text-sm leading-6"
           >
             {wakadById?.title}
           </Typography>
         </div>
       </div>
       <div className="pt-4">
-        <div className="between pb-2">
-          <Typography color="neutral-90" type="normal" variant="body3">
+        <div className="between md:pb-2">
+          <Typography
+            color="text03"
+            type="normal"
+            variant="body3"
+            className="text-[10px] leading-5"
+          >
             Terkumpul
           </Typography>
-          <Typography color="neutral-90" type="normal" variant="body3">
+          <Typography
+            color="text03"
+            type="normal"
+            variant="body3"
+            className="text-[10px] leading-5"
+          >
             Dana Dibutuhkan
           </Typography>
         </div>
         <div className="between">
-          <Typography color="primary-90" type="medium" variant="body2">
+          <Typography color="primary-90" type="medium" variant="body2" className="text-sm">
             {format(resultValue)}
           </Typography>
-          <Typography color="text01" type="medium" variant="body2">
+          <Typography color="text01" type="medium" variant="body2" className="text-sm">
             {format(wakadById?.fund_target)}
           </Typography>
         </div>
         <Progress percent={resultPercent} strokeColor={"#3862A5"} showInfo={false} />
-        <Typography className="flex justify-end">{wakadById?.due_date} Hari lagi</Typography>
+        <Typography color="text03" className="flex justify-end text-[10px] leading-5">
+          {wakadById?.due_date} Hari lagi
+        </Typography>
       </div>
-      <div className="pt-1">
-        <Typography variant="body1" color="text01" type="medium" className="pb-3">
+      <div className="py-6">
+        <Typography variant="body1" color="text01" type="medium" className="pb-3 text-sm">
           Nominal Donasi
         </Typography>
-        {/* <Row> */}
+
         {/* <Radio.Group
             options={optionsWithButton}
             onChange={onChangeBtn}
@@ -110,32 +122,30 @@ export const PaymentTotalForm = ({
             style={{ gap: 30 }}
             size="small"
           /> */}
-        <div className="container-input">
+        <div className="md:container-input grid grid-cols-3 gap-3">
           {optionsWithButton?.map((item) => (
             <label
-              htmlFor={`btnRadio-${item.value}`}
+              htmlFor={item.value}
               key={item.value}
-              className={`btnRadio cursor-pointer ${
-                valueWakaf === item.value ? "bg-btnColor" : ""
+              className={`btnRadio cursor-pointer sm:p-3 ${
+                valueWakaf === item.value ? "active" : ""
               }`}
             >
               <input
-                id={`btnRadio-${item.value}`}
+                id={item.value}
                 type="radio"
-                name="wakafAmount" // Use the same name for all radio buttons in the group
+                name="wakafAmount"
                 value={item.value}
-                checked={valueWakaf === item.value} // Mark the selected radio button as checked
-                onChange={onChangeBtn} // Handle the onChange event
+                checked={valueWakaf === item.value}
+                onChange={onChangeBtn}
                 className="hidden inputLabel"
               />
               {item.label}
             </label>
           ))}
         </div>
-        {/* </Row> */}
       </div>
-
-      <div className="pt-4 pb-4">
+      <div>
         <input
           ref={inputRef}
           onChange={onChangeValueWakaf}
@@ -145,7 +155,7 @@ export const PaymentTotalForm = ({
           id="input-pembayaran"
           type="text"
         />
-        <Typography color="text03" variant="normal" type="text">
+        <Typography color="text03" variant="normal" type="text" className="text-[10px] leading-4">
           Minimal wakaf Rp 5.000
         </Typography>
       </div>

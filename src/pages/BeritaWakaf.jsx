@@ -24,7 +24,7 @@ const BeritaWakaf = () => {
   return (
     <>
       <div className="container pb-[8rem]">
-        <section className="pt-[6rem] md:pt-[8rem] md:pb-[5rem]">
+        <section className="pt-[6rem] md:pt-[7rem] md:pb-6">
           <CarouselBerita />
         </section>
         <section className="space-y-9">

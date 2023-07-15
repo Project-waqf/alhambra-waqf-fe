@@ -9,8 +9,10 @@ import useNewsSingle from "../../api/news";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { useMediaQuery } from "react-responsive";
 export const CarouselBerita = () => {
   const { newsSingle, newsLoading } = useNewsSingle();
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
   const settings = {
     dots: false,
     infinite: true,
@@ -25,17 +27,22 @@ export const CarouselBerita = () => {
 
   return (
     <>
-      <Slider {...settings} className="relative w-[23.3rem] md:w-full">
+      <Slider {...settings} className="relative w-[23rem] md:w-full">
         {newsSingle?.slice(0, 5)?.map((item, i) => {
           return (
-            <div className="slider-berita">
+            <div className="sliderBerita">
               <img
                 src={item?.picture}
                 alt={"wakaf-photo" + i}
-                className="object-cover h-full w-full rounded-xl"
+                className="object-cover h-full w-full"
               />
-              <div className=" title-news backdrop-blur-sm">
-                <Typography color="white" variant="h5" type="normal" className="p-4 capitalize ">
+              <div className="title-news backdrop-blur-sm">
+                <Typography
+                  color="white"
+                  variant="h5"
+                  type="normal"
+                  className="p-4 capitalize multilineEllipsis"
+                >
                   {item?.title}
                 </Typography>
               </div>
