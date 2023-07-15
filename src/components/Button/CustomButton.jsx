@@ -1,14 +1,12 @@
 import React from "react";
 import clsx from "clsx";
-const Button = ({ id, label, onClick, onSubmit, color, size, disabled, type }) => {
+const Button = ({ className, id, label, onClick, onSubmit, color, size, disabled, type }) => {
   return (
     <button
       type={type}
       disabled={disabled}
       className={clsx(
-        `rounded-[8px] font-normal text-sm cursor-pointer ${
-          disabled ? "cursor-not-allowed" : "cursor-pointer"
-        }`,
+        ` rounded-lg cursor-pointer ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`,
         {
           "bg-btnColor border-none text-whiteBg hover:text-whiteBg hover:border-btnColor hover:bg-btnHover disabled:bg-disable ":
             color === "orange",
@@ -17,13 +15,11 @@ const Button = ({ id, label, onClick, onSubmit, color, size, disabled, type }) =
           "border-primary-100 bg-white text-primary-100": color === "primaryBorder",
         },
         {
-          "w-full py-3 px-4": size === "full",
-          "w-fit py-3 px-4": size === "fit",
-          "w-96 py-3 px-4": size === "large",
-          "w-80 py-3 px-4": size === "semiLarge",
-          "w-[230px] py-3": size === "normal",
-          "w-40 py-3 px-4": size === "base",
+          "py-4 px-9 md:py-4 md:px-20": size === "large",
+          "py-3 px-6 md:py-3 md:px-[3rem]": size === "medium",
+          "py-4 px-10": size === "small",
         },
+        className,
       )}
       id={id}
       onClick={onClick}
