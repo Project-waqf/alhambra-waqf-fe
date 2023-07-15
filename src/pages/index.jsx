@@ -45,12 +45,12 @@ const Home = () => {
                 variant="h2"
                 type="bold"
                 color="primary-90"
-                className="text-2xl leading-[32px]"
+                className="text-2xl leading-8"
               >
                 Mari Berlomba dan Ayo Berwakaf
               </Typography>
               <Typography
-                className="py-5 md:py-8 text-xs leading-5"
+                className="py-4 md:py-8 text-xs leading-5"
                 variant="body3"
                 color="neutral-90"
               >
@@ -58,7 +58,12 @@ const Home = () => {
                 memberikan perasaan suka cita. ayo berwakaf bersama kami
               </Typography>
               <Link to={"/kategori-wakaf"}>
-                <Button color="orange" label="Mulai Berwakaf" size="normal" />
+                <Button
+                  className="text-xs md:text-base font-normal"
+                  color="orange"
+                  label="Mulai Berwakaf"
+                  size="medium"
+                />
               </Link>
             </div>
             <div className="pt-5 md:pt-3">
@@ -92,7 +97,7 @@ const Home = () => {
               <div className="flex justify-center items-center pt-6">
                 {isMobile ? (
                   <Link to={"/kategori-wakaf"}>
-                    <Button label="Lihat Program Lainnya" color="orange" size="normal" />
+                    <Button label="Lihat Program Lainnya" color="orange" size="medium" />
                   </Link>
                 ) : null}
               </div>
@@ -120,7 +125,12 @@ const Home = () => {
                 </Typography>
                 {!isMobile ? (
                   <Link to={"/kategori-wakaf"}>
-                    <Button label="Lihat Program Lainnya" color="orange" size="normal" />
+                    <Button
+                      label="Lihat Program Lainnya"
+                      color="orange"
+                      size="medium"
+                      className="text-base"
+                    />
                   </Link>
                 ) : null}
               </div>
@@ -128,7 +138,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <section className="bg-whiteBg pt-6 md:py-[4rem]">
+      <section className="bg-whiteBg py-6 md:py-[4rem]">
         <div className="container">
           <div className="text-center pb-8">
             <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
@@ -151,23 +161,29 @@ const Home = () => {
           </div>
           <div className="flex justify-center pt-4">
             <Link to={"/kategori-wakaf"} className="no-underline">
-              <Typography className="flex items-center text-center cursor-pointer" color="btnColor">
+              <Typography
+                className="flex items-center text-center cursor-pointer text-xs"
+                color="btnColor"
+                variant="body1"
+              >
                 Lihat Lainnya
                 <IoIosArrowRoundForward size={30} className="pl-1" />
               </Typography>
             </Link>
           </div>
-
-          <div className="pt-9">
+          <div className="pt-9 md:pt-20 ">
             <Player />
           </div>
-          <div className="berita">
-            <div className="text-center py-9">
-              <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
-                Berita Wakaf
-              </Typography>
-            </div>
-            <div className="md:grid md:grid-cols-2 gap-8">
+          <div className="py-9 md:p-0">
+            <Typography
+              variant="h3"
+              color="navy"
+              type="bold"
+              className="text-xl text-center leading-7 md:pb-9 pb-4"
+            >
+              Berita Wakaf
+            </Typography>
+            <div className="grid md:grid-cols-2 md:gap-8 gap-4">
               {newsSingle?.slice(0, 2).map((item, i) => (
                 <CardBeritaHome
                   key={i}
@@ -179,29 +195,32 @@ const Home = () => {
                 />
               ))}
             </div>
-            <div className=" flex justify-center py-7">
-              <Link to={"/berita-wakaf"} className="no-underline">
-                <Typography
-                  className="flex items-center text-center cursor-pointer"
-                  color="btnColor"
-                >
-                  Lihat Lainnya
-                  <IoIosArrowRoundForward size={30} className="pl-2" />
-                </Typography>
-              </Link>
-            </div>
+            {!isMobile ? (
+              <div className=" flex justify-center py-7">
+                <Link to={"/berita-wakaf"} className="no-underline">
+                  <Typography
+                    className="flex items-center text-center cursor-pointer"
+                    color="btnColor"
+                    variant="body1"
+                  >
+                    Lihat Lainnya
+                    <IoIosArrowRoundForward size={30} className="pl-2" />
+                  </Typography>
+                </Link>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
-      <section className="container flex py-9 md:py-[6rem] items-center justify-evenly ">
+      <section className="container flex py-9 md:py-[6rem] items-center gap-3 md:justify-evenly">
         <CardIcon icon={jmlProgram} text="Jumlah Program" jumlah={summaryWakaf?.total_program} />
         <CardIcon icon={totalwakaf} text="Total Wakaf" jumlah={format(summaryWakaf?.total_wakaf)} />
         <CardIcon icon={investing} text="Jumlah Wakif" jumlah={summaryWakaf?.total_wakif} />
       </section>
-      <section className="bg-whiteBg py-9 md:py-[6rem] ">
+      <section className="bg-whiteBg py-6 md:py-[6rem] ">
         <div className="container">
-          <div className="text-center pb-9">
-            <Typography variant="h3" color="navy" type="bold">
+          <div className="text-center md:pb-9">
+            <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
               Mitra Wakaf Al Hambra
             </Typography>
           </div>

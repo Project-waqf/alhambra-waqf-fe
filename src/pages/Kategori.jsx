@@ -11,9 +11,11 @@ import { Empty } from "antd";
 import "../styles/category.scss";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import { useMediaQuery } from "react-responsive";
 const Kategori = () => {
   const [pageIndex, setPageIndex] = useState(1);
   const [selectedCategory, setSelectedCategory] = useState("pembangunan");
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
   const { wakafPagination, wakafPaginationLoading } = useWakafPagination(
     pageIndex,
     selectedCategory,
@@ -44,7 +46,7 @@ const Kategori = () => {
     const { onClick } = props;
     return (
       <div
-        className="slick-arrow absolute bottom-[4.3rem] md:bottom-[6.5rem] z-10 md:left-[-1rem] left-[-8px]"
+        className="slickArrow absolute bottom-[4.3rem] md:bottom-[6.5rem] z-10 md:left-[-1rem] left-[-8px]"
         onClick={onClick}
       >
         <img src={chevronLeft} alt="arrow_left" className="h-3 w-3" />
@@ -55,7 +57,7 @@ const Kategori = () => {
     const { onClick } = props;
     return (
       <div
-        className="slick-arrow rotate-180  absolute right-0 bottom-[4.3rem] md:bottom-[6.5rem]"
+        className="slickArrow rotate-180  absolute right-0 bottom-[4.3rem] md:bottom-[6.5rem]"
         onClick={onClick}
       >
         <img src={chevronLeft} alt="arrow_right" className="h-3 w-3" />
@@ -67,7 +69,7 @@ const Kategori = () => {
   const sortedWakaf = wakafPagination?.data?.sort((a, b) => b.id - a.id);
 
   const settings = {
-    dots: true,
+    dots: isMobile ? false : true,
     infinite: false,
     speed: 500,
     slidesToShow: 4,
@@ -108,16 +110,18 @@ const Kategori = () => {
 
   return (
     <>
-      <section className="pt-[8rem] pb-[5rem] ">
+      <section className="pt-[7rem] md:pt-[8rem] md:pb-[5rem] ">
         <div className=" container">
-          <div className=" md:flex justify-center pb-7">
-            <Typography className="md:leading-[55px]" type="bold" variant="h2" color="navy">
-              Pilihan Kategori Wakaf
-            </Typography>
-          </div>
-          <Slider {...settings}>
+          {!isMobile ? (
+            <div className=" md:flex justify-center pb-7">
+              <Typography className="md:leading-[55px]" type="bold" variant="h3" color="navy">
+                Pilihan Kategori Wakaf
+              </Typography>
+            </div>
+          ) : null}
+          <Slider {...settings} className="">
             {data?.map((item, i) => (
-              <div>
+              <div className="px-3">
                 <CardCategory
                   id={item.id}
                   title={item.title}
@@ -132,10 +136,10 @@ const Kategori = () => {
           </Slider>
         </div>
       </section>
-      <section className="bg-[#FBFBFB] py-[4rem]">
+      <section className="bg-[#FBFBFB] py-6 md:pt-12 md:pb-20">
         <div className=" container">
           <div className="md:flex pb-7 ">
-            <Typography variant="h3" type="bold" color="navy" className="capitalize">
+            <Typography variant="h3" type="bold" color="text01" className="capitalize text-lg">
               Program Wakaf {selectedCategory}
             </Typography>
           </div>
@@ -155,8 +159,15 @@ const Kategori = () => {
               ))}
             </div>
           ) : (
-            <div>
-              <Empty description="Maaf, Kategori wakaf ini belum tersedia" />
+            <div className="md:pt-12">
+              <Empty description={false} />
+              <Typography
+                className="text-center text-[10px] leading-5"
+                color="text03"
+                variant="body2"
+              >
+                Maaf, Kategori wakaf ini belum tersedia
+              </Typography>
             </div>
           )}
         </div>

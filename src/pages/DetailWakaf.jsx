@@ -35,18 +35,18 @@ const DetailWakaf = () => {
   }, [wakafById?.detail]);
   return (
     <>
-      <div className="w-full">
+      <div className="w-full mt-20 py-6 md:p-0">
         <img
           src={
             wakafById?.picture ||
             "https://images.pexels.com/photos/8148443/pexels-photo-8148443.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2"
           }
           alt="wakaf"
-          className="w-full h-[25rem] md:h-[35rem] object-cover object-center"
+          className="w-full h-[11rem] md:h-[35rem] object-cover object-center"
         />
       </div>
       <div className="container">
-        <section className="md:flex md:justify-between gap-[3rem] position_top">
+        <section className="md:flex md:justify-between gap-[3rem] md:relative md:top-[-15rem]">
           <div className="w-auto md:w-[80%]">
             {isMobile ? (
               <CardSimples
@@ -56,46 +56,78 @@ const DetailWakaf = () => {
                 br="12px"
                 className="shadow-custom mb-6"
               >
-                <Typography color="text03" variant="body3" type="normal">
+                <Typography
+                  color="text03"
+                  variant="body3"
+                  type="normal"
+                  className="text-[10px] leading-4"
+                >
                   Kategori&nbsp;
-                  <span className="text-sm text-btnColor font-semibold capitalize">
+                  <span className="text-[10px] leading-4 md:text-sm text-btnColor font-semibold capitalize">
                     {wakafById?.category}
                   </span>
                 </Typography>
-                <div className="flex justify-between pt-6">
-                  <Typography color="text03" type="normal" variant="btnXS">
-                    Terkumpul
-                  </Typography>
+                <div className="py-6">
+                  <div className="flex justify-between">
+                    <Typography
+                      color="text03"
+                      type="normal"
+                      variant="btnXS"
+                      className="text-[10px] leading-4"
+                    >
+                      Terkumpul
+                    </Typography>
 
-                  <Typography color="text03" type="normal" variant="btnXS">
-                    Dana Dibutuhkan
-                  </Typography>
-                </div>
-                <div className="flex justify-between pt-2">
-                  <Typography color="primary-90" type="semibold" variant="body1">
-                    {format(wakafById?.collected)}
-                  </Typography>
+                    <Typography
+                      color="text03"
+                      type="normal"
+                      variant="btnXS"
+                      className="text-[10px] leading-4"
+                    >
+                      Dana Dibutuhkan
+                    </Typography>
+                  </div>
+                  <div className="flex justify-between md:pt-2">
+                    <Typography
+                      color="primary-90"
+                      type="semibold"
+                      variant="body1"
+                      className="text-xs leading-5"
+                    >
+                      {format(wakafById?.collected)}
+                    </Typography>
 
-                  <Typography color="primary-90" type="semibold" variant="body1">
-                    {format(wakafById?.fund_target)}
-                  </Typography>
+                    <Typography
+                      color="primary-90"
+                      type="semibold"
+                      variant="body1"
+                      className="text-xs leading-5"
+                    >
+                      {format(wakafById?.fund_target)}
+                    </Typography>
+                  </div>
+                  <Progress percent={resultPercent} strokeColor={"#3862A5"} showInfo={false} />
+                  <div className="flex justify-end md:pt-2">
+                    <Typography
+                      color="text03"
+                      type="normal"
+                      variant="btnXS"
+                      className="text-[10px] leading-4"
+                    >
+                      {wakafById?.due_date} Hari lagi
+                    </Typography>
+                  </div>
                 </div>
-                <Progress percent={resultPercent} strokeColor={"#3862A5"} showInfo={false} />
-                <div className="flex justify-end pt-2">
-                  <Typography color="text03" type="normal" variant="btnXS">
-                    {wakafById?.due_date} Hari lagi
-                  </Typography>
-                </div>
-                <div className="flex justify-center pt-6">
+
+                <div className="flex justify-center">
                   <Button
                     color="orange"
-                    size="normal"
                     label="Wakaf Sekarang"
-                    className="w-12"
+                    className="px-20 py-3"
                     onClick={() => setShowModal(true)}
                   />
                 </div>
-                <div className="social_button">
+                <div className="socialButton">
                   <div className="btn_logo bg-whatsapp">
                     <FaWhatsapp size={25} />
                   </div>
@@ -196,13 +228,12 @@ const DetailWakaf = () => {
                 <div className="flex justify-center pt-6">
                   <Button
                     color="orange"
-                    size="normal"
+                    size="medium"
                     label="Wakaf Sekarang"
-                    className="w-12"
                     onClick={() => setShowModal(true)}
                   />
                 </div>
-                <div className="social_button">
+                <div className="socialButton">
                   <div className="btn_logo bg-whatsapp">
                     <FaWhatsapp size={25} />
                   </div>
@@ -249,7 +280,7 @@ const DetailWakaf = () => {
               <Typography color="text01" variant="body1" type="medium">
                 Doa Wakif
               </Typography>
-              <div className="overflow-x-hidden h-[15rem]">
+              <div className=" overflow-auto h-[15rem]">
                 {isDataEmpty ? (
                   wakafById?.donors?.map((item, idx) => {
                     return (
@@ -297,18 +328,27 @@ const DetailWakaf = () => {
             </CardSimples>
           </div>
         </section>
-        <section className="relative top-[-3rem] md:top-[-5rem]">
-          <div className="flex items-center justify-between pb-6">
-            <Typography color="text01" variant="body1" type="medium">
+        <section className="py-6 relative md:top-[-9rem]">
+          <div className="flex items-center justify-between pb-4">
+            <Typography
+              color="text01"
+              variant="body1"
+              type="medium"
+              className="text-base leading-6"
+            >
               Program Lainnya
             </Typography>
             <Link to={"/kategori-wakaf"} className="no-underline decoration-inherit">
-              <Typography className="cursor-pointer" color="btnColor" variant="body3">
+              <Typography
+                className="cursor-pointer text-sm leading-5"
+                color="btnColor"
+                variant="body3"
+              >
                 Lihat Lainnya
               </Typography>
             </Link>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-9">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-9">
             {wakaf?.slice(0, 3).map((item) => (
               <CardWakaf
                 key={item.id}
