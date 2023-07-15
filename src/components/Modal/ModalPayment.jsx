@@ -117,7 +117,8 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   };
 
   const watchValueName = watch("name", "");
-  console.log(watchValueName);
+  const watchValueDoa = watch("doa", "");
+
   const { currentIndex, step, isFirstStep, back, next, isLastStep } = useMuliStepForm([
     <PaymentTotalForm
       {...data}
@@ -127,7 +128,13 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
       inputRef={inputRef}
       register={register}
     />,
-    <UserForm {...data} updateFields={updateFields} register={register} errors={errors} />,
+    <UserForm
+      {...data}
+      updateFields={updateFields}
+      register={register}
+      errors={errors}
+      watchValueDoa={watchValueDoa}
+    />,
     <PaymentDetailForm
       {...data}
       watchValueName={watchValueName}
@@ -140,19 +147,15 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
     <>
       <Modal
         footer={
-          <div className="flex justify-between">
+          <div className="flex gap-4">
             {!isFirstStep && (
-              <Button
-                type="button"
-                label="Kembali"
-                size="normal"
-                color="orangeBorder"
-                onClick={back}
-              />
+              <button type="button" onClick={back} className="button-back w-full">
+                Kembali
+              </button>
             )}
             <button
               onClick={handleSubmit(onCheckout)}
-              className="button-payment flex justify-center items-center"
+              className="button-payment flex justify-center items-center  w-full"
               disabled={isLastStep ? loading : null}
             >
               {loading ? isLastStep ? <Spinner /> : null : null}
