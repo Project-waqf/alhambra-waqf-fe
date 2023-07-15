@@ -4,62 +4,12 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-// .dots {
-//   display: flex;
-//   padding: 10px 0;
-//   justify-content: center;
-// }
-
-// .dot {
-//   border: none;
-//   width: 6px;
-//   height: 6px;
-//   background: #c5c5c5;
-//   border-radius: 50%;
-//   margin: 0 5px;
-//   padding: 2px;
-//   cursor: pointer;
-// }
-
-// .dot:focus {
-//   outline: none;
-// }
-
-// .dot.active {
-//   background: #000;
-// }
-
-// .arrow {
-//   width: 30px;
-//   height: 30px;
-//   position: absolute;
-//   top: 50%;
-//   transform: translateY(-50%);
-//   -webkit-transform: translateY(-50%);
-//   fill: #fff;
-//   cursor: pointer;
-// }
-
-// .arrow--left {
-//   left: 5px;
-// }
-
-// .arrow--right {
-//   left: auto;
-//   right: 5px;
-// }
-
-// .arrow--disabled {
-//   fill: rgba(255, 255, 255, 0.5);
-// }
-// .slider {
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-//   height: 300px;
-//   max-height: 100vh;
-// }
+.multilineEllipsis {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+}
 // -------------- Mitra ------------
 .container-mitra {
   position: relative;
@@ -81,9 +31,17 @@ body {
   gap: 10px;
   border-radius: 8px;
 }
+.carousel-cell {
+  width: 66%;
+  height: 200px;
+  margin-right: 10px;
+  background: #8c8;
+  border-radius: 5px;
+  counter-increment: gallery-cell;
+}
 
 // -----------berita--------------
-.slider-berita {
+.sliderBerita {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,10 +56,7 @@ body {
 .slick-list {
   width: auto;
 }
-// .slick-dots {
-//   position: absolute;
-//   // bottom: 0.5rem;
-// }
+
 .title-news {
   position: relative;
   top: -3rem;
