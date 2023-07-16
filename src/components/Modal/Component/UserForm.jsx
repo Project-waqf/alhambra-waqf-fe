@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import Typography from "../../Typography/Typography";
-// import CheckBox from "../../Checkbox";
 import { HiOutlineExternalLink } from "react-icons/hi";
 import Checkbox from "antd/es/checkbox/Checkbox";
 import "../Modal.scss";
@@ -111,7 +110,7 @@ export const UserForm = ({ updateFields, register, errors, watchValueDoa }) => {
         </Typography>
       </div>
       <div className="flex">
-        <Checkbox onChange={(e) => e.target.checked} className="items-center">
+        <Checkbox onChange={(e) => e.target.checked} defaultChecked className="items-center">
           <Typography color="text03" variant="body3" className="text-[10px] leading-4sss">
             Saya menyetujui syarat dan ketentuan yang berlaku
           </Typography>

@@ -10,7 +10,7 @@ export const useNewsPagination = (pageIndex) => {
     data: news,
     mutate,
     error: beritaErrorLoading,
-  } = useSWR(HOST + `/news?status=online&page=${pageIndex}&isUser=true`, fetcher, {
+  } = useSWR(HOST + `/news?status=online&page=${pageIndex}&isUser=true&sort=desc`, fetcher, {
     use: [immutable],
   });
   const beritaLoading = !news && !beritaErrorLoading;

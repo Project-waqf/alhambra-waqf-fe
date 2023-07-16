@@ -10,7 +10,6 @@ import { apiRequest } from "../../api/apiRequest";
 import { HOST, CLIENT_KEY, SNAP_URL } from "../../strings";
 import { useWakafById } from "../../api/wakafSingle";
 import format from "../../helpers/formatRupiah";
-import Button from "../Button";
 import "./Modal.scss";
 import Spinner from "../Spinner";
 
@@ -29,6 +28,8 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   const methods = useForm();
   const titleModal = ["", "Lengkapi Data Berikut", "Detail Pembayaran"];
   const inputRef = useRef(null);
+
+  const isLessThanValue = valueWakaf < 5000;
   const {
     handleSubmit,
     register,
@@ -53,8 +54,8 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
       return { ...prev, ...fields };
     });
   };
-  const onChangeValueWakaf = (event) => {
-    const newValue = event.target.value.replace(/[^0-9]/g, "");
+  const onChangeValueWakaf = (e) => {
+    const newValue = e.target.value.replace(/[^0-9]/g, "");
     setValueWakaf(newValue);
     setValue("valueWakaf", newValue); // Update the form value
   };
@@ -127,6 +128,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
       onChangeValueWakaf={onChangeValueWakaf}
       inputRef={inputRef}
       register={register}
+      errors={errors}
     />,
     <UserForm
       {...data}
@@ -156,7 +158,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
             <button
               onClick={handleSubmit(onCheckout)}
               className="button-payment flex justify-center items-center  w-full"
-              disabled={isLastStep ? loading : null}
+              disabled={isLastStep ? loading : isLessThanValue}
             >
               {loading ? isLastStep ? <Spinner /> : null : null}
               <p className="ml-2">{isLastStep ? "Bayar Sekarang" : "Selanjutnya"}</p>
