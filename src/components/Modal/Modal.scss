@@ -101,29 +101,29 @@
   border-color: #f98d3e;
 }
 
-.btn-back {
-  background-color: white;
-  border-color: #f98d3e;
-  font-size: 16px;
-  border-radius: 12px;
-  color: #f98d3e;
-  cursor: pointer;
-  border: 1px solid #f98d3e;
-  border-radius: 8px;
-  width: 220px;
-  height: 40px;
-}
-.btn-next {
-  background-color: #f98d3e;
-  font-size: 16px;
-  border-radius: 12px;
-  color: white;
-  cursor: pointer;
-  border: 1px solid #f98d3e;
-  border-radius: 8px;
-  width: 220px;
-  height: 40px;
-}
+// .btn-back {
+//   background-color: white;
+//   border-color: #f98d3e;
+//   font-size: 16px;
+//   border-radius: 12px;
+//   color: #f98d3e;
+//   cursor: pointer;
+//   border: 1px solid #f98d3e;
+//   border-radius: 8px;
+//   width: 220px;
+//   height: 40px;
+// }
+// .btn-next {
+//   background-color: #f98d3e;
+//   font-size: 16px;
+//   border-radius: 12px;
+//   color: white;
+//   cursor: pointer;
+//   border: 1px solid #f98d3e;
+//   border-radius: 8px;
+//   width: 220px;
+//   height: 40px;
+// }
 .flexBetween {
   @apply flex;
   @apply justify-between;
@@ -195,6 +195,7 @@
   color: #f98d3e;
   &:hover {
     background: #bb9171;
+    color: #fff;
   }
   &:disabled {
     background: #feeee2;
