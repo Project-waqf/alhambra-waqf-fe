@@ -13,6 +13,7 @@ export const PaymentTotalForm = ({
   valueWakaf,
   onChangeValueWakaf,
   register,
+  errors,
 }) => {
   let { id_wakaf } = useParams();
   const { data: wakadById, error } = useWakafById(id_wakaf);
@@ -52,9 +53,9 @@ export const PaymentTotalForm = ({
     },
   ];
   const resultPercent = Math.round((valueWakaf / wakadById?.fund_target) * 100);
-
+  const isLessThanValue = valueWakaf < 5000;
   const resultValue = wakadById?.collected + valueWakaf;
-
+  console.log(valueWakaf);
   return (
     <>
       <div className="flex flex-row">
@@ -113,15 +114,6 @@ export const PaymentTotalForm = ({
           Nominal Donasi
         </Typography>
 
-        {/* <Radio.Group
-            options={optionsWithButton}
-            onChange={onChangeBtn}
-            value={valueWakaf}
-            optionType="button"
-            buttonStyle="outline"
-            style={{ gap: 30 }}
-            size="small"
-          /> */}
         <div className="md:container-input grid grid-cols-3 gap-3">
           {optionsWithButton?.map((item) => (
             <label
@@ -155,9 +147,16 @@ export const PaymentTotalForm = ({
           id="input-pembayaran"
           type="text"
         />
-        <Typography color="text03" variant="normal" type="text" className="text-[10px] leading-4">
-          Minimal wakaf Rp 5.000
-        </Typography>
+
+        {isLessThanValue ? (
+          <Typography variant="normal" type="text" className="text-[10px] text-red-700 leading-4">
+            Minimal wakaf Rp 5.000
+          </Typography>
+        ) : (
+          <Typography color="text03" variant="normal" type="text" className="text-[10px] leading-4">
+            Minimal wakaf Rp 5.000
+          </Typography>
+        )}
       </div>
     </>
   );
