@@ -1,14 +1,16 @@
 import React from "react";
 import { CardSimples } from "./Styled";
 import Typography from "../Typography/Typography";
+import ImageWithFallback from "../ImageWithFallback";
 const CardAssetWakaf = ({ data }) => {
   return (
     <>
       {data?.map((item, idx) => {
         return (
           <CardSimples bg="white" height="auto" width="auto" br="12px" className="shadow-custom ">
-            <img
-              src="https://ik.imagekit.io/tvlk/blog/2020/04/Masjid-Raya-Medan-Wikipedia.jpg"
+            <ImageWithFallback
+              src={item?.picture}
+              fallbackSrc="src\assets\Image.png"
               alt="asset-wakaf"
               className="object-cover rounded-lg h-[11rem] md:h-[20rem] w-full"
             />
