@@ -164,25 +164,7 @@ const DetailWakaf = () => {
                 type="normal"
                 className=" text-justify text-clip"
               >
-                Warga Palestina, Sheraze Aliya Gaza membagikan video progress pembangunan masjid
-                tersebut lewat video yang diunggah di akun Instagramnya, @sheraze_aliya_gaza. Di
-                video tersebut, terlihat bahwa progres pembangunan Masjid Syaikh Ajlin sudah
-                memasuki tahap akhir.
-                <br />
-                <br />
                 {outputTextBody}
-                Warga Palestina, Sheraze Aliya Gaza membagikan video progress pembangunan masjid
-                tersebut lewat video yang diunggah di akun Instagramnya, @sheraze_aliya_gaza. Di
-                video tersebut, terlihat bahwa progres pembangunan Masjid Syaikh Ajlin sudah
-                memasuki tahap akhir Warga Palestina, Sheraze Aliya Gaza membagikan video progress
-                pembangunan masjid tersebut lewat video yang diunggah di akun Instagramnya,
-                @sheraze_aliya_gaza.
-                <br />
-                <br /> Di video tersebut, terlihat bahwa progres pembangunan Masjid Syaikh Ajlin
-                sudah memasuki tahap akhir Warga Palestina, Sheraze Aliya Gaza membagikan video
-                progress pembangunan masjid tersebut lewat video yang diunggah di akun Instagramnya,
-                @sheraze_aliya_gaza. Di video tersebut, terlihat bahwa progres pembangunan Masjid
-                Syaikh Ajlin sudah memasuki tahap akhir
               </Typography>
             </CardSimples>
           </div>
