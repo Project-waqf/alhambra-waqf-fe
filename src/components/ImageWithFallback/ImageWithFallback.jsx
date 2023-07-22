@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const ImageWithFallback = ({ src, fallbackSrc, alt, className, ...props }) => {
+const ImageWithFallback = ({ src, fallbackSrc, alt, height, width, className, ...props }) => {
   const [imageSrc, setImageSrc] = useState(src);
 
   const handleImageError = () => {
@@ -14,6 +14,8 @@ const ImageWithFallback = ({ src, fallbackSrc, alt, className, ...props }) => {
       alt={alt}
       onError={handleImageError}
       className={className}
+      height={height}
+      width={width}
       {...props}
     />
   );
