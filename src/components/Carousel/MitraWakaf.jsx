@@ -1,18 +1,14 @@
 import React, { useState, useEffect } from "react";
 import useMitra from "../../api/mitraWakaf";
-import { useMediaQuery } from "react-responsive";
 import { usePausableAutoplay } from "../../lib/keen-slider/usePausableAutoplay";
 import { ResizePlugin } from "../../lib/keen-slider/ResizePlugin";
 import "keen-slider/keen-slider.min.css";
-import useWasInViewPort from "../../helpers/useWasInViewPort";
 import { useKeenSlider } from "keen-slider/react";
 import Typography from "../Typography";
 import "./MitraWakaf.scss";
 export const MitraWakaf = ({ className }) => {
-  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
   const { data: mitraWakaf } = useMitra();
   const [isSliderLoaded, setIsSliderLoaded] = useState(false);
-  const [wasInViewPort, containerRef] = useWasInViewPort();
   const [sliderRef, slider] = useKeenSlider(
     {
       initial: 0,
@@ -41,14 +37,14 @@ export const MitraWakaf = ({ className }) => {
   });
 
   useEffect(() => {
-    if (wasInViewPort && isSliderLoaded) {
+    if (isSliderLoaded) {
       setPause(false);
     }
-  }, [isSliderLoaded, wasInViewPort]);
+  }, [isSliderLoaded]);
 
   return (
     <>
-      <section className="bg-whiteBg py-6 md:py-[6rem]" ref={containerRef}>
+      <section className="bg-whiteBg py-6 md:py-[6rem]">
         <div className={className}>
           <div className="sliderContainer">
             <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
