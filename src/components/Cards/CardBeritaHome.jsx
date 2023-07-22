@@ -3,8 +3,10 @@ import Typography from "../Typography/Typography";
 import parser from "html-react-parser";
 import ImageWithFallback from "../ImageWithFallback";
 import { Link } from "react-router-dom";
+import { useMediaQuery } from "react-responsive";
 
 const CardBeritaHome = ({ title, body, picture, id_news }) => {
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
   const outputText = useMemo(() => {
     const bodyNews = body || "";
     return parser(bodyNews);
@@ -15,14 +17,19 @@ const CardBeritaHome = ({ title, body, picture, id_news }) => {
       preventScrollReset={true}
       className="no-underline decoration-transparent"
     >
-      <div className="">
+      <div>
         <div className="flex flex-row">
-          <ImageWithFallback
-            fallbackSrc="src\assets\Image.png"
-            src={picture}
-            className="object-cover rounded md:rounded-xl w-[5.5rem] h-[6.375rem] md:h-[7.8rem] md:w-[11rem]"
-            alt="Foto Wakaf"
-          />
+          <div className=" flex justify-center">
+            <ImageWithFallback
+              fallbackSrc="src\assets\Image.png"
+              src={picture}
+              className="object-cover rounded md:rounded-xl"
+              alt="Foto Wakaf"
+              width={isMobile ? 86 : 191}
+              height={isMobile ? 102 : 125}
+            />
+          </div>
+
           <div className="ml-3 w-full flex flex-col justify-between">
             <Typography
               color="text01"
