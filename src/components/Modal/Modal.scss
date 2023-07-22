@@ -52,7 +52,7 @@
 }
 .input-text {
   outline: none;
-  padding: 1.1rem 1rem;
+  padding: 1rem;
   color: #27303e;
   background: #fbfbfb;
   border: 1px solid #c9c9c9;
@@ -85,10 +85,6 @@
   padding-top: 12px;
   padding-left: 16px;
 }
-.required-field::before {
-  content: "*";
-  color: red;
-}
 
 .ant-checkbox-checked .ant-checkbox-inner {
   background-color: #f98d3e;
@@ -101,29 +97,6 @@
   border-color: #f98d3e;
 }
 
-// .btn-back {
-//   background-color: white;
-//   border-color: #f98d3e;
-//   font-size: 16px;
-//   border-radius: 12px;
-//   color: #f98d3e;
-//   cursor: pointer;
-//   border: 1px solid #f98d3e;
-//   border-radius: 8px;
-//   width: 220px;
-//   height: 40px;
-// }
-// .btn-next {
-//   background-color: #f98d3e;
-//   font-size: 16px;
-//   border-radius: 12px;
-//   color: white;
-//   cursor: pointer;
-//   border: 1px solid #f98d3e;
-//   border-radius: 8px;
-//   width: 220px;
-//   height: 40px;
-// }
 .flexBetween {
   @apply flex;
   @apply justify-between;
@@ -214,6 +187,9 @@
   border-radius: 8px;
   background-color: #fff;
   color: #f98d3e;
+  &:disabled {
+    background-color: #27303e !important;
+  }
   &:hover {
     background-color: #f98d3e;
     color: #fff;
@@ -234,8 +210,16 @@
 input[type="radio"].inputLabel {
   /* Hide the default radio button appearance */
   display: none;
+  &:disabled {
+    background-color: #27303e;
+  }
 }
-
+.btnRadio.disabled {
+  background-color: #feeee2;
+  color: #fbfbfb;
+  border: none;
+  cursor: no-drop;
+}
 input[type="radio"]:checked + .btnRadio {
   background-color: #f98d3e;
   color: #fff;
@@ -243,4 +227,8 @@ input[type="radio"]:checked + .btnRadio {
 .btnRadio.active {
   background-color: #f98d3e;
   color: #fff;
+}
+.required-field::after {
+  content: "*";
+  color: red;
 }

@@ -12,10 +12,12 @@ import "../styles/category.scss";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { useMediaQuery } from "react-responsive";
+
 const Kategori = () => {
-  const [pageIndex, setPageIndex] = useState(1);
-  const [selectedCategory, setSelectedCategory] = useState("pembangunan");
   const isMobile = useMediaQuery({ query: "(max-width:768px)" });
+  const [pageIndex, setPageIndex] = useState(1);
+  const [selectTitle, setSelectTitle] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("pembangunan");
   const { wakafPagination, wakafPaginationLoading } = useWakafPagination(
     pageIndex,
     selectedCategory,
@@ -25,6 +27,7 @@ const Kategori = () => {
     const selectCategory = data.find((x) => x.category === category);
     if (selectCategory) {
       setSelectedCategory(selectCategory.category);
+      setSelectTitle(selectCategory.titleWakaf);
     } else {
       setSelectedCategory(...selectedCategory, category);
     }
@@ -63,11 +66,10 @@ const Kategori = () => {
         <img src={chevronLeft} alt="arrow_right" className="h-3 w-3" />
       </div>
     );
-    0.5;
   }
   const isDataEmpty = Array.isArray(wakafPagination?.data) && wakafPagination?.data;
   const sortedWakaf = wakafPagination?.data?.sort((a, b) => b.id - a.id);
-
+  console.log("aka", selectedCategory);
   const settings = {
     dots: isMobile ? false : true,
     infinite: false,
@@ -119,7 +121,7 @@ const Kategori = () => {
               </Typography>
             </div>
           ) : null}
-          <Slider {...settings} className="">
+          <Slider {...settings}>
             {data?.map((item, i) => (
               <div className="px-3">
                 <CardCategory
@@ -140,7 +142,7 @@ const Kategori = () => {
         <div className=" container">
           <div className="md:flex pb-7 ">
             <Typography variant="h3" type="bold" color="text01" className="capitalize text-lg">
-              Program Wakaf {selectedCategory}
+              Program Wakaf {selectTitle}
             </Typography>
           </div>
           {isDataEmpty ? (

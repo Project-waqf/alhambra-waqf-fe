@@ -20,20 +20,16 @@ export const PaymentTotalForm = ({
 
   const optionsWithButton = [
     {
-      label: "Rp 5.000",
-      value: 5000,
-    },
-    {
-      label: "Rp 10.000",
-      value: 10000,
-    },
-    {
       label: "Rp 50.000",
       value: 50000,
     },
     {
       label: "Rp 100.000",
       value: 100000,
+    },
+    {
+      label: "Rp 250.000",
+      value: 250000,
     },
     {
       label: "Rp 500.000",
@@ -43,18 +39,24 @@ export const PaymentTotalForm = ({
       label: "Rp 1.000.000",
       value: 1000000,
     },
+
     {
-      label: "Rp 2.000.000",
-      value: 2000000,
+      label: "Rp 2.500.000",
+      value: 2500000,
     },
+    {
+      label: "Rp 5.000.000",
+      value: 5000000,
+    },
+
     {
       label: "Maksimal",
       value: wakadById?.fund_target - wakadById?.collected,
     },
   ];
   const resultPercent = Math.round((valueWakaf / wakadById?.fund_target) * 100);
-  const isLessThanValue = valueWakaf < 5000;
-  const resultValue = wakadById?.collected + valueWakaf;
+  const isLessThanValue = valueWakaf < 1 || NaN;
+  const isMoreThanValue = wakadById?.fund_target < valueWakaf;
   console.log(valueWakaf);
   return (
     <>
@@ -98,7 +100,7 @@ export const PaymentTotalForm = ({
         </div>
         <div className="between">
           <Typography color="primary-90" type="medium" variant="body2" className="text-sm">
-            {format(resultValue)}
+            {format(valueWakaf)}
           </Typography>
           <Typography color="text01" type="medium" variant="body2" className="text-sm">
             {format(wakadById?.fund_target)}
@@ -121,7 +123,7 @@ export const PaymentTotalForm = ({
               key={item.value}
               className={`btnRadio cursor-pointer sm:p-3 ${
                 valueWakaf === item.value ? "active" : ""
-              }`}
+              } ${wakadById?.fund_target < item.value ? "disabled" : ""}`}
             >
               <input
                 id={item.value}
@@ -131,6 +133,7 @@ export const PaymentTotalForm = ({
                 checked={valueWakaf === item.value}
                 onChange={onChangeBtn}
                 className="hidden inputLabel"
+                disabled={wakadById?.fund_target < item.value}
               />
               {item.label}
             </label>
@@ -148,15 +151,21 @@ export const PaymentTotalForm = ({
           type="text"
         />
 
-        {isLessThanValue ? (
+        {isLessThanValue && isMoreThanValue ? (
+          <>
+            <Typography variant="normal" type="text" className="text-[10px] text-red-700 leading-4">
+              Nominal harus diisi
+            </Typography>
+          </>
+        ) : isLessThanValue ? (
           <Typography variant="normal" type="text" className="text-[10px] text-red-700 leading-4">
-            Minimal wakaf Rp 5.000
+            Nominal harus diisi
           </Typography>
-        ) : (
-          <Typography color="text03" variant="normal" type="text" className="text-[10px] leading-4">
-            Minimal wakaf Rp 5.000
+        ) : isMoreThanValue ? (
+          <Typography variant="normal" type="text" className="text-[10px] text-red-700 leading-4">
+            Maksimal wakaf {format(wakadById?.fund_target)}
           </Typography>
-        )}
+        ) : null}
       </div>
     </>
   );

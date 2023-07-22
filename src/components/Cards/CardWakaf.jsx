@@ -26,7 +26,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
             alt="Foto Wakaf"
           />
         </div>
-        <div className="w-[100%]">
+        <div className="w-[100%] ml-2 md:ml-0">
           <Typography
             className="md:py-3 pb-1 capitalize text-xs leading-5"
             color="btnColor"

@@ -19,7 +19,7 @@ export default function DetailBerita() {
     <div className="container pt-[6.5rem] md:pt-[8rem] pb-[5rem]">
       <div className="w-full">
         <img
-          src="https://i0.wp.com/konsultasisyariah.com/wp-content/uploads/2017/02/tanah-wakaf-masjid.jpg"
+          src={newsById?.picture}
           alt="berita"
           className="w-full h-36 md:h-[25rem] object-cover rounded-[5px]"
         />

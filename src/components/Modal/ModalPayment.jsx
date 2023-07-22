@@ -1,10 +1,9 @@
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import { Modal } from "antd";
 import { PaymentTotalForm } from "./Component/PaymentTotalForm";
 import { UserForm } from "./Component/UserForm";
 import { PaymentDetailForm } from "./Component/PaymentDetailForm";
 import { useMuliStepForm } from "./useMuliStepForm";
-import { useForm } from "react-hook-form";
 import { useParams } from "react-router-dom";
 import { apiRequest } from "../../api/apiRequest";
 import { HOST, CLIENT_KEY, SNAP_URL } from "../../strings";
@@ -13,32 +12,26 @@ import format from "../../helpers/formatRupiah";
 import "./Modal.scss";
 import Spinner from "../Spinner";
 
-const INITIAL_DATA = {
-  name: "",
-  doa: "",
-  email: "",
-};
-
 export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   let { id_wakaf } = useParams();
-  const [data, setData] = useState(INITIAL_DATA);
-  const [valueWakaf, setValueWakaf] = useState(5000);
-  const [loading, setLoading] = useState(false);
-  const { data: wakadById, error } = useWakafById(id_wakaf);
-  const methods = useForm();
   const titleModal = ["", "Lengkapi Data Berikut", "Detail Pembayaran"];
+  const [valueWakaf, setValueWakaf] = useState(0);
+  const [fullName, setFullName] = useState("");
+  const [email, setEmail] = useState("");
+  const [doa, setDoa] = useState("");
+
+  const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const { data: wakadById } = useWakafById(id_wakaf);
   const inputRef = useRef(null);
+  const [isChecked, setIsChecked] = useState(false);
+  const [count, setCount] = useState(0);
+  const [errorValue, setErrorValue] = useState("");
 
-  const isLessThanValue = valueWakaf < 5000;
-  const {
-    handleSubmit,
-    register,
-    reset,
-    watch,
-    setValue,
-    formState: { errors },
-  } = methods;
-
+  const maxLength = 80;
+  const isLessThanValue = valueWakaf < 1 || NaN;
+  const doaMoreThanValue = count > maxLength;
+  const isMoreThanValue = wakadById?.fund_target < valueWakaf;
   useEffect(() => {
     if (inputRef.current) {
       inputRef.current.value = format(valueWakaf);
@@ -49,17 +42,46 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
     setValueWakaf(value);
   };
 
-  const updateFields = (fields = INITIAL_DATA) => {
-    setData((prev) => {
-      return { ...prev, ...fields };
-    });
+  const reset = () => {
+    setFullName("");
+    setDoa("");
+    setEmail("");
   };
+
+  const handleTextareaChange = (e) => {
+    const value = e.target.value;
+    setCount(value.length);
+    setDoa(value);
+    if (value.length > maxLength) {
+      setError(true);
+      return;
+    }
+    setError(false);
+  };
+  const handleInputName = (e) => {
+    // const value = e.target.value;
+    // if (!isChecked) {
+    //   setName(value);
+    // }
+    const value = e.target.value;
+    setFullName(value);
+  };
+
+  const onChangeCheckbox = (e) => {
+    const checked = e.target.checked;
+    setIsChecked(checked);
+
+    setFullName("Hamba Allah");
+    setValidationError("");
+  };
+
   const onChangeValueWakaf = (e) => {
     const newValue = e.target.value.replace(/[^0-9]/g, "");
     setValueWakaf(newValue);
-    setValue("valueWakaf", newValue); // Update the form value
+    // setValue("valueWakaf", newValue); // Update the form value
   };
   const newValueWakaf = parseInt(valueWakaf);
+
   Window.prototype.snap = null;
 
   useEffect(() => {
@@ -76,101 +98,110 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
     };
   }, []);
 
-  const onCheckout = async (data) => {
-    if (!isLastStep) return next();
-    const body = {
-      email: methods.getValues("email"),
-      name: methods.getValues("name"),
-      doa: methods.getValues("doa"),
-      gross_amount: newValueWakaf,
-      id_wakaf: wakadById.id,
-    };
-    setLoading(true);
-    await apiRequest(`${HOST}/wakaf/pay`, "post", body)
-      .then((res) => {
-        const snapToken = res.token;
-        snap.pay(snapToken, {
-          onSuccess: function (result) {
-            console.log("success");
-            console.log(result);
-          },
-          onPending: function (result) {
-            console.log("pending");
-            console.log(result);
-          },
-          onError: function (result) {
-            console.log("error");
-            console.log(result);
-          },
-          onClose: function () {
-            console.log("customer closed the popup without finishing the payment");
-          },
-        });
-        // reset();
-        // handleCancel();
-      })
-      .catch((err) => {
-        console.log(err.response);
-      })
-      .finally(() => {
-        setLoading(false);
-      });
-  };
-
-  const watchValueName = watch("name", "");
-  const watchValueDoa = watch("doa", "");
-
   const { currentIndex, step, isFirstStep, back, next, isLastStep } = useMuliStepForm([
     <PaymentTotalForm
-      {...data}
       onChangeBtn={onChangeBtn}
       valueWakaf={newValueWakaf}
       onChangeValueWakaf={onChangeValueWakaf}
       inputRef={inputRef}
-      register={register}
-      errors={errors}
     />,
     <UserForm
-      {...data}
-      updateFields={updateFields}
-      register={register}
-      errors={errors}
-      watchValueDoa={watchValueDoa}
+      handleInputName={handleInputName}
+      isChecked={isChecked}
+      onChangeCheckbox={onChangeCheckbox}
+      validationError={error}
+      setFullName={setFullName}
+      setEmail={setEmail}
+      handleTextareaChange={handleTextareaChange}
+      fullName={fullName}
+      email={email}
+      doa={doa}
+      countCharacter={count}
     />,
-    <PaymentDetailForm
-      {...data}
-      watchValueName={watchValueName}
-      valueWakaf={newValueWakaf}
-      wakafById={wakadById}
-    />,
+    <PaymentDetailForm valueWakaf={newValueWakaf} wakafById={wakadById} name={fullName} />,
   ]);
+
+  const handleCheckOut = useCallback(
+    async (e) => {
+      e.preventDefault();
+      if (!isLastStep) return next();
+      if (currentIndex === 1) {
+        if (fullName.length == 0) {
+          setError(true);
+          return;
+        }
+      }
+      const body = {
+        email: email,
+        name: fullName,
+        doa: doa,
+        gross_amount: newValueWakaf,
+        id_wakaf: wakadById.id,
+      };
+      setLoading(true);
+      await apiRequest(`${HOST}/wakaf/pay`, "post", body)
+        .then((res) => {
+          const snapToken = res.token;
+          snap.pay(snapToken, {
+            onSuccess: function (result) {
+              console.log("success");
+              console.log(result);
+            },
+            onPending: function (result) {
+              console.log("pending");
+              console.log(result);
+            },
+            onError: function (result) {
+              console.log("error");
+              console.log(result);
+            },
+            onClose: function () {
+              console.log("customer closed the popup without finishing the payment");
+            },
+          });
+          reset();
+        })
+        .catch((err) => {
+          console.log(err.response);
+        })
+        .finally(() => {
+          setLoading(false);
+        });
+    },
+    [fullName, email, doa, newValueWakaf],
+  );
 
   return (
     <>
       <Modal
-        footer={
-          <div className="flex gap-4">
+        footer={false}
+        title={titleModal[currentIndex]}
+        open={isModalOpen}
+        onCancel={() => {
+          handleCancel();
+          reset();
+        }}
+        centered
+      >
+        <form onSubmit={handleCheckOut}>
+          {step}
+          <div className="flex gap-4 mt-4">
             {!isFirstStep && (
               <button type="button" onClick={back} className="button-back w-full">
                 Kembali
               </button>
             )}
             <button
-              onClick={handleSubmit(onCheckout)}
+              type="submit"
               className="button-payment flex justify-center items-center  w-full"
-              disabled={isLastStep ? loading : isLessThanValue}
+              disabled={isLastStep ? loading : isLessThanValue || isMoreThanValue}
+              s
             >
               {loading ? isLastStep ? <Spinner /> : null : null}
               <p className="ml-2">{isLastStep ? "Bayar Sekarang" : "Selanjutnya"}</p>
             </button>
           </div>
-        }
-        title={titleModal[currentIndex]}
-        open={isModalOpen}
-        onCancel={handleCancel}
-        centered
-      >
-        <form>{step}</form>
+        </form>
       </Modal>
     </>
   );
