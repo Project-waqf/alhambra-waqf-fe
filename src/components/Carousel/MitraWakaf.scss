@@ -1,0 +1,43 @@
+.sliderContainer {
+  display: flex;
+  z-index: 1;
+  flex-direction: column;
+  align-items: center;
+}
+.sliderMitra {
+  width: 100%;
+}
+
+.sliderViewport {
+  max-width: 100% !important;
+}
+
+.slideList {
+  display: flex;
+}
+
+.slide {
+  width: 100%;
+  height: fit-content;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  cursor: pointer;
+  // filter: grayscale(1);
+  & > * {
+    display: flex;
+  }
+
+  // &:hover {
+  //   filter: grayscale(0);
+  // }
+  & img {
+    width: 100%;
+    aspect-ratio: 4/4;
+    object-fit: cover;
+    mix-blend-mode: color-burn;
+    background-repeat: no-repeat;
+  }
+}

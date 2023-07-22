@@ -1,70 +1,78 @@
 import React, { useState, useEffect } from "react";
 import useMitra from "../../api/mitraWakaf";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-
-export const MitraWakaf = () => {
+import { useMediaQuery } from "react-responsive";
+import { usePausableAutoplay } from "../../lib/keen-slider/usePausableAutoplay";
+import { ResizePlugin } from "../../lib/keen-slider/ResizePlugin";
+import "keen-slider/keen-slider.min.css";
+import useWasInViewPort from "../../helpers/useWasInViewPort";
+import { useKeenSlider } from "keen-slider/react";
+import Typography from "../Typography";
+import "./MitraWakaf.scss";
+export const MitraWakaf = ({ className }) => {
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
   const { data: mitraWakaf } = useMitra();
+  const [isSliderLoaded, setIsSliderLoaded] = useState(false);
+  const [wasInViewPort, containerRef] = useWasInViewPort();
+  const [sliderRef, slider] = useKeenSlider(
+    {
+      initial: 0,
+      loop: true,
+      mode: "free-snap",
+      drag: false,
+      slides: {
+        perView: () => {
+          let slidesPerView = Number(slider.current?.container.clientWidth / 216);
+          slidesPerView = Math.floor(slidesPerView || 0);
+          slidesPerView = Math.max(slidesPerView, 2);
+          return slidesPerView;
+        },
+        spacing: 32,
+      },
+      created: () => {
+        setIsSliderLoaded(true);
+      },
+    },
+    [ResizePlugin],
+  );
 
-  const settings = {
-    dots: false,
-    infinite: true,
-    slidesToShow: 5,
-    slidesToScroll: 1,
-    autoplay: true,
-    autoplaySpeed: 2000,
-    centerPadding: "10px",
-    pauseOnHover: true,
-    arrows: false,
-    responsive: [
-      {
-        breakpoint: 1024,
-        settings: {
-          slidesToShow: 3,
-          slidesToScroll: 3,
-          infinite: true,
-          dots: true,
-        },
-      },
-      {
-        breakpoint: 600,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 2,
-          initialSlide: 2,
-        },
-      },
-      {
-        breakpoint: 480,
-        settings: {
-          slidesToShow: 2,
-          slidesToScroll: 2,
-          initialSlide: 2,
-        },
-      },
-    ],
-  };
+  const [setPause] = usePausableAutoplay(slider.current, {
+    interval: 3000,
+    pauseInitially: true,
+  });
+
+  useEffect(() => {
+    if (wasInViewPort && isSliderLoaded) {
+      setPause(false);
+    }
+  }, [isSliderLoaded, wasInViewPort]);
+
   return (
     <>
-      <Slider {...settings} className="">
-        {mitraWakaf?.map((item, i) => {
-          return (
-            <div
-              style={{ width: 100 }}
-              className="p-6 rounded-md h-[12rem] w-[12rem] flex items-center justify-center cursor-pointer"
-            >
-              <a key={i} href={item.link} target="_blank" rel="noopener noreferrer">
-                <img
-                  src={item.picture}
-                  alt={item.name}
-                  className="h-[11rem] w-[11rem] object-cover rounded-md"
-                />
-              </a>
+      <section className="bg-whiteBg py-6 md:py-[6rem]" ref={containerRef}>
+        <div className={className}>
+          <div className="sliderContainer">
+            <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
+              Mitra Wakaf Al Hambra
+            </Typography>
+
+            <div ref={sliderRef} className="keen-slider sliderMitra mt-8">
+              {mitraWakaf?.map((pro, i) => (
+                <a key={pro.link} href={pro.link} target="_blank" rel="noopener noreferrer">
+                  <div className="keen-slider__slide slide">
+                    <img
+                      src={pro.picture}
+                      alt={"Press Logo " + i}
+                      loading="lazy"
+                      width={150}
+                      height={150}
+                    />
+                  </div>
+                </a>
+              ))}
             </div>
-          );
-        })}
-      </Slider>
+          </div>
+        </div>
+      </section>
     </>
   );
 };
