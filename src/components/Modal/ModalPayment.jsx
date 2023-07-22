@@ -15,7 +15,7 @@ import Spinner from "../Spinner";
 export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   let { id_wakaf } = useParams();
   const titleModal = ["", "Lengkapi Data Berikut", "Detail Pembayaran"];
-  const [valueWakaf, setValueWakaf] = useState(5000);
+  const [valueWakaf, setValueWakaf] = useState(0);
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [doa, setDoa] = useState("");

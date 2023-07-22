@@ -20,20 +20,16 @@ export const PaymentTotalForm = ({
 
   const optionsWithButton = [
     {
-      label: "Rp 5.000",
-      value: 5000,
-    },
-    {
-      label: "Rp 10.000",
-      value: 10000,
-    },
-    {
       label: "Rp 50.000",
       value: 50000,
     },
     {
       label: "Rp 100.000",
       value: 100000,
+    },
+    {
+      label: "Rp 250.000",
+      value: 250000,
     },
     {
       label: "Rp 500.000",
@@ -43,10 +39,16 @@ export const PaymentTotalForm = ({
       label: "Rp 1.000.000",
       value: 1000000,
     },
+
     {
-      label: "Rp 2.000.000",
-      value: 2000000,
+      label: "Rp 2.500.000",
+      value: 2500000,
     },
+    {
+      label: "Rp 5.000.000",
+      value: 5000000,
+    },
+
     {
       label: "Maksimal",
       value: wakadById?.fund_target - wakadById?.collected,
