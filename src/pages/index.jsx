@@ -217,16 +217,8 @@ const Home = () => {
         <CardIcon icon={totalwakaf} text="Total Wakaf" jumlah={format(summaryWakaf?.total_wakaf)} />
         <CardIcon icon={investing} text="Jumlah Wakif" jumlah={summaryWakaf?.total_wakif} />
       </section>
-      <section className="bg-whiteBg py-6 md:py-[6rem] ">
-        <div className="container">
-          <div className="text-center md:pb-9">
-            <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
-              Mitra Wakaf Al Hambra
-            </Typography>
-          </div>
-          <MitraWakaf />
-        </div>
-      </section>
+
+      <MitraWakaf className="container" />
     </>
   );
 };
