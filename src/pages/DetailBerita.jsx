@@ -3,13 +3,13 @@ import Typography from "../components/Typography/Typography";
 import CardBeritaHome from "../components/Cards/CardBeritaHome";
 import useNewsSingleById from "../api/beritaSingleById";
 import useNewsSingle from "../api/news";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import parser from "html-react-parser";
 
 export default function DetailBerita() {
-  let { id_news } = useParams();
+  let { slug } = useParams();
   const { newsSingle } = useNewsSingle();
-  const { data: newsById, loading: newsLoading } = useNewsSingleById(id_news);
+  const { data: newsById, loading: newsLoading } = useNewsSingleById(slug);
 
   const outputText = useMemo(() => {
     const body = newsById?.body || "";

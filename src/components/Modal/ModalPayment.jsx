@@ -4,7 +4,7 @@ import { PaymentTotalForm } from "./Component/PaymentTotalForm";
 import { UserForm } from "./Component/UserForm";
 import { PaymentDetailForm } from "./Component/PaymentDetailForm";
 import { useMuliStepForm } from "./useMuliStepForm";
-import { useParams, useLocation } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { apiRequest } from "../../api/apiRequest";
 import { HOST, CLIENT_KEY, SNAP_URL } from "../../strings";
 import { useWakafById } from "../../api/wakafSingle";
@@ -13,8 +13,8 @@ import OptionMerchant from "../../data/OptionMerchant";
 import "./Modal.scss";
 import Spinner from "../Spinner";
 
-export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
-  let { id_wakaf } = useParams();
+export const ModalPayment = ({ isModalOpen, handleCancel }) => {
+  let { slug } = useParams();
   const titleModal = ["", "Lengkapi Data Berikut", "Detail Pembayaran"];
   const [valueWakaf, setValueWakaf] = useState(0);
   const [fullName, setFullName] = useState("");
@@ -23,7 +23,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
 
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { data: wakadById } = useWakafById(id_wakaf);
+  const { data: wakadById } = useWakafById(slug);
   const inputRef = useRef(null);
   const [isChecked, setIsChecked] = useState(false);
   const [count, setCount] = useState(0);
@@ -68,9 +68,6 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
     return selectedOption !== null;
   };
 
-  // const handleSelectFocus = () => {
-  //   setHasFocused(true);
-  // };
   const handleChangeMerchant = (value) => {
     setSelectedOption(value);
     const selectedMerchant = OptionMerchant.find((item) => item.id === value);
@@ -134,6 +131,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
       onChangeMerchant={handleChangeMerchant}
       tax={adsPayment}
       selectRef={selectRef}
+      wakadById={wakadById}
     />,
     <UserForm
       handleInputName={handleInputName}

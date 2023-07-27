@@ -1,20 +1,23 @@
-import React, { useState } from "react";
+import React from "react";
 import { Progress } from "antd";
 import { Link } from "react-router-dom";
 import Button from "../Button";
 import Typography from "../Typography/Typography";
 import format from "../../helpers/formatRupiah";
 import ImageWithFallback from "../ImageWithFallback";
-
+import slugify from "slugify";
 import "../Cards/Card.scss";
 
 const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_wakaf }) => {
   const resultPercent = Math.round((collected / fundTarget) * 100);
 
+  const convertTitle = title.replace("-", "_");
+  const slug = slugify(convertTitle);
+
   return (
     <React.Fragment>
       <Link
-        to={`/kategori-wakaf/${id_wakaf}`}
+        to={`/kategori-wakaf/${slug}`}
         preventScrollReset={true}
         className="no-underline decoration-transparent"
       >
@@ -36,7 +39,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
               {category}
             </Typography>
             <Link
-              to={`/kategori-wakaf/${id_wakaf}`}
+              to={`/kategori-wakaf/${slug}`}
               preventScrollReset={true}
               className="no-underline decoration-transparent"
             >
@@ -94,7 +97,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
               </div>
             </div>
             <div className="hidden md:flex justify-center pt-1">
-              <Link to={`/kategori-wakaf/${id_wakaf}`} preventScrollReset={true}>
+              <Link to={`/kategori-wakaf/${slug}`} preventScrollReset={true}>
                 <Button label="Wakaf Sekarang" color="orange" size="medium" />
               </Link>
             </div>

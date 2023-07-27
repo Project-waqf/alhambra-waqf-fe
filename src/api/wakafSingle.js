@@ -2,9 +2,9 @@ import React, { useMemo } from "react";
 import axios from "axios";
 import useSWR from "swr";
 
-export const useWakafById = (id_wakaf) => {
+export const useWakafById = (slug) => {
   const { data, mutate, error } = useSWR(
-    id_wakaf ? `https://wakafalhambra.xyz/wakaf/` + id_wakaf : null,
+    slug ? `https://wakafalhambra.xyz/wakaf/` + slug : null,
     (key) => axios.get(key).then((res) => res.data),
   );
   const loading = !data && !error;

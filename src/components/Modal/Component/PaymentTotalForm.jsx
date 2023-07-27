@@ -16,10 +16,8 @@ export const PaymentTotalForm = ({
   onChangeMerchant,
   selectRef,
   tax,
+  wakadById,
 }) => {
-  let { id_wakaf } = useParams();
-  const { data: wakadById, error } = useWakafById(id_wakaf);
-
   const optionsWithButton = [
     {
       label: "Rp 50.000",

@@ -3,7 +3,7 @@ import { CardSimples } from "../components/Cards/Styled/index";
 import { Progress } from "antd";
 import { useWakaf } from "../api/wakaf";
 import { useWakafById } from "../api/wakafSingle";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { FaFacebookF, FaTwitter, FaWhatsapp } from "react-icons/fa";
 import { AiOutlinePaperClip } from "react-icons/ai";
 import Typography from "../components/Typography/Typography";
@@ -19,10 +19,13 @@ import { Link } from "react-router-dom";
 import parser from "html-react-parser";
 
 const DetailWakaf = () => {
-  let { id_wakaf } = useParams();
+  let { slug } = useParams();
+  // const location = useLocation();
+  // const id_wakaf = location?.state?.id_wakaf;
+
   const [showModal, setShowModal] = useState(false);
   const { wakaf, wakafErrorLoading } = useWakaf();
-  const { data: wakafById, error } = useWakafById(id_wakaf);
+  const { data: wakafById, error } = useWakafById(slug);
   const resultPercent = Math.round((wakafById?.collected / wakafById?.fund_target) * 100);
 
   const isDataEmpty = Array.isArray(wakafById?.donors) && wakafById?.donors;
@@ -351,7 +354,6 @@ const DetailWakaf = () => {
           </div>
         </section>
         <ModalPayment
-          id_wakaf={wakafById?.id}
           isModalOpen={showModal}
           handleCancel={() => setShowModal(false)}
           handleOk={() => setShowModal(false)}

@@ -1,16 +1,21 @@
 import React, { useMemo } from "react";
 import { IoIosArrowRoundForward } from "react-icons/io";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import Typography from "../Typography/Typography";
 import ImageWithFallback from "../ImageWithFallback";
 import parser from "html-react-parser";
 import { useMediaQuery } from "react-responsive";
+import slugify from "slugify";
+
 const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
+  const convertTitle = title.replace("-", "_");
+  const slug = slugify(convertTitle);
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
+
   const outputText = useMemo(() => {
     const bodyNews = body || "";
     return parser(bodyNews);
   }, [body]);
-  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
 
   return (
     <div className="flex">
@@ -24,7 +29,7 @@ const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
       </div>
       <div className="ml-3 md:pl-9 md:w-[60%] flex flex-col justify-between">
         <div>
-          <Link to={`/berita-wakaf/${id_news}`} className="no-underline decoration-transparent">
+          <Link to={`/berita-wakaf/${slug}`} className="no-underline decoration-transparent">
             <p className="pb-1 capitalize md:text-base text-xs text-text01 leading-5">{title}</p>
           </Link>
           {!isMobile ? (
@@ -42,7 +47,7 @@ const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
           </Typography>
         </div>
         <div className={`flex ${isMobile ? "justify-start" : "justify-end"}`}>
-          <Link to={`/berita-wakaf/${id_news}`} className="no-underline decoration-transparent">
+          <Link to={`/berita-wakaf/${slug}`} className="no-underline decoration-transparent">
             <a className="text-btnColor text-sm pt-4 cursor-pointer items-center flex text-[10px] left-4">
               Baca Selengkapnya
             </a>
