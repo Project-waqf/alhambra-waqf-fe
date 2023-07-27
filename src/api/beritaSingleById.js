@@ -1,10 +1,10 @@
 import useSWR from "swr";
 import axios from "axios";
-import { useMemo } from "react";
 
-export const useBeritaSingleById = (id_news) => {
+
+export const useBeritaSingleById = (slug) => {
   const { data, mutate, error } = useSWR(
-    id_news ? `https://wakafalhambra.xyz/news/` + id_news : null,
+    slug ? `https://wakafalhambra.xyz/news/` + slug : null,
     (key) => axios.get(key).then((res) => res.data),
   );
 
