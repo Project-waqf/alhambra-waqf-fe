@@ -19,7 +19,7 @@ export const UserForm = ({
   const maxLength = 80;
 
   return (
-    <div className="pt-4">
+    <div className="pt-3">
       <div className="group-input pb-4 md:pb-6">
         <label className="text-xs leading-5 md:text-lg text-text01 pb-1 required-field ">
           Nama
