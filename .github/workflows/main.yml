@@ -42,5 +42,5 @@ jobs:
           script: |
             docker stop wakaf-fe
             docker rm wakaf-fe
-            docker rmi faturfawkes/alhambra-fe
-            docker run --name wakaf-fe -p 5173:5173 -e VITE_REACT_APP_BASE_URL=${{ secrets.BASE_URL }} -e REACT_APP_CLIENT_KEY=${{secrets.REACT_APP_CLIENT_KEY}} -e VITE_REACT_APP_SNAP=${{secrets.REACT_APP_SNAP}} -d faturfawkes/alhambra-fe:latest
+            docker rmi faturfawkes/alhambra-fe:latest
+            docker-compose -f fe-user-compose.yml up -d
