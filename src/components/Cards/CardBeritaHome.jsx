@@ -4,9 +4,12 @@ import parser from "html-react-parser";
 import ImageWithFallback from "../ImageWithFallback";
 import { Link } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
+import slugify from "slugify";
 
 const CardBeritaHome = ({ title, body, picture, id_news }) => {
   const isMobile = useMediaQuery({ query: "(max-width:768px)" });
+  const convertTitle = title.replace("-", "_");
+  const slug = slugify(convertTitle);
   const outputText = useMemo(() => {
     const bodyNews = body || "";
     return parser(bodyNews);
@@ -14,7 +17,7 @@ const CardBeritaHome = ({ title, body, picture, id_news }) => {
   return (
     <React.Fragment>
       <Link
-        to={`/berita-wakaf/${id_news}`}
+        to={`/berita-wakaf/${slug}`}
         preventScrollReset={true}
         className="no-underline decoration-transparent"
       >

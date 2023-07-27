@@ -3,7 +3,7 @@ import { AutoComplete, Input } from "antd";
 import useSearch from "../api/search";
 import { useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
-
+import slugify from "slugify";
 import { useMediaQuery } from "react-responsive";
 import "../styles/main.scss";
 
@@ -49,13 +49,11 @@ const Search = () => {
   const onSelect = (value, option) => {
     const selectedId = parseInt(value);
     const selectedItem = dataSearch.find((item) => item.id === selectedId);
+    const convertTitle = selectedItem.title.replace("-", "_");
+    const slug = slugify(convertTitle);
     if (selectedItem) {
       setWordEntered(selectedItem.title);
-      navigate(`/kategori-wakaf/${selectedItem.id}`, {
-        state: {
-          query: selectedItem.title,
-        },
-      });
+      navigate(`/kategori-wakaf/${slug}`, {});
     }
   };
 
@@ -63,12 +61,10 @@ const Search = () => {
     e.preventDefault();
     if (wordEntered.trim() !== "") {
       const selectedItem = dataSearch.find((item) => item.title === wordEntered);
+      const convertTitle = selectedItem.title.replace("-", "_");
+      const slug = slugify(convertTitle);
       if (selectedItem) {
-        navigate(`/kategori-wakaf/${selectedItem.id}`, {
-          state: {
-            query: selectedItem.title,
-          },
-        });
+        navigate(`/kategori-wakaf/${slug}`, {});
       }
     }
   };
