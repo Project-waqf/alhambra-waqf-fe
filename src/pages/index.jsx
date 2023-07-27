@@ -20,6 +20,7 @@ import hero from "../assets/Hero.png";
 import Skeleton from "../components/Skeleton/Skeleton";
 import data from "../data/categories";
 import { useMediaQuery } from "react-responsive";
+
 const Home = () => {
   const { wakaf, wakafErrorLoading } = useWakaf();
   const { newsSingle, newsLoading } = useNewsSingle();
@@ -35,6 +36,7 @@ const Home = () => {
       setSelectedCategory(...selectedCategory, category);
     }
   };
+
   return (
     <>
       <section className="bg-whiteBg pt-[7rem] pb-[5rem] ">
