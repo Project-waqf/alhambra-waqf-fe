@@ -7,7 +7,14 @@ const CardAssetWakaf = ({ data }) => {
     <>
       {data?.map((item, idx) => {
         return (
-          <CardSimples bg="white" height="auto" width="auto" br="12px" className="shadow-custom ">
+          <CardSimples
+            bg="white"
+            height="auto"
+            width="auto"
+            br="12px"
+            className="shadowCards"
+            key={idx}
+          >
             <ImageWithFallback
               src={item?.picture}
               fallbackSrc="src\assets\Image.png"
