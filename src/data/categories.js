@@ -55,7 +55,7 @@ const categories = [
     title: "Pangan Barokah",
     titleWakaf: "Pangan Barokah",
     icon: marketStall,
-    category: "panganbarokah",
+    category: "pangan_barokah",
   },
   {
     id: 8,

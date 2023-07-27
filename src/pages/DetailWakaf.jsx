@@ -14,7 +14,6 @@ import Button from "../components/Button";
 import "../styles/detailWakaf.scss";
 import format from "../helpers/formatRupiah";
 import ModalPayment from "../components/Modal";
-import { Empty } from "antd";
 import { useMediaQuery } from "react-responsive";
 import { Link } from "react-router-dom";
 import parser from "html-react-parser";
@@ -33,6 +32,7 @@ const DetailWakaf = () => {
     const body = wakafById?.detail || "";
     return parser(body);
   }, [wakafById?.detail]);
+
   return (
     <>
       {isMobile ? (
@@ -50,7 +50,7 @@ const DetailWakaf = () => {
 
       <div className="container md:pt-[23rem]">
         <section className="md:flex md:justify-between gap-[3rem] md:relative md:top-[-15rem]">
-          <div className="w-auto md:w-[60%]">
+          <div className="w-auto md:w-[65%]">
             {!isMobile ? (
               <div className="w-full pb-6">
                 <img
@@ -70,7 +70,7 @@ const DetailWakaf = () => {
                 height="auto"
                 width="auto"
                 br="12px"
-                className="shadow-custom mb-6"
+                className="shadowCards mb-6"
               >
                 <Typography
                   color="text03"
@@ -159,40 +159,29 @@ const DetailWakaf = () => {
                 </div>
               </CardSimples>
             ) : null}
-            <CardSimples
-              bg="white"
-              height="auto"
-              width="max-w-max"
-              br="12px"
-              className="shadow-custom "
-            >
+            <CardSimples bg="white" height="auto" width="auto" br="12px" className="shadowCards">
               <Typography
-                className="leading-snug cursor-pointer multiline-ellipsis pb-5 capitalize"
+                className="leading-snug cursor-pointer multiline-ellipsis pb-4 capitalize"
                 type="semibold"
                 color="navy"
                 variant="body1"
               >
                 {wakafById?.title}
               </Typography>
+
               <Typography
                 variant="body2"
                 color="text02"
                 type="normal"
-                className=" text-justify text-clip"
+                className="text-justify break-words"
               >
                 {outputTextBody}
               </Typography>
             </CardSimples>
           </div>
-          <div className=" md:w-[40%]">
+          <div className=" md:w-[35%]">
             {isMobile ? null : (
-              <CardSimples
-                bg="white"
-                height="auto"
-                width="auto"
-                br="12px"
-                className="shadow-custom "
-              >
+              <CardSimples bg="white" height="auto" width="auto" br="12px" className="shadowCards">
                 <Typography color="text03" variant="body3" type="normal">
                   Kategori&nbsp;
                   <span className="text-sm text-btnColor font-semibold capitalize">
@@ -253,7 +242,7 @@ const DetailWakaf = () => {
               height="auto"
               width="auto"
               br="12px"
-              className="mt-6 shadow-custom"
+              className="mt-6 shadowCards"
             >
               <div className="flex gap-x-4">
                 <img src={logoAlhambra} alt="logo-alhambra" className="h-12 w-12 " />
@@ -273,7 +262,7 @@ const DetailWakaf = () => {
               height="auto"
               width="auto"
               br="12px"
-              className="mt-6 shadow-custom"
+              className="mt-6 shadowCards"
             >
               <Typography color="text01" variant="body1" type="medium">
                 Doa Wakif
@@ -283,7 +272,7 @@ const DetailWakaf = () => {
                   wakafById?.donors?.map((item, idx) => {
                     return (
                       <>
-                        <div className="flex gap-x-3 py-3">
+                        <div className="flex gap-x-3 py-3" key={idx}>
                           <img src={iconProfile} alt="icon-profile" className="w-8 h-8" />
                           <div className="overflow-hidden">
                             <div className="flex items-center">
@@ -347,9 +336,9 @@ const DetailWakaf = () => {
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-9">
-            {wakaf?.slice(0, 3).map((item) => (
+            {wakaf?.slice(0, 3).map((item, i) => (
               <CardWakaf
-                key={item.id}
+                key={i}
                 id_wakaf={item.id}
                 img={item.picture}
                 category={item.category}
@@ -362,6 +351,7 @@ const DetailWakaf = () => {
           </div>
         </section>
         <ModalPayment
+          id_wakaf={wakafById?.id}
           isModalOpen={showModal}
           handleCancel={() => setShowModal(false)}
           handleOk={() => setShowModal(false)}

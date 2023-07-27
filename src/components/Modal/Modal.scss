@@ -197,6 +197,7 @@
   transition: background-color 0.3s;
   @media (max-width: 768px) {
     padding: 4px 7px;
+    font-size: 12px;
   }
 }
 
@@ -231,4 +232,7 @@ input[type="radio"]:checked + .btnRadio {
 .required-field::after {
   content: "*";
   color: red;
+}
+.lineDivider {
+  border-bottom: solid 2px #c9c9c9;
 }

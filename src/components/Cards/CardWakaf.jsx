@@ -1,105 +1,107 @@
 import React, { useState } from "react";
 import { Progress } from "antd";
 import { Link } from "react-router-dom";
-import "../Cards/Card.scss";
 import Button from "../Button";
 import Typography from "../Typography/Typography";
 import format from "../../helpers/formatRupiah";
 import ImageWithFallback from "../ImageWithFallback";
-import { useMediaQuery } from "react-responsive";
+
+import "../Cards/Card.scss";
 
 const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_wakaf }) => {
   const resultPercent = Math.round((collected / fundTarget) * 100);
-  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
+
   return (
-    <Link
-      to={`/kategori-wakaf/${id_wakaf}`}
-      preventScrollReset={true}
-      className="no-underline decoration-transparent"
-    >
-      <div className="cards flex flex-row md:flex-col">
-        <div className="">
-          <ImageWithFallback
-            src={img}
-            fallbackSrc="src\assets\Image.png"
-            className="object-cover rounded-lg md:rounded-xl w-[6rem] h-[7rem] md:h-[12rem] md:w-full"
-            alt="Foto Wakaf"
-          />
-        </div>
-        <div className="w-[100%] ml-2 md:ml-0">
-          <Typography
-            className="md:py-3 pb-1 capitalize text-xs leading-5"
-            color="btnColor"
-            type="medium"
-          >
-            {category}
-          </Typography>
-          <Link
-            to={`/kategori-wakaf/${id_wakaf}`}
-            preventScrollReset={true}
-            className="no-underline decoration-transparent"
-          >
-            <Typography
-              className="font-normal text-xs leading-snug cursor-pointer multiline-ellipsis h-[2.5rem] capitalize"
-              type="md:semibold"
-              color="text01"
-              variant="body3"
-            >
-              {title}
-            </Typography>
-          </Link>
-          <div className="md:py-3 pt-1">
-            <div className="flex justify-between">
-              <Typography
-                className="text-[10px] leading-4"
-                color="primary-90"
-                type="normal"
-                variant="body3"
-              >
-                {format(collected, { withDashPostfix: false })}
-              </Typography>
-              <Typography
-                className="text-[10px] leading-4"
-                color="text01"
-                type="normal"
-                variant="body3"
-              >
-                {format(fundTarget)}
-              </Typography>
-            </div>
-            <Progress
-              percent={resultPercent}
-              strokeColor={"#3862A5"}
-              showInfo={false}
-              size={"small"}
+    <React.Fragment>
+      <Link
+        to={`/kategori-wakaf/${id_wakaf}`}
+        preventScrollReset={true}
+        className="no-underline decoration-transparent"
+      >
+        <div className="cards flex flex-row md:flex-col shadowCards">
+          <div className="">
+            <ImageWithFallback
+              src={img}
+              fallbackSrc="src\assets\Image.png"
+              className="object-cover rounded-lg md:rounded-xl w-[6rem] h-[7rem] md:h-[12rem] md:w-full"
+              alt="Foto Wakaf"
             />
-            <div className="flex justify-between">
+          </div>
+          <div className="w-[100%] ml-2 md:ml-0">
+            <Typography
+              className="md:py-3 pb-1 capitalize text-xs leading-5"
+              color="btnColor"
+              type="medium"
+            >
+              {category}
+            </Typography>
+            <Link
+              to={`/kategori-wakaf/${id_wakaf}`}
+              preventScrollReset={true}
+              className="no-underline decoration-transparent"
+            >
               <Typography
-                className="text-[10px] leading-4"
-                color="neutral-90"
-                type="normal"
+                className="font-normal text-xs leading-snug cursor-pointer multiline-ellipsis h-[2.5rem] capitalize"
+                type="md:semibold"
+                color="text01"
                 variant="body3"
               >
-                Terkumpul
+                {title}
               </Typography>
-              <Typography
-                className="text-[10px] leading-4"
-                color="neutral-90"
-                type="normal"
-                variant="body3"
-              >
-                {due_date} Hari Lagi
-              </Typography>
+            </Link>
+            <div className="md:py-3 pt-1">
+              <div className="flex justify-between">
+                <Typography
+                  className="text-[10px] leading-4"
+                  color="primary-90"
+                  type="normal"
+                  variant="body3"
+                >
+                  {format(collected, { withDashPostfix: false })}
+                </Typography>
+                <Typography
+                  className="text-[10px] leading-4"
+                  color="text01"
+                  type="normal"
+                  variant="body3"
+                >
+                  {format(fundTarget)}
+                </Typography>
+              </div>
+              <Progress
+                percent={resultPercent}
+                strokeColor={"#3862A5"}
+                showInfo={false}
+                size={"small"}
+              />
+              <div className="flex justify-between">
+                <Typography
+                  className="text-[10px] leading-4"
+                  color="neutral-90"
+                  type="normal"
+                  variant="body3"
+                >
+                  Terkumpul
+                </Typography>
+                <Typography
+                  className="text-[10px] leading-4"
+                  color="neutral-90"
+                  type="normal"
+                  variant="body3"
+                >
+                  {due_date} Hari Lagi
+                </Typography>
+              </div>
+            </div>
+            <div className="hidden md:flex justify-center pt-1">
+              <Link to={`/kategori-wakaf/${id_wakaf}`} preventScrollReset={true}>
+                <Button label="Wakaf Sekarang" color="orange" size="medium" />
+              </Link>
             </div>
           </div>
-          <div className="hidden md:flex justify-center pt-1">
-            <Link to={`/kategori-wakaf/${id_wakaf}`} preventScrollReset={true}>
-              <Button label="Wakaf Sekarang" color="orange" size="medium" />
-            </Link>
-          </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </React.Fragment>
   );
 };
 

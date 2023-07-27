@@ -43,13 +43,9 @@ const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
         </div>
         <div className={`flex ${isMobile ? "justify-start" : "justify-end"}`}>
           <Link to={`/berita-wakaf/${id_news}`} className="no-underline decoration-transparent">
-            <Typography
-              className="pt-4 cursor-pointer items-center flex text-[10px] left-4"
-              color="btnColor"
-              variant="body3"
-            >
+            <a className="text-btnColor text-sm pt-4 cursor-pointer items-center flex text-[10px] left-4">
               Baca Selengkapnya
-            </Typography>
+            </a>
           </Link>
         </div>
       </div>

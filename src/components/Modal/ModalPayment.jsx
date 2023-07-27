@@ -1,14 +1,15 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
-import { Modal } from "antd";
+import { Modal, message } from "antd";
 import { PaymentTotalForm } from "./Component/PaymentTotalForm";
 import { UserForm } from "./Component/UserForm";
 import { PaymentDetailForm } from "./Component/PaymentDetailForm";
 import { useMuliStepForm } from "./useMuliStepForm";
-import { useParams } from "react-router-dom";
+import { useParams, useLocation } from "react-router-dom";
 import { apiRequest } from "../../api/apiRequest";
 import { HOST, CLIENT_KEY, SNAP_URL } from "../../strings";
 import { useWakafById } from "../../api/wakafSingle";
 import format from "../../helpers/formatRupiah";
+import OptionMerchant from "../../data/OptionMerchant";
 import "./Modal.scss";
 import Spinner from "../Spinner";
 
@@ -26,11 +27,17 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   const inputRef = useRef(null);
   const [isChecked, setIsChecked] = useState(false);
   const [count, setCount] = useState(0);
-  const [errorValue, setErrorValue] = useState("");
 
+  const [payment, setPayment] = useState({ merchant: "", tax: 0 });
+  const [merchant, setMerchant] = useState("");
+  const [varTax, setVarTax] = useState(0);
+  const [adsPayment, setAdsPayment] = useState(0);
+  const [selectedOption, setSelectedOption] = useState(null);
+  const [hasFocused, setHasFocused] = useState(false);
+  const selectRef = useRef(null);
   const maxLength = 80;
   const isLessThanValue = valueWakaf < 1 || NaN;
-  const doaMoreThanValue = count > maxLength;
+  // const doaMoreThanValue = count > maxLength;
   const isMoreThanValue = wakadById?.fund_target < valueWakaf;
   useEffect(() => {
     if (inputRef.current) {
@@ -38,6 +45,16 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
     }
   }, [valueWakaf]);
 
+  useEffect(() => {
+    if (varTax === 0.02) {
+      const fee = valueWakaf * 0.02;
+      setPayment({ merchant: merchant, tax: parseInt(valueWakaf) + parseInt(fee) });
+      setAdsPayment(fee);
+    } else {
+      setAdsPayment(varTax);
+      setPayment({ merchant: merchant, tax: parseInt(valueWakaf) + parseInt(varTax) });
+    }
+  }, [varTax, merchant, adsPayment, valueWakaf]);
   const onChangeBtn = ({ target: { value } }) => {
     setValueWakaf(value);
   };
@@ -46,6 +63,19 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
     setFullName("");
     setDoa("");
     setEmail("");
+  };
+  const isOptionSelected = () => {
+    return selectedOption !== null;
+  };
+
+  // const handleSelectFocus = () => {
+  //   setHasFocused(true);
+  // };
+  const handleChangeMerchant = (value) => {
+    setSelectedOption(value);
+    const selectedMerchant = OptionMerchant.find((item) => item.id === value);
+    setVarTax(selectedMerchant.tax);
+    setMerchant(selectedMerchant.valueMerchant);
   };
 
   const handleTextareaChange = (e) => {
@@ -70,18 +100,15 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
   const onChangeCheckbox = (e) => {
     const checked = e.target.checked;
     setIsChecked(checked);
-
     setFullName("Hamba Allah");
-    setValidationError("");
   };
 
   const onChangeValueWakaf = (e) => {
     const newValue = e.target.value.replace(/[^0-9]/g, "");
     setValueWakaf(newValue);
-    // setValue("valueWakaf", newValue); // Update the form value
   };
   const newValueWakaf = parseInt(valueWakaf);
-
+  const totalPayment = newValueWakaf + parseInt(adsPayment);
   Window.prototype.snap = null;
 
   useEffect(() => {
@@ -104,6 +131,9 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
       valueWakaf={newValueWakaf}
       onChangeValueWakaf={onChangeValueWakaf}
       inputRef={inputRef}
+      onChangeMerchant={handleChangeMerchant}
+      tax={adsPayment}
+      selectRef={selectRef}
     />,
     <UserForm
       handleInputName={handleInputName}
@@ -118,18 +148,23 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
       doa={doa}
       countCharacter={count}
     />,
-    <PaymentDetailForm valueWakaf={newValueWakaf} wakafById={wakadById} name={fullName} />,
+    <PaymentDetailForm valueWakaf={totalPayment} wakafById={wakadById} name={fullName} />,
   ]);
 
   const handleCheckOut = useCallback(
     async (e) => {
       e.preventDefault();
-      if (!isLastStep) return next();
-      if (currentIndex === 1) {
-        if (fullName.length == 0) {
-          setError(true);
+      // if (!isLastStep) return next();
+
+      if (!isLastStep) {
+        if (!isOptionSelected()) {
+          message.error("Pilih metode pembayaran terlebih dahulu!");
+          if (selectRef.current) {
+            selectRef.current.focus();
+          }
           return;
         }
+        return next();
       }
       const body = {
         email: email,
@@ -137,7 +172,9 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
         doa: doa,
         gross_amount: newValueWakaf,
         id_wakaf: wakadById.id,
+        payment: payment,
       };
+
       setLoading(true);
       await apiRequest(`${HOST}/wakaf/pay`, "post", body)
         .then((res) => {
@@ -168,7 +205,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
           setLoading(false);
         });
     },
-    [fullName, email, doa, newValueWakaf],
+    [fullName, email, doa, newValueWakaf, isLastStep, selectedOption],
   );
 
   return (
@@ -182,6 +219,7 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
           reset();
         }}
         centered
+        width={500}
       >
         <form onSubmit={handleCheckOut}>
           {step}
@@ -195,7 +233,6 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
               type="submit"
               className="button-payment flex justify-center items-center  w-full"
               disabled={isLastStep ? loading : isLessThanValue || isMoreThanValue}
-              s
             >
               {loading ? isLastStep ? <Spinner /> : null : null}
               <p className="ml-2">{isLastStep ? "Bayar Sekarang" : "Selanjutnya"}</p>

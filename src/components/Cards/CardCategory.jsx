@@ -6,8 +6,8 @@ const CardCategory = ({ icon, title, category, filterItem, isActive }) => {
     <div
       className={
         isActive
-          ? "h-32 w-[8.9rem] p-4 md:py-5 md:px-6 md:w-[15rem] md:h-[14rem] card-container  "
-          : "h-32 w-[8.9rem]  p-4 md:py-5 md:px-6 md:w-[15rem] md:h-[14rem] card-container  shadow-custom "
+          ? "h-32 w-[8.9rem] p-4 md:py-5 md:px-6 md:w-[15rem] md:h-[14rem] cardContainer"
+          : "h-32 w-[8.9rem]  p-4 md:py-5 md:px-6 md:w-[15rem] md:h-[14rem] cardContainer shadowCards"
       }
       onClick={() => filterItem(category)}
     >

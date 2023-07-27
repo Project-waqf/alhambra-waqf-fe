@@ -3,9 +3,12 @@ import { AutoComplete, Input } from "antd";
 import useSearch from "../api/search";
 import { useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
+
+import { useMediaQuery } from "react-responsive";
 import "../styles/main.scss";
 
 const Search = () => {
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
   const [wordEntered, setWordEntered] = useState("");
 
   const [options, setOptions] = useState([]);
@@ -21,10 +24,10 @@ const Search = () => {
 
     const filteredOptions = dataSearch
       ?.filter((item) => item.title.toLowerCase().includes(value.toLowerCase()))
-      .map((item) => ({
+      .map((item, i) => ({
         value: item.id.toString(),
         label: (
-          <div className="flex">
+          <div className="flex" key={i}>
             <div className="h-[4.5rem] w-[8rem]">
               <img
                 alt={`program-${item.category}`}
@@ -77,8 +80,10 @@ const Search = () => {
           onSearch={handleSearch}
           options={options}
           onSelect={onSelect}
-          dropdownMatchSelectWidth={400}
-          dropdownStyle={{ position: "fixed" }}
+          dropdownMatchSelectWidth={isMobile ? 350 : 400}
+          dropdownStyle={
+            isMobile ? { left: "10px", position: "fixed" } : { right: 0, position: "fixed" }
+          }
           style={{ width: 250 }}
           bordered={false}
           showSearch={true}

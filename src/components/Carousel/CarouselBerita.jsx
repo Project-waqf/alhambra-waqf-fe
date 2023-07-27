@@ -1,7 +1,6 @@
 // @ts-nocheck
 import React, { useState } from "react";
-import { useKeenSlider } from "keen-slider/react";
-import imgSlider from "../../data/carousel";
+
 import "keen-slider/keen-slider.min.css";
 import "../Carousel/Carousel.scss";
 import Typography from "../Typography/Typography";
@@ -9,10 +8,10 @@ import useNewsSingle from "../../api/news";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { useMediaQuery } from "react-responsive";
+
 export const CarouselBerita = () => {
   const { newsSingle, newsLoading } = useNewsSingle();
-  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
+
   const settings = {
     dots: false,
     infinite: true,
@@ -30,7 +29,7 @@ export const CarouselBerita = () => {
       <Slider {...settings} className="relative w-[23rem] md:w-full">
         {newsSingle?.slice(0, 5)?.map((item, i) => {
           return (
-            <div className="sliderBerita">
+            <div className="sliderBerita" key={i}>
               <img
                 src={item?.picture}
                 alt={"wakaf-photo" + i}

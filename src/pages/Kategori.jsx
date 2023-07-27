@@ -16,7 +16,7 @@ import { useMediaQuery } from "react-responsive";
 const Kategori = () => {
   const isMobile = useMediaQuery({ query: "(max-width:768px)" });
   const [pageIndex, setPageIndex] = useState(1);
-  const [selectTitle, setSelectTitle] = useState("");
+  const [selectTitle, setSelectTitle] = useState("Produktif Pembangunan");
   const [selectedCategory, setSelectedCategory] = useState("pembangunan");
   const { wakafPagination, wakafPaginationLoading } = useWakafPagination(
     pageIndex,
@@ -35,10 +35,10 @@ const Kategori = () => {
 
   const itemRender = (_, type, originalElement) => {
     if (type === "prev") {
-      return <a>Previous</a>;
+      return <a>Kembali</a>;
     }
     if (type === "next") {
-      return <a>Next</a>;
+      return <a>Lanjut</a>;
     }
     return originalElement;
   };
@@ -69,7 +69,7 @@ const Kategori = () => {
   }
   const isDataEmpty = Array.isArray(wakafPagination?.data) && wakafPagination?.data;
   const sortedWakaf = wakafPagination?.data?.sort((a, b) => b.id - a.id);
-  console.log("aka", selectedCategory);
+
   const settings = {
     dots: isMobile ? false : true,
     infinite: false,
@@ -140,7 +140,7 @@ const Kategori = () => {
       </section>
       <section className="bg-[#FBFBFB] py-6 md:pt-12 md:pb-20">
         <div className=" container">
-          <div className="md:flex pb-7 ">
+          <div className="md:flex pb-7">
             <Typography variant="h3" type="bold" color="text01" className="capitalize text-lg">
               Program Wakaf {selectTitle}
             </Typography>
@@ -152,7 +152,7 @@ const Kategori = () => {
                   key={i}
                   id_wakaf={item.id}
                   img={item.picture}
-                  category={item.category}
+                  category={selectTitle}
                   collected={item.collected}
                   fundTarget={item.fund_target}
                   title={item.title}
