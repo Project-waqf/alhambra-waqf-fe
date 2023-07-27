@@ -40,8 +40,13 @@ export default function DetailBerita() {
           </Typography>
         </div>
         <div className="text-justify">
-          <Typography variant="body2" color="text02" type="normal" className="text-xs leading-5">
-            <span className="text-text01">Berita Wakaf </span>- {outputText}
+          <Typography
+            variant="body2"
+            color="text02"
+            type="normal"
+            className="text-xs leading-5 break-words"
+          >
+            <span className="text-text01">Berita Wakaf </span>-{outputText}
           </Typography>
         </div>
       </article>
