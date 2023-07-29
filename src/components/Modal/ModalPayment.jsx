@@ -52,7 +52,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
       setAdsPayment(fee);
     } else {
       setAdsPayment(varTax);
-      setPayment({ merchant: merchant, tax: parseInt(valueWakaf) + parseInt(varTax) });
+      setPayment({ merchant: merchant, tax: parseInt(varTax) });
     }
   }, [varTax, merchant, adsPayment, valueWakaf]);
   const onChangeBtn = ({ target: { value } }) => {
