@@ -38,6 +38,16 @@ export const ModalPayment = ({ isModalOpen, handleOk, handleCancel }) => {
     }
   }, [valueWakaf]);
 
+  useEffect(() => {
+    if (varTax === 0.02) {
+      const fee = valueWakaf * 0.02;
+      setPayment({ merchant: merchant, tax: parseInt(valueWakaf) + parseInt(fee) });
+      setAdsPayment(fee);
+    } else {
+      setAdsPayment(varTax);
+      setPayment({ merchant: merchant, tax: parseInt(varTax) });
+    }
+  }, [varTax, merchant, adsPayment, valueWakaf]);
   const onChangeBtn = ({ target: { value } }) => {
     setValueWakaf(value);
   };
