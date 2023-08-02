@@ -15,6 +15,7 @@ export const UserForm = ({
   setEmail,
   email,
   countCharacter,
+  setShowTermsAndCons,
 }) => {
   const maxLength = 80;
 
@@ -86,7 +87,7 @@ export const UserForm = ({
             Saya menyetujui syarat dan ketentuan yang berlaku
           </Typography>
         </Checkbox>
-        <span className=" cursor-pointer">
+        <span className="cursor-pointer" onClick={() => setShowTermsAndCons(true)}>
           <HiOutlineExternalLink color="#f98d3e" />
         </span>
       </div>
