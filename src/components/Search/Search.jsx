@@ -1,11 +1,12 @@
 import React, { useState } from "react";
 import { AutoComplete, Input } from "antd";
-import useSearch from "../api/search";
+import useSearch from "../../api/search";
 import { useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
 import slugify from "slugify";
 import { useMediaQuery } from "react-responsive";
-import "../styles/main.scss";
+import "./Search.scss";
+import ImageWithFallback from "../ImageWithFallback/ImageWithFallback";
 
 const Search = () => {
   const isMobile = useMediaQuery({ query: "(max-width:768px)" });
@@ -28,15 +29,16 @@ const Search = () => {
         value: item.id.toString(),
         label: (
           <div className="flex" key={i}>
-            <div className="h-[4.5rem] w-[8rem]">
-              <img
+            <div className="md:h-[4.5rem] md:w-[8rem] h-[3rem] w-[5rem]">
+              <ImageWithFallback
                 alt={`program-${item.category}`}
+                fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
                 src={item.picture}
-                className="h-[4.5rem] w-[8rem] object-cover rounded-xl "
+                className="md:h-[4.5rem] md:w-[8rem] h-[3rem] w-[5rem] object-cover rounded-lg md:rounded-xl "
               />
             </div>
             <div className="w-[300px] bg-pink ml-2">
-              <span hidden={false} className="ellipsis">
+              <span hidden={false} className="ellipsis break-words capitalize">
                 {item.title}
               </span>
             </div>
@@ -80,7 +82,7 @@ const Search = () => {
           dropdownStyle={
             isMobile ? { left: "10px", position: "fixed" } : { right: 0, position: "fixed" }
           }
-          style={{ width: 250 }}
+          style={isMobile ? null : { width: 250 }}
           bordered={false}
           showSearch={true}
           value={wordEntered}
