@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
+import Search from "../Search/Search";
 import logo from "../../assets/logo1.png";
+import "./Header.scss";
+import { NavLink } from "react-router-dom";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { HiOutlineChevronDown } from "react-icons/hi";
 import { Drawer, Dropdown, message, Space } from "antd";
-import Search from "../Search";
 import { useMediaQuery } from "react-responsive";
 
 const Header = () => {
@@ -38,8 +39,8 @@ const Header = () => {
     <>
       {isMobile ? (
         <>
-          <nav className="shadownav h-20 flex items-center w-full bg-[#FBFBFB] z-20 fixed ">
-            <div className="container flex justify-between items-center">
+          <nav className="shadownav containerHeader">
+            <div className=" flex justify-between items-center navbar">
               <div className="mr-3">
                 <NavLink to="/">
                   <img src={logo} alt="Logo" className="h-12 w-12" />
@@ -95,9 +96,9 @@ const Header = () => {
           </Drawer>
         </>
       ) : (
-        <nav className="shadownav h-20 flex items-center w-full bg-[#FBFBFB] z-20 fixed ">
-          <div className="container flex justify-between items-center">
-            <div className=" flex items-center">
+        <nav className="containerHeader">
+          <div className="shadownav navbar">
+            <div className="flex items-center">
               <NavLink to="/">
                 <img src={logo} alt="Logo" className="mr-8 h-12 w-12" />
               </NavLink>
