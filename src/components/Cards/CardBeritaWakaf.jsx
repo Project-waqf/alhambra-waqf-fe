@@ -22,9 +22,9 @@ const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
       <div className="md:w-[40%]">
         <ImageWithFallback
           src={picture}
-          className="object-cover rounded md:rounded-3xl md:w-full w-[5.3rem] h-[6.3rem] md:h-[14rem]"
-          alt="Foto berita"
-          fallbackSrc="src\assets\Image.png"
+          className="object-cover rounded md:rounded-3xl md:w-full w-[5.3rem] h-full md:h-[14rem]"
+          alt="Foto-berita"
+          fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
         />
       </div>
       <div className="ml-3 md:pl-9 md:w-[60%] flex flex-col justify-between">
@@ -37,18 +37,19 @@ const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
               {created_at}
             </Typography>
           ) : null}
-
-          <Typography
-            className="leading-snug pt-4 multiline-ellipsis-three text-[10px]"
-            variant="body3"
-            color="neutral-90"
-          >
-            {outputText}
-          </Typography>
+          <div className="w-[13rem] md:w-auto overflow-hidden">
+            <Typography
+              className="leading-snug pt-4 multiline-ellipsis-three text-[10px] break-words"
+              variant="body3"
+              color="neutral-90"
+            >
+              {outputText}
+            </Typography>
+          </div>
         </div>
         <div className={`flex ${isMobile ? "justify-start" : "justify-end"}`}>
           <Link to={`/berita-wakaf/${slug}`} className="no-underline decoration-transparent">
-            <a className="text-btnColor text-sm pt-4 cursor-pointer items-center flex text-[10px] left-4">
+            <a className="text-btnColor md:text-sm pt-4 cursor-pointer items-center flex text-[10px] left-4">
               Baca Selengkapnya
             </a>
           </Link>

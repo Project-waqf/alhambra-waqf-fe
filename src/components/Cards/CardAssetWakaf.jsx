@@ -17,7 +17,7 @@ const CardAssetWakaf = ({ data }) => {
           >
             <ImageWithFallback
               src={item?.picture}
-              fallbackSrc="src\assets\Image.png"
+              fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
               alt="asset-wakaf"
               className="object-cover rounded-lg h-[11rem] md:h-[20rem] w-full"
             />
@@ -25,7 +25,7 @@ const CardAssetWakaf = ({ data }) => {
               <Typography color="text01" variant="body1" type="medium" className="capitalize py-1">
                 {item?.name}
               </Typography>
-              <Typography variant="body3" color="neutral-90">
+              <Typography variant="body3" color="neutral-90" className="break-words">
                 {item?.detail}
               </Typography>
             </div>

@@ -14,7 +14,7 @@ export const CardDisplayBerita = ({ id, title, created_at, picture }) => {
         </Typography>
       </div>
       <div className="pt-6">
-        <Typography color="navy" variant="body1" className="capitalize">
+        <Typography color="navy" variant="body1" className="capitalize break-words">
           {title}
         </Typography>
       </div>

@@ -21,47 +21,45 @@ const CardBeritaHome = ({ title, body, picture, id_news }) => {
         preventScrollReset={true}
         className="no-underline decoration-transparent"
       >
-        <div>
-          <div className="flex flex-row">
-            <div className=" flex justify-center">
-              <ImageWithFallback
-                fallbackSrc="src\assets\Image.png"
-                src={picture}
-                className="object-cover rounded md:rounded-xl"
-                alt="Foto Wakaf"
-                width={isMobile ? 86 : 191}
-                height={isMobile ? 102 : 125}
-              />
-            </div>
+        <div className="flex flex-row w-auto box-border">
+          <div className=" flex justify-center">
+            <ImageWithFallback
+              fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
+              src={picture}
+              className="object-cover rounded md:rounded-xl"
+              alt="Foto Wakaf"
+              width={isMobile ? 86 : 191}
+              height={isMobile ? 102 : 125}
+            />
+          </div>
 
-            <div className="ml-3 w-full flex flex-col justify-between">
+          <div className="ml-3 flex flex-col justify-between">
+            <Typography
+              color="text01"
+              type="md:medium"
+              variant="body2"
+              className="text-xs leading-5 capitalize multiline-ellipsis break-words"
+            >
+              {title}
+            </Typography>
+            <div className="py-3 w-[13rem] md:w-[19rem] overflow-hidden">
               <Typography
-                color="text01"
-                type="md:medium"
-                variant="body2"
-                className="text-xs leading-5 capitalize multiline-ellipsis"
+                className="leading-snug multiline-ellipsis text-[10px] break-words"
+                color="neutral-90"
+                type="normal"
+                variant="body3"
               >
-                {title}
+                {outputText}
               </Typography>
-              <div className="py-3">
-                <Typography
-                  className="leading-snug multiline-ellipsis text-[10px]"
-                  color="neutral-90"
-                  type="normal"
-                  variant="body3"
-                >
-                  {outputText}
-                </Typography>
-              </div>
-              <div className="flex items-endpt-1">
-                <Typography
-                  className="text-[10px] leading-4 cursor-pointer items-center flex"
-                  color="btnColor"
-                  variant="body3"
-                >
-                  Baca Selengkapnya
-                </Typography>
-              </div>
+            </div>
+            <div className="flex items-endpt-1">
+              <Typography
+                className="text-[10px] leading-4 cursor-pointer items-center flex"
+                color="btnColor"
+                variant="body3"
+              >
+                Baca Selengkapnya
+              </Typography>
             </div>
           </div>
         </div>

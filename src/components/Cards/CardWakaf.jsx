@@ -22,15 +22,15 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
         className="no-underline decoration-transparent"
       >
         <div className="cards flex flex-row md:flex-col shadowCards">
-          <div className="">
+          <div>
             <ImageWithFallback
               src={img}
-              fallbackSrc="src\assets\Image.png"
+              fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
               className="object-cover rounded-lg md:rounded-xl w-[6rem] h-[7rem] md:h-[12rem] md:w-full"
               alt="Foto Wakaf"
             />
           </div>
-          <div className="w-[100%] ml-2 md:ml-0">
+          <div className="w-full ml-2 md:ml-0">
             <Typography
               className="md:py-3 pb-1 capitalize text-xs leading-5"
               color="btnColor"
@@ -43,14 +43,16 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
               preventScrollReset={true}
               className="no-underline decoration-transparent"
             >
-              <Typography
-                className="font-normal text-xs leading-snug cursor-pointer multiline-ellipsis h-[2.5rem] capitalize"
-                type="md:semibold"
-                color="text01"
-                variant="body3"
-              >
-                {title}
-              </Typography>
+              <div className="w-[11rem] md:w-full">
+                <Typography
+                  className="font-normal text-xs cursor-pointer break-words multiline-ellipsis  capitalize"
+                  type="md:semibold"
+                  color="text01"
+                  variant="body3"
+                >
+                  {title}
+                </Typography>
+              </div>
             </Link>
             <div className="md:py-3 pt-1">
               <div className="flex justify-between">
