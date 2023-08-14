@@ -12,6 +12,7 @@ import format from "../../helpers/formatRupiah";
 import OptionMerchant from "../../data/OptionMerchant";
 import "./Modal.scss";
 import Spinner from "../Spinner";
+import TermsAndCondition from "./TermsAndCondition";
 
 export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   let { slug } = useParams();
@@ -33,7 +34,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   const [varTax, setVarTax] = useState(0);
   const [adsPayment, setAdsPayment] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
-  const [hasFocused, setHasFocused] = useState(false);
+  const [showTermsAndCons, setShowTermsAndCons] = useState(false);
   const selectRef = useRef(null);
   const maxLength = 80;
   const isLessThanValue = valueWakaf < 1 || NaN;
@@ -48,7 +49,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   useEffect(() => {
     if (varTax === 0.02) {
       const fee = valueWakaf * 0.02;
-      setPayment({ merchant: merchant, tax: parseInt(valueWakaf) + parseInt(fee) });
+      setPayment({ merchant: merchant, tax: parseInt(fee) });
       setAdsPayment(fee);
     } else {
       setAdsPayment(varTax);
@@ -86,10 +87,6 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
     setError(false);
   };
   const handleInputName = (e) => {
-    // const value = e.target.value;
-    // if (!isChecked) {
-    //   setName(value);
-    // }
     const value = e.target.value;
     setFullName(value);
   };
@@ -145,6 +142,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
       email={email}
       doa={doa}
       countCharacter={count}
+      setShowTermsAndCons={setShowTermsAndCons}
     />,
     <PaymentDetailForm valueWakaf={totalPayment} wakafById={wakadById} name={fullName} />,
   ]);
@@ -238,6 +236,10 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
           </div>
         </form>
       </Modal>
+      <TermsAndCondition
+        isModalOpen={showTermsAndCons}
+        handleCancel={() => setShowTermsAndCons(false)}
+      />
     </>
   );
 };
