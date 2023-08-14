@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Layout from "../layouts";
+import Layout from "../components/Layout/Layout";
 import { QueryParamProvider } from "use-query-params";
 import { ReactRouter6Adapter } from "use-query-params/adapters/react-router-6";
 import ScrollToTop from "../helpers/onChangeRoutes.js";
@@ -19,7 +19,7 @@ const index = () => {
       <QueryParamProvider adapter={ReactRouter6Adapter}>
         <ScrollToTop />
         <Layout>
-          <Suspense fallback={<div className="w-[100vw] h-[100vh]">Loading...</div>}>
+          <Suspense fallback={<div className="w-[100vw] h-[100vh]"></div>}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/pembayaran-wakaf" element={<PembayaranWakaf />} />

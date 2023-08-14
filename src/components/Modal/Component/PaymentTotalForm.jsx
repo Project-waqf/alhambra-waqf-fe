@@ -69,17 +69,19 @@ export const PaymentTotalForm = ({
           <Typography color="neutral-90" variant="body3" className="text-[10px] leading-5">
             Kategori <span className="text-btnColor capitalize">Wakaf {wakadById?.category}</span>
           </Typography>
-          <Typography
-            type="semibold"
-            variant="body1"
-            color="text01"
-            className="multiline-ellipsis capitalize pt-2 text-sm leading-6"
-          >
-            {wakadById?.title}
-          </Typography>
+          <div className="w-[8rem] md:w-[14rem]">
+            <Typography
+              type="semibold"
+              variant="body1"
+              color="text01"
+              className="multiline-ellipsis capitalize pt-2 text-sm leading-6 break-words"
+            >
+              {wakadById?.title}
+            </Typography>
+          </div>
         </div>
       </div>
-      <div className="overflow-x-hidden h-[23rem]">
+      <div className="scrollBar">
         <div className="mr-2">
           <div className="between md:pb-2">
             <Typography
@@ -175,7 +177,7 @@ export const PaymentTotalForm = ({
             Pilih Metode Pembayaran
           </Typography>
           <Select
-            className="w-full flex items-center font-inter text-text03 text-sm"
+            className="w-full flex items-center font-inter text-text03 text-sm "
             size="large"
             placeholder="Pilih Metode Pembayaran"
             onChange={onChangeMerchant}

@@ -1,11 +1,11 @@
-.videoContainer {
-  @media (min-width: 1025px) {
-    padding: 0 2.4rem;
-  }
-  @media (min-width: 1366px) {
-    padding: 0 calc((100vw - 1200px) / 2);
-  }
-}
+// .videoContainer {
+//   @media (min-width: 1025px) {
+//     padding: 0 2.4rem;
+//   }
+//   @media (min-width: 1366px) {
+//     padding: 0 calc((100vw - 1200px) / 2);
+//   }
+// }
 .videoThumbnail {
   position: relative;
   cursor: pointer;
