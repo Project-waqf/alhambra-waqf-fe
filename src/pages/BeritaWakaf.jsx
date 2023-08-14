@@ -3,17 +3,20 @@ import { CarouselBerita } from "../components/Carousel/CarouselBerita";
 import CardBeritaWakaf from "../components/Cards/CardBeritaWakaf";
 import useNewsPagination from "../api/newsPagination";
 import { Pagination } from "antd";
+import Skeleton from "../components/Skeleton";
+import { useMediaQuery } from "react-responsive";
 
 const BeritaWakaf = () => {
+  const isMobile = useMediaQuery({ query: "(max-width:768px)" });
   const [pageIndex, setPageIndex] = useState(1);
   const { news, beritaLoading } = useNewsPagination(pageIndex);
 
   const itemRender = (_, type, originalElement) => {
     if (type === "prev") {
-      return <a>Previous</a>;
+      return <a>Kembali</a>;
     }
     if (type === "next") {
-      return <a>Next</a>;
+      return <a>Lanjut</a>;
     }
     return originalElement;
   };
@@ -22,12 +25,30 @@ const BeritaWakaf = () => {
   };
 
   return (
-    <>
-      <div className="container pb-[8rem]">
-        <section className="pt-[6rem] md:pt-[7rem] md:pb-6">
+    <section className="pb-[1.5rem] md:pb-20 bg-whiteBg h-full">
+      <div className="container maxWidth">
+        <div className="md:pt-[3rem] md:pb-6">
           <CarouselBerita />
-        </section>
-        <section className="space-y-9">
+        </div>
+        <div className="space-y-9">
+          {beritaLoading
+            ? Array(3)
+                .fill(0)
+                .map(() => (
+                  <div className="flex flex-row md:gap-10 gap-5">
+                    <div className="md:w-[40%]">
+                      <Skeleton className="rounded md:rounded-3xl md:w-full w-[5.3rem] h-full md:h-[14rem]" />
+                    </div>
+                    <div className="md:w-[60%] flex flex-col">
+                      <Skeleton width={40} height={10} className="my-2" />
+                      <Skeleton width={isMobile ? 50 : 100} height={10} />
+                      <Skeleton width={isMobile ? 180 : 590} height={10} className="mt-6 mb-3" />
+                      <Skeleton width={isMobile ? 180 : 590} height={10} />
+                      <Skeleton width={isMobile ? 180 : 590} height={10} className="my-3" />
+                    </div>
+                  </div>
+                ))
+            : null}
           {news?.data?.map((item, i) => (
             <CardBeritaWakaf
               key={i}
@@ -38,7 +59,7 @@ const BeritaWakaf = () => {
               created_at={item.created_at}
             />
           ))}
-        </section>
+        </div>
         <div className="pt-14 flex justify-end">
           <Pagination
             total={news?.total_online}
@@ -51,7 +72,7 @@ const BeritaWakaf = () => {
           />
         </div>
       </div>
-    </>
+    </section>
   );
 };
 

@@ -3,8 +3,8 @@ import React from "react";
 
 const TentangKami = () => {
   return (
-    <section className=" pt-[6.5rem] md:pt-[8rem] pb-[5rem] bg-white">
-      <article className="text-justify container">
+    <section className="md:pt-[3rem] pb-[5rem] bg-white">
+      <article className="text-justify container maxWidth">
         <Typography variant="h3" type="bold" color="primary-90" className="text-2xl leading-8">
           Tentang Kami
         </Typography>

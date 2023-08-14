@@ -16,13 +16,14 @@ import CardIcon from "../components/Cards/CardIcon";
 import { MitraWakaf } from "../components/Carousel/MitraWakaf";
 import useSummary from "../api/summary";
 import format from "../helpers/formatRupiah";
-import hero from "../assets/Hero.png";
+import hero from "../assets/hero-wakaf.png";
 import Skeleton from "../components/Skeleton/Skeleton";
 import data from "../data/categories";
 import { useMediaQuery } from "react-responsive";
+import "../components/Cards/Card.scss";
 
 const Home = () => {
-  const { wakaf, wakafErrorLoading } = useWakaf();
+  const { wakaf, wakafLoading } = useWakaf();
   const { newsSingle, newsLoading } = useNewsSingle();
   const { data: summaryWakaf, loading } = useSummary();
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -39,20 +40,20 @@ const Home = () => {
 
   return (
     <>
-      <section className="bg-whiteBg pt-[7rem] pb-[5rem] ">
-        <div className=" container">
-          <div className=" md:grid md:grid-cols-2 ">
-            <div>
+      <section className="bg-whiteBg md:pb-[3rem] md:pt-[5rem] w-full ">
+        <div className="container maxWidth">
+          <div className="md:grid md:grid-cols-2 ">
+            <div className="flex flex-col justify-center">
               <Typography
                 variant="h2"
                 type="bold"
                 color="primary-90"
-                className="text-2xl leading-8"
+                className="text-2xl leading-8 w-[80%]"
               >
-                Mari Berlomba dan Ayo Berwakaf
+                Mari Berlomba Kebaikan dan Ayo Berwakaf
               </Typography>
               <Typography
-                className="py-4 md:py-8 text-xs leading-5"
+                className="py-4 md:py-8 text-xs leading-5 w-[89%]"
                 variant="body3"
                 color="neutral-90"
               >
@@ -68,17 +69,21 @@ const Home = () => {
                 />
               </Link>
             </div>
-            <div className="pt-5 md:pt-3">
-              <img src={hero} alt="hero" className="w-full" />
+            <div className="pt-7 md:pt-0">
+              <img
+                src={hero}
+                alt="hero"
+                className="w-full md:h-[22rem] h-[14rem] rounded-xl object-cover md:object-center"
+              />
             </div>
           </div>
         </div>
       </section>
       <section className="py-[2.2rem] md:py-[4rem]">
-        <div className="container">
-          <div className="flex flex-col-reverse md:grid md:grid-cols-2 md:gap-x-6">
-            <div>
-              <div className="grid grid-cols-2 gap-y-6 md:gap-8 justify-items-center">
+        <div className="maxWidth container">
+          <div className="flex flex-col-reverse md:grid md:grid-cols-2 md:justify-between">
+            <div className="flex flex-col md:items-start">
+              <div className="grid grid-cols-2 gap-y-6 md:gap-7 justify-items-center">
                 {data?.slice(0, 4)?.map((item, idx) => (
                   <Link
                     to={"/kategori-wakaf"}
@@ -141,13 +146,36 @@ const Home = () => {
         </div>
       </section>
       <section className="bg-whiteBg py-6 md:py-[4rem]">
-        <div className="container">
+        <div className="container maxWidth">
           <div className="text-center pb-8">
             <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
               Ayo Mulai Berwakaf
             </Typography>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {wakafLoading
+              ? Array(3)
+                  .fill(0)
+                  .map(() => (
+                    <div className="cards flex md:flex-col flex-row">
+                      <div>
+                        <Skeleton className="w-[6rem] h-[7rem] md:h-[12rem] md:w-full rounded-lg md:rounded-xl" />
+                      </div>
+                      <div className="ml-2 flex flex-col">
+                        <Skeleton width={40} height={10} className="my-2" />
+                        <Skeleton width={isMobile ? 50 : 100} height={10} />
+                        <Skeleton width={isMobile ? 180 : 290} height={10} className="my-3" />
+                        <Skeleton width={isMobile ? 180 : 290} height={10} />
+                        <Skeleton width={isMobile ? 180 : 290} height={10} className="my-3" />
+                      </div>
+                      {!isMobile && (
+                        <div className="flex justify-center">
+                          <Skeleton width={160} height={35} />
+                        </div>
+                      )}
+                    </div>
+                  ))
+              : null}
             {wakaf?.slice(0, 3).map((item, i) => (
               <CardWakaf
                 key={i}
@@ -185,7 +213,22 @@ const Home = () => {
             >
               Berita Wakaf
             </Typography>
-            <div className="grid md:grid-cols-2 md:gap-8 gap-4">
+            <div className="grid md:grid-cols-2 md:gap-y-[7rem] gap-4 ">
+              {newsLoading
+                ? Array(2)
+                    .fill(0)
+                    .map(() => (
+                      <div className="flex flex-row">
+                        <Skeleton width={isMobile ? 90 : 200} height={100} />
+                        <div className="flex flex-col ml-4">
+                          <Skeleton width={isMobile ? 50 : 100} height={10} className="mb-5" />
+                          <Skeleton width={isMobile ? 200 : 300} height={10} />
+                          <Skeleton width={isMobile ? 200 : 300} height={10} className="my-2" />
+                          <Skeleton width={isMobile ? 200 : 300} height={10} className="mt-4" />
+                        </div>
+                      </div>
+                    ))
+                : null}
               {newsSingle?.slice(0, 2).map((item, i) => (
                 <CardBeritaHome
                   key={i}
@@ -214,13 +257,12 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <section className="container flex py-9 md:py-[6rem] items-center gap-3 md:justify-evenly">
+      <section className=" flex py-9 md:py-[6rem] items-center gap-3 md:justify-evenly maxWidth container">
         <CardIcon icon={jmlProgram} text="Jumlah Program" jumlah={summaryWakaf?.total_program} />
         <CardIcon icon={totalwakaf} text="Total Wakaf" jumlah={format(summaryWakaf?.total_wakaf)} />
         <CardIcon icon={investing} text="Jumlah Wakif" jumlah={summaryWakaf?.total_wakif} />
       </section>
-
-      <MitraWakaf className="container" />
+      <MitraWakaf className="maxWidth container" />
     </>
   );
 };

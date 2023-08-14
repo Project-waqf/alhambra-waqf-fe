@@ -12,6 +12,8 @@ import "../styles/category.scss";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { useMediaQuery } from "react-responsive";
+import "../components/Cards/Card.scss";
+import Skeleton from "../components/Skeleton";
 
 const Kategori = () => {
   const isMobile = useMediaQuery({ query: "(max-width:768px)" });
@@ -60,7 +62,7 @@ const Kategori = () => {
     const { onClick } = props;
     return (
       <div
-        className="slickArrow rotate-180  absolute right-0 bottom-[4.3rem] md:bottom-[6.5rem]"
+        className="slickArrow rotate-180  absolute right-[-12px] bottom-[4.3rem] md:bottom-[6.5rem]"
         onClick={onClick}
       >
         <img src={chevronLeft} alt="arrow_right" className="h-3 w-3" />
@@ -112,10 +114,10 @@ const Kategori = () => {
 
   return (
     <>
-      <section className="pt-[7rem] md:pt-[8rem] md:pb-[5rem] ">
-        <div className=" container">
+      <section className="pt-4 md:pt-[3rem] md:pb-[5rem]">
+        <div className="maxWidth px-4 md:px-[3.2rem]">
           {!isMobile ? (
-            <div className=" md:flex justify-center pb-7">
+            <div className="md:flex justify-center pb-7">
               <Typography className="md:leading-[55px]" type="bold" variant="h3" color="navy">
                 Pilihan Kategori Wakaf
               </Typography>
@@ -123,13 +125,12 @@ const Kategori = () => {
           ) : null}
           <Slider {...settings}>
             {data?.map((item, i) => (
-              <div className="px-3">
+              <div className="px-3" key={i}>
                 <CardCategory
                   id={item.id}
                   title={item.title}
                   icon={item.icon}
                   category={item.category}
-                  key={i}
                   filterItem={filterItem}
                   isActive={selectedCategory.includes(item.category)}
                 />
@@ -138,15 +139,38 @@ const Kategori = () => {
           </Slider>
         </div>
       </section>
-      <section className="bg-[#FBFBFB] py-6 md:pt-12 md:pb-20">
-        <div className=" container">
+      <section className="bg-whiteBg py-6 md:pt-12 md:pb-[6rem] h-full">
+        <div className="maxWidth container">
           <div className="md:flex pb-7">
-            <Typography variant="h3" type="bold" color="text01" className="capitalize text-lg">
+            <Typography variant="h5" type="bold" color="text01" className="capitalize text-lg">
               Program Wakaf {selectTitle}
             </Typography>
           </div>
           {isDataEmpty ? (
             <div className="grid grid-cols-1 md:grid md:grid-cols-3 gap-8">
+              {wakafPaginationLoading
+                ? Array(3)
+                    .fill(0)
+                    .map(() => (
+                      <div className="cards flex md:flex-col flex-row">
+                        <div>
+                          <Skeleton className="w-[6rem] h-[7rem] md:h-[12rem] md:w-full rounded-lg md:rounded-xl" />
+                        </div>
+                        <div className="ml-2 flex flex-col">
+                          <Skeleton width={40} height={10} className="my-2" />
+                          <Skeleton width={isMobile ? 50 : 100} height={10} />
+                          <Skeleton width={isMobile ? 180 : 290} height={10} className="my-3" />
+                          <Skeleton width={isMobile ? 180 : 290} height={10} />
+                          <Skeleton width={isMobile ? 180 : 290} height={10} className="my-3" />
+                        </div>
+                        {!isMobile && (
+                          <div className="flex justify-center">
+                            <Skeleton width={160} height={35} />
+                          </div>
+                        )}
+                      </div>
+                    ))
+                : null}
               {sortedWakaf?.map((item, i) => (
                 <CardWakaf
                   key={i}
@@ -161,7 +185,7 @@ const Kategori = () => {
               ))}
             </div>
           ) : (
-            <div className="md:pt-12">
+            <div className="md:my-[11rem]">
               <Empty description={false} />
               <Typography
                 className="text-center text-[10px] leading-5"
@@ -172,18 +196,18 @@ const Kategori = () => {
               </Typography>
             </div>
           )}
-        </div>
-        <div className="container pt-14 flex justify-end">
-          {isDataEmpty ? (
-            <Pagination
-              total={wakafPagination?.total_online}
-              itemRender={itemRender}
-              showTitle={false}
-              showSizeChanger={false}
-              disabled={false}
-              onChange={onChangePage}
-            />
-          ) : null}
+          <div className="flex justify-end pt-10">
+            {isDataEmpty ? (
+              <Pagination
+                total={wakafPagination?.total_online}
+                itemRender={itemRender}
+                showTitle={false}
+                showSizeChanger={false}
+                disabled={false}
+                onChange={onChangePage}
+              />
+            ) : null}
+          </div>
         </div>
       </section>
     </>

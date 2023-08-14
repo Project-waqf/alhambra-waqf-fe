@@ -3,7 +3,7 @@ import Typography from "../components/Typography/Typography";
 import CardBeritaHome from "../components/Cards/CardBeritaHome";
 import useNewsSingleById from "../api/beritaSingleById";
 import useNewsSingle from "../api/news";
-import { useParams, useLocation } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import parser from "html-react-parser";
 
 export default function DetailBerita() {
@@ -16,57 +16,59 @@ export default function DetailBerita() {
     return parser(body);
   }, [newsById?.body]);
   return (
-    <div className="container pt-[6.5rem] md:pt-[8rem] pb-[5rem]">
-      <div className="w-full">
-        <img
-          src={newsById?.picture}
-          alt="berita"
-          className="w-full h-36 md:h-[25rem] object-cover rounded-[5px]"
-        />
-      </div>
+    <section className="md:pt-[3rem] pb-[5rem] bg-whiteBg h-full">
+      <div className="container maxWidth ">
+        <div className="w-full">
+          <img
+            src={newsById?.picture}
+            alt="berita"
+            className="w-full h-36 md:h-[25rem] object-cover rounded-[5px]"
+          />
+        </div>
 
-      <article className="pt-5">
-        <Typography variant="h3" type="medium" color="text01" className="capitalize text-base">
-          {newsById?.title}
-        </Typography>
-        <div className="py-4">
-          <Typography
-            type="normal"
-            variant="body3"
-            color="neutral-80"
-            className="text-[10px] leading-4"
-          >
-            {newsById?.created_at}
+        <article className="pt-5">
+          <Typography variant="h3" type="medium" color="text01" className="capitalize text-base">
+            {newsById?.title}
           </Typography>
-        </div>
-        <div className="text-justify">
-          <Typography
-            variant="body2"
-            color="text02"
-            type="normal"
-            className="text-xs leading-5 break-words"
-          >
-            <span className="text-text01">Berita Wakaf </span>-{outputText}
+          <div className="py-4">
+            <Typography
+              type="normal"
+              variant="body3"
+              color="neutral-80"
+              className="text-[10px] leading-4"
+            >
+              {newsById?.created_at}
+            </Typography>
+          </div>
+          <div className="text-justify">
+            <Typography
+              variant="body2"
+              color="text02"
+              type="normal"
+              className="text-xs leading-5 break-words"
+            >
+              {outputText}
+            </Typography>
+          </div>
+        </article>
+        <section className="pt-6 md:pt-20 ">
+          <Typography type="medium" variant="h4" color="text01" className="text-base leading-6">
+            Berita Lainnya
           </Typography>
-        </div>
-      </article>
-      <section className="pt-6 md:pt-20">
-        <Typography type="medium" variant="h4" color="text01" className="text-base leading-6">
-          Berita Lainnya
-        </Typography>
-        <div className="pt-6 grid md:grid-cols-2 md:gap-14 gap-6">
-          {newsSingle?.slice(0, 2).map((item, i) => (
-            <CardBeritaHome
-              key={i}
-              id_news={item.id_news}
-              title={item.title}
-              body={item.body}
-              picture={item.picture}
-              updated_at={item.updated_at}
-            />
-          ))}
-        </div>
-      </section>
-    </div>
+          <div className="pt-6 grid md:grid-cols-2 md:gap-14 gap-6">
+            {newsSingle?.slice(0, 2).map((item, i) => (
+              <CardBeritaHome
+                key={i}
+                id_news={item.id_news}
+                title={item.title}
+                body={item.body}
+                picture={item.picture}
+                updated_at={item.updated_at}
+              />
+            ))}
+          </div>
+        </section>
+      </div>
+    </section>
   );
 }
