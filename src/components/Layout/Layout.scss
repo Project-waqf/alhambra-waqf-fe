@@ -1,0 +1,17 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  flex: 1;
+  margin-left: auto;
+  margin-right: auto;
+  height: 100vh;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 5rem;
+  position: relative;
+}
