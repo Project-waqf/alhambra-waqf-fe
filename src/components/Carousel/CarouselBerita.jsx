@@ -26,14 +26,14 @@ export const CarouselBerita = () => {
 
   return (
     <>
-      <Slider {...settings} className="relative w-[23rem] md:w-full">
+      <Slider {...settings} className="relative md:w-full">
         {newsSingle?.slice(0, 5)?.map((item, i) => {
           return (
             <div className="sliderBerita" key={i}>
               <img
                 src={item?.picture}
                 alt={"wakaf-photo" + i}
-                className="object-cover h-full w-full"
+                className="object-cover h-full w-full rounded-xl"
               />
               <div className="title-news backdrop-blur-sm">
                 <Typography

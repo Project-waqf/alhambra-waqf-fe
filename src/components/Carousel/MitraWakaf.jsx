@@ -53,7 +53,7 @@ export const MitraWakaf = ({ className }) => {
 
             <div ref={sliderRef} className="keen-slider sliderMitra mt-8">
               {mitraWakaf?.map((pro, i) => (
-                <a key={pro.link} href={pro.link} target="_blank" rel="noopener noreferrer">
+                <a key={i} href={pro.link} target="_blank" rel="noopener noreferrer">
                   <div className="keen-slider__slide slide">
                     <img
                       src={pro.picture}
