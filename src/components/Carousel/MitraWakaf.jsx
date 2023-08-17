@@ -51,7 +51,7 @@ export const MitraWakaf = ({ className }) => {
               Mitra Wakaf Al Hambra
             </Typography>
 
-            <div ref={sliderRef} className="keen-slider sliderMitra mt-8">
+            <div ref={sliderRef} className="keen-slider sliderMitra mt-8 flex md:justify-center">
               {mitraWakaf?.map((pro, i) => (
                 <a key={i} href={pro.link} target="_blank" rel="noopener noreferrer">
                   <div className="keen-slider__slide slide">
