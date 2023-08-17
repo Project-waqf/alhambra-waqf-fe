@@ -27,6 +27,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   const { data: wakadById } = useWakafById(slug);
   const inputRef = useRef(null);
   const [isChecked, setIsChecked] = useState(false);
+  const [isCheckboxChecked, setIsCheckboxChecked] = useState(true);
   const [count, setCount] = useState(0);
 
   const [payment, setPayment] = useState({ merchant: "", tax: 0 });
@@ -40,6 +41,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   const isLessThanValue = valueWakaf < 1 || NaN;
   // const doaMoreThanValue = count > maxLength;
   const isMoreThanValue = wakadById?.fund_target < valueWakaf;
+  console.log(isCheckboxChecked);
   useEffect(() => {
     if (inputRef.current) {
       inputRef.current.value = format(valueWakaf);
@@ -64,6 +66,8 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
     setFullName("");
     setDoa("");
     setEmail("");
+    setValueWakaf(0);
+    setSelectedOption(null);
   };
   const isOptionSelected = () => {
     return selectedOption !== null;
@@ -106,6 +110,12 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   Window.prototype.snap = null;
 
   useEffect(() => {
+    return () => {
+      reset();
+    };
+  }, []);
+
+  useEffect(() => {
     const snapSrcURL = `${SNAP_URL}`;
     const midtransClientKey = `${CLIENT_KEY}`;
     const script = document.createElement("script");
@@ -119,7 +129,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
     };
   }, []);
 
-  const { currentIndex, step, isFirstStep, back, next, isLastStep } = useMuliStepForm([
+  const { currentIndex, step, isFirstStep, back, next, isLastStep, isSecStep } = useMuliStepForm([
     <PaymentTotalForm
       onChangeBtn={onChangeBtn}
       valueWakaf={newValueWakaf}
@@ -129,11 +139,14 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
       tax={adsPayment}
       selectRef={selectRef}
       wakadById={wakadById}
+      selectedOption={selectedOption}
     />,
     <UserForm
       handleInputName={handleInputName}
       isChecked={isChecked}
       onChangeCheckbox={onChangeCheckbox}
+      setIsCheckboxChecked={setIsCheckboxChecked}
+      isCheckboxChecked={isCheckboxChecked}
       validationError={error}
       setFullName={setFullName}
       setEmail={setEmail}

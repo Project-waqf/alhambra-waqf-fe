@@ -27,5 +27,6 @@ export const useMuliStepForm = (steps) => {
     steps,
     isFirstStep: currentIndex === 0,
     isLastStep: currentIndex === steps.length - 1,
+    isSecStep: currentIndex === steps.length - 2,
   };
 };
