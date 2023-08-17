@@ -1,6 +1,7 @@
 import React from "react";
 import { FaFacebookF, FaTwitter, FaYoutube, FaTiktok, FaInstagram } from "react-icons/fa";
 import Typography from "../Typography";
+import { Link } from "react-router-dom";
 const Footer = () => {
   return (
     <footer className="w-full bg-primary-90">
@@ -35,22 +36,38 @@ const Footer = () => {
               +628114443999
             </Typography>
           </div>
-          <div className="md:pt-5 flex flex-row md:justify-end gap-3">
-            <button className="flex rounded-full bg-slate-50 h-9 w-9 border-none items-center cursor-pointer">
-              <FaFacebookF className="text-primary-90 h-5 w-9" />
-            </button>
+          <div className="flex flex-row md:justify-end gap-3">
+            <Link to="https://web.facebook.com/profile.php?id=100086562518121" target="_blank">
+              <button className="flex rounded-full bg-slate-50 h-9 w-9 border-none items-center cursor-pointer">
+                <FaFacebookF className="text-primary-90 h-5 w-9" />
+              </button>
+            </Link>
+
             <button className="flex rounded-full bg-slate-50 h-9 w-9 border-none items-center cursor-pointer">
               <FaTwitter className="text-primary-90 h-5 w-9" />
             </button>
-            <button className="flex rounded-full bg-slate-50 h-9 w-9 border-none items-center cursor-pointer">
-              <FaYoutube className="text-primary-90 h-5 w-9" />
-            </button>
-            <button className="flex rounded-full bg-slate-50 h-9 w-9  border-none items-center cursor-pointer">
-              <FaTiktok className="text-primary-90 h-5 w-9" />
-            </button>
-            <button className="flex rounded-full bg-slate-50 h-9 w-9 border-none items-center cursor-pointer">
-              <FaInstagram className="text-primary-90 h-5 w-9" />
-            </button>
+
+            <Link to="https://youtube.com/@YAYASANALHAMBRA" target="_blank">
+              <button className="flex rounded-full bg-slate-50 h-9 w-9 border-none items-center cursor-pointer">
+                <FaYoutube className="text-primary-90 h-5 w-9" />
+              </button>
+            </Link>
+            <Link
+              to="https://www.tiktok.com/@wakafalhambra?is_from_webapp=1&sender_device=pc"
+              target="_blank"
+            >
+              <button className="flex rounded-full bg-slate-50 h-9 w-9  border-none items-center cursor-pointer">
+                <FaTiktok className="text-primary-90 h-5 w-9" />
+              </button>
+            </Link>
+            <Link
+              to="https://instagram.com/yayasanalhambra?igshid=MzRlODBiNWFlZA=="
+              target="_blank"
+            >
+              <button className="flex rounded-full bg-slate-50 h-9 w-9 border-none items-center cursor-pointer">
+                <FaInstagram className="text-primary-90 h-5 w-9" />
+              </button>
+            </Link>
           </div>
         </div>
       </div>
