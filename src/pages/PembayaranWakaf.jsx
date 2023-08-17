@@ -126,7 +126,7 @@ export default function PembayaranWakaf() {
               <div className="flex gap-2">
                 <a
                   target="_blank"
-                  href="https://wa.me/6282215357968?text=Hello,%20saya,%20ingin%20menanyakan%20tentang%20wakaf%20?"
+                  href="https://wa.me/6282215357968?text=Hello,%20saya%20ingin%20menanyakan%20tentang%20wakaf%20?"
                 >
                   <div className="h-6 w-6 text-white flex items-center justify-center rounded bg-whatsapp">
                     <FaWhatsapp size={20} />
