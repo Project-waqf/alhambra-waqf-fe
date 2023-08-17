@@ -14,7 +14,7 @@ const TermsAndCondition = ({ isModalOpen, handleCancel }) => {
       centered
       width={500}
     >
-      <div className="overflow-auto h-[25rem] mt-3 pr-3">
+      <div className="scrollBar h-[25rem] mt-3 pr-3">
         <div>
           <Typography className="text-sm leading-6 text-justify">{terms.content}</Typography>
           <ol className="pl-4 text-sm leading-6 text-justify">

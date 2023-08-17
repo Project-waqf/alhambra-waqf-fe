@@ -45,7 +45,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
             >
               <div className="w-[11rem] md:w-full">
                 <Typography
-                  className="font-normal text-xs cursor-pointer break-words multiline-ellipsis  capitalize"
+                  className="font-normal text-xs cursor-pointer break-words multiline-ellipsis md:h-9 capitalize"
                   type="md:semibold"
                   color="text01"
                   variant="body3"
