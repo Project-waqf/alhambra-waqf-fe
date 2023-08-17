@@ -79,12 +79,17 @@ const DetailWakaf = () => {
             <div className="w-auto md:w-[65%]">
               {!isMobile ? (
                 <div className="w-full pb-6">
-                  <ImageWithFallback
+                  <img
+                    src={wakafById?.picture}
+                    className="w-full object-cover h-[11rem] md:h-[21rem] object-center rounded-xl"
+                    alt="wakaf"
+                  />
+                  {/* <ImageWithFallback
                     src={wakafById?.picture}
                     fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
                     className="w-full object-cover h-[11rem] md:h-[21rem] object-center rounded-xl"
                     alt="wakaf"
-                  />
+                  /> */}
                 </div>
               ) : null}
 
@@ -277,7 +282,7 @@ const DetailWakaf = () => {
                 <div className="flex gap-x-4">
                   <img src={logoAlhambra} alt="logo-alhambra" className="h-12 w-12 " />
                   <div>
-                    <Typography color="text02" type="medium" variant="body3">
+                    <Typography color="text02" type="normal" variant="body3">
                       Penggalangan Wakaf Dimulai
                     </Typography>
                     <Typography color="text01" type="medium" variant="body2" className="pt-1">

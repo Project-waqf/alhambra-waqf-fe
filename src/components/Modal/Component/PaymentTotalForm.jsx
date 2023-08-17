@@ -16,6 +16,7 @@ export const PaymentTotalForm = ({
   onChangeMerchant,
   selectRef,
   tax,
+  selectedOption,
   wakadById,
 }) => {
   const optionsWithButton = [
@@ -81,7 +82,7 @@ export const PaymentTotalForm = ({
           </div>
         </div>
       </div>
-      <div className="scrollBar">
+      <div className="scrollBar h-[23rem]">
         <div className="mr-2">
           <div className="between md:pb-2">
             <Typography
@@ -182,6 +183,7 @@ export const PaymentTotalForm = ({
             placeholder="Pilih Metode Pembayaran"
             onChange={onChangeMerchant}
             ref={selectRef}
+            value={selectedOption}
           >
             {OptionMerchant.map((option) => (
               <Option

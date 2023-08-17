@@ -14,6 +14,7 @@ import "slick-carousel/slick/slick-theme.css";
 import { useMediaQuery } from "react-responsive";
 import "../components/Cards/Card.scss";
 import Skeleton from "../components/Skeleton";
+import { Helmet } from "react-helmet-async";
 
 const Kategori = () => {
   const isMobile = useMediaQuery({ query: "(max-width:768px)" });
@@ -114,6 +115,14 @@ const Kategori = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Program Wakaf</title>
+        <meta
+          name="description"
+          content="Kami memiliki beberapa kategori wakaf yang memambantu anda untuk menyalurkan wakaf anda"
+        />
+        <link rel="canonical" href="/kategori-wakaf" />
+      </Helmet>
       <section className="pt-4 md:pt-[3rem] md:pb-[5rem]">
         <div className="maxWidth px-4 md:px-[3.2rem]">
           {!isMobile ? (
