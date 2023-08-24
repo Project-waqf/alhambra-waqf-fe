@@ -30,8 +30,9 @@ body {
 
 .title-news {
   position: relative;
-  top: -3rem;
   background: rgba(165, 166, 172, 0.6);
-
   border-radius: 0px 0px 12px 12px;
+  @media(max-width: 768px){
+  border-radius: 0px 0px 4px 4px;
+  }
 }
