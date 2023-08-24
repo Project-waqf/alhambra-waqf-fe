@@ -24,9 +24,9 @@ const AssetWakaf = () => {
     setPageIndex(pageIndex);
   };
   return (
-    <section className="bg-whiteBg  pb-[5rem] h-full">
+    <section className="bg-whiteBg md:pt-12 pb-[5rem] h-full">
       <div className="container maxWidth">
-        <Typography color="primary-90" type="bold" variant="h3" className="text-lg">
+        <Typography color="primary-40" type="bold" variant="h3" className="text-lg">
           Aset Wakaf
         </Typography>
         <div className="pt-4 md:pt-6">

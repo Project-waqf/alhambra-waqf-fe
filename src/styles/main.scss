@@ -70,7 +70,7 @@ body {
 }
 // header
 .ant-dropdown-trigger {
-  @apply text-neutral-80;
+  @apply text-neutral-30;
 }
 .flexBetween {
   @apply flex;
@@ -97,3 +97,10 @@ body {
 
 // --------------- antd search -----------
 
+.ant-progress-line{
+  margin-bottom: 3px !important;
+}
+.ant-progress-outer{
+  display: block !important;
+  height: 0px !important;
+}

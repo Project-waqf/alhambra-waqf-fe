@@ -47,11 +47,11 @@ export const MitraWakaf = ({ className }) => {
       <section className="bg-whiteBg py-6 md:py-[6rem]">
         <div className={className}>
           <div className="sliderContainer">
-            <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
+            <Typography variant="h3" color="neutral-60" type="bold" className="text-xl leading-7">
               Mitra Wakaf Al Hambra
             </Typography>
 
-            <div ref={sliderRef} className="keen-slider sliderMitra mt-8 flex md:justify-center">
+            <div ref={sliderRef} className="keen-slider sliderMitra mt-12 flex md:justify-center">
               {mitraWakaf?.map((pro, i) => (
                 <a key={i} href={pro.link} target="_blank" rel="noopener noreferrer">
                   <div className="keen-slider__slide slide">

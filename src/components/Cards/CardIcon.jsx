@@ -8,8 +8,8 @@ const CardIcon = ({ icon, text, jumlah }) => {
           <img src={icon} alt="icon" className="h-[1.5rem] w-[1.5rem] md:h-auto md:w-auto" />
         </div>
         <div className="text-center align-bottom pt-3 md:pt-4">
-          <p className="text-[10px] leading-5 md:text-base text-primary-90">{jumlah}</p>
-          <p className="text-[10px] leading-5  md:text-base md:pt-2 text-text02">{text}</p>
+          <p className="text-[10px] leading-5 md:text-base text-primary-40">{jumlah}</p>
+          <p className="text-[10px] leading-5  md:text-base md:pt-2 text-neutral-50">{text}</p>
         </div>
       </div>
     </div>

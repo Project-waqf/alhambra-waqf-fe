@@ -14,8 +14,9 @@ const CardCategory = ({ icon, title, category, filterItem, isActive }) => {
       <div className="flex flex-col justify-between">
         <div className="items-center flex justify-center">
           <img
+            alt="icon-category"
             src={icon}
-            className="w-12 h-12 md:w-[3.5rem] md:h-[3.5rem] p-2 rounded-full bg-btnColor"
+            className="w-12 h-12 md:w-[3.5rem] md:h-[3.5rem] p-2 rounded-full bg-primary-40"
           />
         </div>
         <div className="pt-2 md:pt-5">
@@ -23,7 +24,7 @@ const CardCategory = ({ icon, title, category, filterItem, isActive }) => {
             className="text-xs leading-5 flex justify-center items-center text-center "
             variant="body2"
             type="medium"
-            color="text01"
+            color="neutral-60"
           >
             {title}
           </Typography>
