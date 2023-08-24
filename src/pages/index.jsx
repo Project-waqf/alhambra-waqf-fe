@@ -16,7 +16,7 @@ import CardIcon from "../components/Cards/CardIcon";
 import { MitraWakaf } from "../components/Carousel/MitraWakaf";
 import useSummary from "../api/summary";
 import format from "../helpers/formatRupiah";
-import hero from "../assets/hero-wakaf.png";
+import hero from "../assets/home2.png";
 import Skeleton from "../components/Skeleton/Skeleton";
 import data from "../data/categories";
 import { useMediaQuery } from "react-responsive";
@@ -47,7 +47,7 @@ const Home = () => {
               <Typography
                 variant="h2"
                 type="bold"
-                color="primary-90"
+                color="primary-40"
                 className="text-2xl leading-8 w-[80%]"
               >
                 Mari Berlomba Kebaikan dan Ayo Berwakaf
@@ -55,7 +55,7 @@ const Home = () => {
               <Typography
                 className="py-4 md:py-8 text-xs leading-5 w-[89%]"
                 variant="body3"
-                color="neutral-90"
+                color="neutral-40"
               >
                 Berbagi kepada sesama memberi jiwa rasa damai. Berbagi dengan tulus tanpa pamrih
                 memberikan perasaan suka cita. ayo berwakaf bersama kami
@@ -63,7 +63,7 @@ const Home = () => {
               <Link to={"/kategori-wakaf"}>
                 <Button
                   className="text-xs md:text-base font-normal"
-                  color="orange"
+                  color="primary"
                   label="Mulai Berwakaf"
                   size="medium"
                 />
@@ -73,7 +73,7 @@ const Home = () => {
               <img
                 src={hero}
                 alt="hero"
-                className="w-full md:h-[22rem] h-[14rem] rounded-xl object-cover md:object-center"
+                className="w-full md:h-[20.5rem] h-[13rem] rounded-xl object-cover md:object-center"
               />
             </div>
           </div>
@@ -104,20 +104,20 @@ const Home = () => {
               <div className="flex justify-center items-center pt-6">
                 {isMobile ? (
                   <Link to={"/kategori-wakaf"}>
-                    <Button label="Lihat Program Lainnya" color="orange" size="medium" />
+                    <Button label="Lihat Program Lainnya" color="primary" size="medium" />
                   </Link>
                 ) : null}
               </div>
             </div>
             <div className="md:pl-8">
               <div className="md:py-[4rem]">
-                <Typography color="btnColor" className="text-sm leading-5">
+                <Typography color="primary-40" className="text-sm leading-5">
                   Kategori
                 </Typography>
                 <Typography
                   className="pt-2 md:pt-9 text-2xl leading-[32px]"
                   variant="h2"
-                  color="primary-90"
+                  color="primary-40"
                   type="bold"
                 >
                   Beberapa Program Wakaf kami untuk anda
@@ -125,7 +125,7 @@ const Home = () => {
                 <Typography
                   className="py-5 text-xs leading-5 md:py-8 md:pt-10 "
                   variant="body3"
-                  color="neutral-90"
+                  color="neutral-40"
                 >
                   Kami memiliki beberapa kategori wakaf yang memambantu anda untuk menyalurkan wakaf
                   anda
@@ -134,7 +134,7 @@ const Home = () => {
                   <Link to={"/kategori-wakaf"}>
                     <Button
                       label="Lihat Program Lainnya"
-                      color="orange"
+                      color="primary"
                       size="medium"
                       className="text-base"
                     />
@@ -148,7 +148,7 @@ const Home = () => {
       <section className="bg-whiteBg py-6 md:py-[4rem]">
         <div className="container maxWidth">
           <div className="text-center pb-8">
-            <Typography variant="h3" color="navy" type="bold" className="text-xl leading-7">
+            <Typography variant="h3" color="neutral-60" type="bold" className="text-xl leading-7">
               Ayo Mulai Berwakaf
             </Typography>
           </div>
@@ -159,11 +159,11 @@ const Home = () => {
                   .map(() => (
                     <div className="cards flex md:flex-col flex-row">
                       <div>
-                        <Skeleton className="w-[6rem] h-[7rem] md:h-[12rem] md:w-full rounded-lg md:rounded-xl" />
+                        <Skeleton className="w-[8rem] h-[7rem] md:h-[12rem] md:w-full rounded-lg md:rounded-xl" />
                       </div>
                       <div className="ml-2 flex flex-col">
                         <Skeleton width={40} height={10} className="my-2" />
-                        <Skeleton width={isMobile ? 50 : 100} height={10} />
+                        <Skeleton width={isMobile ? 40 : 100} height={10} />
                         <Skeleton width={isMobile ? 180 : 290} height={10} className="my-3" />
                         <Skeleton width={isMobile ? 180 : 290} height={10} />
                         <Skeleton width={isMobile ? 180 : 290} height={10} className="my-3" />
@@ -192,12 +192,13 @@ const Home = () => {
           <div className="flex justify-center pt-4">
             <Link to={"/kategori-wakaf"} className="no-underline">
               <Typography
-                className="flex items-center text-center cursor-pointer text-xs"
-                color="btnColor"
+                className="flex items-center text-center cursor-pointer text-xs hover:text-primary-60"
+                color="primary-40"
                 variant="body1"
+                type="medium"
               >
                 Lihat Lainnya
-                <IoIosArrowRoundForward size={30} className="pl-1" />
+                <IoIosArrowRoundForward size={40} className="pl-1" />
               </Typography>
             </Link>
           </div>
@@ -207,7 +208,7 @@ const Home = () => {
           <div className="py-9 md:p-0">
             <Typography
               variant="h3"
-              color="navy"
+              color="neutral-60"
               type="bold"
               className="text-xl text-center leading-7 md:pb-9 pb-4"
             >
@@ -244,12 +245,13 @@ const Home = () => {
               <div className=" flex justify-center py-7">
                 <Link to={"/berita-wakaf"} className="no-underline">
                   <Typography
-                    className="flex items-center text-center cursor-pointer"
-                    color="btnColor"
+                    className="flex items-center text-center cursor-pointer hover:text-primary-60"
+                    color="primary-40"
                     variant="body1"
+                    type="medium"
                   >
                     Lihat Lainnya
-                    <IoIosArrowRoundForward size={30} className="pl-2" />
+                    <IoIosArrowRoundForward size={40} className="pl-1" />
                   </Typography>
                 </Link>
               </div>

@@ -33,7 +33,7 @@ const TermsAndCondition = ({ isModalOpen, handleCancel }) => {
         </div>
       </div>
       <div className="flex justify-center pt-4">
-        <Button label="Kembali" color="orange" size="medium" onClick={handleCancel} />
+        <Button label="Kembali" color="primary" size="medium" onClick={handleCancel} />
       </div>
     </Modal>
   );

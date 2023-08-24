@@ -7,6 +7,7 @@ import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { HiOutlineChevronDown } from "react-icons/hi";
 import { Drawer, Dropdown, message, Space } from "antd";
 import { useMediaQuery } from "react-responsive";
+import clsx from "clsx";
 
 const Header = () => {
   const isMobile = useMediaQuery({ query: "(max-width:768px)" });
@@ -14,15 +15,15 @@ const Header = () => {
 
   const navLinkStyle = ({ isActive }) => {
     return {
-      color: isActive ? "#F98D3E" : "#A5A6AC",
+      color: isActive ? "#224E9A" : "#a1a3a0",
     };
   };
   const items = [
     {
       key: "1",
       label: (
-        <NavLink to="/tentang-alhambra" className="no-underline">
-          <li>Tentang Kami</li>
+        <NavLink to="/tentang-alhambra" className="no-underline ">
+          <li className="text-neutral-40">Tentang Kami</li>
         </NavLink>
       ),
     },
@@ -30,7 +31,7 @@ const Header = () => {
       key: "2",
       label: (
         <NavLink to="/asset-wakaf" className="no-underline">
-          <li>Asset Wakaf</li>
+          <li className="text-neutral-40">Asset Wakaf</li>
         </NavLink>
       ),
     },
@@ -51,9 +52,9 @@ const Header = () => {
               </div>
               <div className="ml-3">
                 {open ? (
-                  <AiOutlineClose size={20} color="#F98D3E" onClick={() => setOpen(false)} />
+                  <AiOutlineClose size={20} color="#224e9a" onClick={() => setOpen(false)} />
                 ) : (
-                  <AiOutlineMenu color="#F98D3E" size={20} onClick={() => setOpen(true)} />
+                  <AiOutlineMenu color="#224e9a" size={20} onClick={() => setOpen(true)} />
                 )}
               </div>
             </div>
@@ -78,7 +79,7 @@ const Header = () => {
                 <li>Home</li>
               </NavLink>
               <NavLink to="/kategori-wakaf" style={navLinkStyle} className="no-underline">
-                <li>Kategori</li>{" "}
+                <li>Kategori</li>
               </NavLink>
               <NavLink to="/berita-wakaf" style={navLinkStyle} className="no-underline">
                 <li>Berita Wakaf</li>
@@ -120,7 +121,7 @@ const Header = () => {
                     items,
                     itemRef: "/",
                   }}
-                  className="z-50 mb-0!important"
+                  className={(clsx("z-50 mb-0!important"), navLinkStyle)}
                 >
                   <li
                     onClick={(e) => e.preventDefault()}
