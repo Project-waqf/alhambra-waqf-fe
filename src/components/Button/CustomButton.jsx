@@ -10,6 +10,8 @@ const Button = ({ className, id, label, onClick, onSubmit, color, size, disabled
         {
           "bg-btnColor border-none text-whiteBg hover:text-whiteBg hover:border-btnColor hover:bg-btnHover disabled:bg-disable ":
             color === "orange",
+          " bg-primary-40 outline-none border-none text-whiteBg hover:bg-primary-60 disabled:bg-primary-30":
+            color === "primary",
           "border border-btnColor outline-none bg-white text-btnColor": color === "orangeBorder",
           "border-none bg-white text-btnColor": color === "whiteOrange",
           "border-primary-100 bg-white text-primary-100": color === "primaryBorder",
