@@ -1,0 +1,16 @@
+{
+  "short_name": "Wakaf Al-Hambra",
+  "name": "Wakaf Al-Hambra ",
+  "icons": [
+    {
+      "src": "/logoAlhambra.png",
+      "sizes": "36x36",
+      "type": "image/png",
+      "density": "0.75"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#0f163f",
+  "background_color": "#ffffff"
+}
