@@ -1,8 +1,6 @@
 import Typography from "../../Typography/Typography";
 import React from "react";
 import { Progress, Select } from "antd";
-import { useWakafById } from "../../../api/wakafSingle";
-import { useParams } from "react-router-dom";
 import format from "../../../helpers/formatRupiah";
 import OptionMerchant from "../../../data/OptionMerchant";
 import "../Modal.scss";
@@ -35,6 +33,7 @@ export const PaymentTotalForm = ({
     {
       label: "Rp 500.000",
       value: 500000,
+      fav: "Favorit",
     },
     {
       label: "Rp 1.000.000",
@@ -62,20 +61,27 @@ export const PaymentTotalForm = ({
   return (
     <>
       <div className="flex flex-row pb-3">
-        <img
-          src={wakadById?.picture}
-          className="h-[5rem] w-[8rem] md:h-[6rem]  md:w-[10rem] object-cover rounded-xl"
-        />
+        <div className="min-w-[10rem] w-[10rem]">
+          <img
+            src={wakadById?.picture}
+            className="max-w-[100%] aspect-video object-fill rounded-xl"
+          />
+        </div>
         <div className=" ml-3 md:ml-5 flex flex-col">
-          <Typography color="neutral-90" variant="body3" className="text-[10px] leading-5">
-            Kategori <span className="text-btnColor capitalize">Wakaf {wakadById?.category}</span>
+          <Typography
+            color="neutral-40"
+            variant="body3"
+            type="medium"
+            className="text-[10px] leading-5"
+          >
+            Kategori <span className="text-primary-60 capitalize">Wakaf {wakadById?.category}</span>
           </Typography>
-          <div className="w-[8rem] md:w-[14rem]">
+          <div className="w-full">
             <Typography
               type="semibold"
-              variant="body1"
-              color="text01"
-              className="multiline-ellipsis capitalize pt-2 text-sm leading-6 break-words"
+              variant="body2"
+              color="neutral-60"
+              className="multiline-ellipsis capitalize pt-2 text-sm break-words"
             >
               {wakadById?.title}
             </Typography>
@@ -85,61 +91,59 @@ export const PaymentTotalForm = ({
       <div className="scrollBar h-[23rem]">
         <div className="mr-2">
           <div className="between md:pb-2">
-            <Typography
-              color="text03"
-              type="normal"
-              variant="body3"
-              className="text-[10px] leading-5"
-            >
+            <Typography color="neutral-40" type="normal" className="text-xs leading-5">
               Terkumpul
             </Typography>
-            <Typography
-              color="text03"
-              type="normal"
-              variant="body3"
-              className="text-[10px] leading-5"
-            >
+            <Typography color="neutral-40" type="normal" className="text-xs leading-5">
               Dana Dibutuhkan
             </Typography>
           </div>
           <div className="between">
-            <Typography color="primary-90" type="medium" variant="body2" className="text-sm">
+            <Typography color="primary-60" type="medium" variant="body2" className="text-sm">
               {format(valueWakaf)}
             </Typography>
-            <Typography color="text01" type="medium" variant="body2" className="text-sm">
+            <Typography color="neutral-60" type="medium" variant="body2" className="text-sm">
               {format(wakadById?.fund_target)}
             </Typography>
           </div>
           <Progress percent={resultPercent} strokeColor={"#3862A5"} showInfo={false} />
-          <Typography color="text03" className="flex justify-end text-[10px] leading-5">
+          <Typography color="neutral-40" className="flex justify-end text-xs leading-5">
             {wakadById?.due_date} Hari lagi
           </Typography>
         </div>
         <div className="pb-6 pt-2 mr-2">
-          <Typography variant="body1" color="text01" type="medium" className="pb-3 text-sm">
+          <Typography variant="body1" color="neutral-60" type="medium" className="pb-3 text-sm">
             Nominal Donasi
           </Typography>
-          <div className="md:container-input grid grid-cols-3 gap-3">
+          <div className="md:container-input grid grid-cols-3 gap-4">
             {optionsWithButton?.map((item, i) => (
-              <label
-                htmlFor={item.value}
-                key={item.value + i}
-                className={`btnRadio cursor-pointer sm:p-3 ${
-                  valueWakaf === item.value ? "active" : ""
-                } ${wakadById?.fund_target < item.value ? "disabled" : ""}`}
-              >
-                <input
-                  id={item.value}
-                  type="radio"
-                  name="wakafAmount"
-                  value={item.value}
-                  checked={valueWakaf === item.value}
-                  onChange={onChangeBtn}
-                  className="hidden inputLabel "
-                  disabled={wakadById?.fund_target < item.value}
-                />
-                {item.label}
-              </label>
+              <div className="relative">
+                <label
+                  htmlFor={item.value}
+                  key={item.value + i}
+                  className={`btnRadio cursor-pointer sm:p-3 ${
+                    valueWakaf === item.value ? "active" : ""
+                  } ${wakadById?.fund_target < item.value ? "disabled" : ""}`}
+                >
+                  <input
+                    id={item.value}
+                    type="radio"
+                    name="wakafAmount"
+                    value={item.value}
+                    checked={valueWakaf === item.value}
+                    onChange={onChangeBtn}
+                    className="hidden inputLabel"
+                    disabled={wakadById?.fund_target < item.value}
+                  />
+
+                  {item.label}
+                </label>
+                {item.fav === "Favorit" ? (
+                  <div className="bg-primary-50 text-[10px] text-whiteBg absolute top-6 rounded px-1">
+                    {item.fav}
+                  </div>
+                ) : null}
+              </div>
             ))}
           </div>
         </div>
@@ -148,7 +152,7 @@ export const PaymentTotalForm = ({
             ref={inputRef}
             onChange={onChangeValueWakaf}
             value={format(valueWakaf)}
-            placeholder="Rp."
+            placeholder="Atau tulis nominal yang anda inginkan"
             className="input-text w-full"
             id="input-pembayaran"
             type="text"
@@ -174,11 +178,11 @@ export const PaymentTotalForm = ({
           ) : null}
         </div>
         <div className="pt-3 mr-2">
-          <Typography variant="body1" color="text01" type="medium" className="pb-1 text-sm">
+          <Typography variant="body1" color="neutral-60" type="medium" className="pb-1 text-sm">
             Pilih Metode Pembayaran
           </Typography>
           <Select
-            className="w-full flex items-center font-inter text-text03 text-sm "
+            className="w-full flex items-center font-inter text-neutral-40 text-sm "
             size="large"
             placeholder="Pilih Metode Pembayaran"
             onChange={onChangeMerchant}
@@ -193,7 +197,7 @@ export const PaymentTotalForm = ({
                 className="overflow-y-auto font-inter"
               >
                 <div className="flex items-center font-inter">
-                  <div className="bg-white flex justify-center h-[2.5rem] w-[2.5rem] mr-3">
+                  <div className="bg-white text-neutral-60 flex justify-center h-[2.5rem] w-[2.5rem] mr-3">
                     <img
                       src={option.imageUrl}
                       alt={option.label}
@@ -210,27 +214,27 @@ export const PaymentTotalForm = ({
               Rincian Pembayaran
             </Typography>
             <div className="flex justify-between pt-3">
-              <Typography variant="btnS" color="text01" type="normal" className="text-sm">
-                Biaya Wakaf
+              <Typography variant="btnS" color="neutral-60" type="normal" className="text-sm">
+                Biaya Layanan
               </Typography>
-              <Typography variant="btnS" color="text01" type="normal" className="text-sm">
-                {format(valueWakaf)}
+              <Typography variant="btnS" color="neutral-60" type="normal" className="text-sm">
+                {format(tax)}
               </Typography>
             </div>
             <div className="flex justify-between py-3">
-              <Typography variant="btnS" color="text01" type="normal" className="text-sm">
-                Biaya Penanganan
+              <Typography variant="btnS" color="neutral-60" type="normal" className="text-sm">
+                Nominal Wakaf
               </Typography>
-              <Typography variant="btnS" color="text01" type="normal" className="text-sm">
-                {format(tax)}
+              <Typography variant="btnS" color="neutral-60" type="normal" className="text-sm">
+                {format(valueWakaf)}
               </Typography>
             </div>
             <div className="lineDivider" />
             <div className="flex justify-between py-3">
-              <Typography variant="body1" color="text01" type="medium" className="text-sm">
+              <Typography variant="body1" type="medium" className="text-sm text-black">
                 Total Pembayaran
               </Typography>
-              <Typography variant="body1" color="text01" type="medium" className="text-sm">
+              <Typography variant="body1" type="medium" className="text-sm text-black">
                 {format(valueWakaf + tax)}
               </Typography>
             </div>

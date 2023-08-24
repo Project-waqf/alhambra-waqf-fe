@@ -8,6 +8,7 @@ import useNewsSingle from "../../api/news";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import Skeleton from "../Skeleton";
 
 export const CarouselBerita = () => {
   const { newsSingle, newsLoading } = useNewsSingle();
@@ -27,27 +28,31 @@ export const CarouselBerita = () => {
   return (
     <>
       <Slider {...settings} className="relative md:w-full">
-        {newsSingle?.slice(0, 5)?.map((item, i) => {
-          return (
-            <div className="sliderBerita" key={i}>
-              <img
-                src={item?.picture}
-                alt={"wakaf-photo" + i}
-                className="object-cover h-full w-full rounded-xl"
-              />
-              <div className="title-news backdrop-blur-sm">
-                <Typography
-                  color="white"
-                  variant="h5"
-                  type="normal"
-                  className="p-4 capitalize multilineEllipsis"
-                >
-                  {item?.title}
-                </Typography>
+        {newsLoading ? (
+          <Skeleton width="70rem" height="25rem" className="max-w-[100%] aspect-[16/7]" />
+        ) : (
+          newsSingle?.slice(0, 5)?.map((item, i) => {
+            return (
+              <div className="sliderBerita" key={i}>
+                <img
+                  src={item?.picture}
+                  alt={"wakaf-photo" + i}
+                  className="object-cover object-top max-w-[100%] aspect-[16/7] rounded md:rounded-xl"
+                />
+                <div className="title-news md:top-[-3rem] top-[-2.5rem] backdrop-blur-sm">
+                  <Typography
+                    color="white"
+                    variant="h5"
+                    type="normal"
+                    className="md:p-4 p-3 capitalize multilineEllipsis text-xs"
+                  >
+                    {item?.title}
+                  </Typography>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })
+        )}
       </Slider>
     </>
   );

@@ -64,10 +64,9 @@ const DetailWakaf = () => {
     <>
       {isMobile ? (
         <div className="w-full py-6 md:p-0 bg-whiteBg">
-          <ImageWithFallback
+          <img
             src={wakafById?.picture}
-            fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
-            className="w-full h-[11rem] object-cover object-center"
+            className="max-w-[100%] aspect-[16/9] object-cover object-center"
             alt="wakaf"
           />
         </div>
@@ -78,10 +77,10 @@ const DetailWakaf = () => {
           <section className="md:flex md:justify-between gap-[3rem] md:relative md:top-[-15rem]">
             <div className="w-auto md:w-[65%]">
               {!isMobile ? (
-                <div className="w-full pb-6">
+                <div className="pb-6">
                   <img
                     src={wakafById?.picture}
-                    className="w-full object-cover h-[11rem] md:h-[21rem] object-center rounded-xl"
+                    className="max-w-[100%] md:aspect-video rounded-xl"
                     alt="wakaf"
                   />
                   {/* <ImageWithFallback
@@ -102,20 +101,20 @@ const DetailWakaf = () => {
                   className="shadowCards mb-6"
                 >
                   <Typography
-                    color="text03"
+                    color="neutral-40"
                     variant="body3"
                     type="normal"
                     className="text-[10px] leading-4"
                   >
                     Kategori&nbsp;
-                    <span className="text-[10px] leading-4 md:text-sm text-btnColor font-semibold capitalize">
+                    <span className="text-[10px] leading-4 md:text-sm text-primary-40 font-semibold capitalize">
                       {wakafById?.category}
                     </span>
                   </Typography>
                   <div className="py-6">
                     <div className="flex justify-between">
                       <Typography
-                        color="text03"
+                        color="neutral-40"
                         type="normal"
                         variant="btnXS"
                         className="text-[10px] leading-4"
@@ -124,7 +123,7 @@ const DetailWakaf = () => {
                       </Typography>
 
                       <Typography
-                        color="text03"
+                        color="neutral-40"
                         type="normal"
                         variant="btnXS"
                         className="text-[10px] leading-4"
@@ -132,9 +131,9 @@ const DetailWakaf = () => {
                         Dana Dibutuhkan
                       </Typography>
                     </div>
-                    <div className="flex justify-between md:pt-2">
+                    <div className="flex justify-between pt-2 ">
                       <Typography
-                        color="primary-90"
+                        color="primary-40"
                         type="semibold"
                         variant="body1"
                         className="text-xs leading-5"
@@ -143,7 +142,7 @@ const DetailWakaf = () => {
                       </Typography>
 
                       <Typography
-                        color="primary-90"
+                        color="neutral-60"
                         type="semibold"
                         variant="body1"
                         className="text-xs leading-5"
@@ -154,7 +153,7 @@ const DetailWakaf = () => {
                     <Progress percent={resultPercent} strokeColor={"#3862A5"} showInfo={false} />
                     <div className="flex justify-end md:pt-2">
                       <Typography
-                        color="text03"
+                        color="neutral-40"
                         type="normal"
                         variant="btnXS"
                         className="text-[10px] leading-4"
@@ -163,10 +162,9 @@ const DetailWakaf = () => {
                       </Typography>
                     </div>
                   </div>
-
                   <div className="flex justify-center">
                     <Button
-                      color="orange"
+                      color="primary"
                       label="Wakaf Sekarang"
                       className="px-20 py-3"
                       onClick={() => setShowModal(true)}
@@ -192,7 +190,7 @@ const DetailWakaf = () => {
                 <Typography
                   className="leading-snug cursor-pointer pb-4 capitalize break-words"
                   type="semibold"
-                  color="navy"
+                  color="neutral-60"
                   variant="body1"
                 >
                   {wakafById?.title}
@@ -200,7 +198,7 @@ const DetailWakaf = () => {
 
                 <Typography
                   variant="body2"
-                  color="text02"
+                  color="neutral-50"
                   type="normal"
                   className="text-justify break-words"
                 >
@@ -209,7 +207,7 @@ const DetailWakaf = () => {
               </CardSimples>
             </div>
             <div className=" md:w-[35%]">
-              {isMobile ? null : (
+              {!isMobile ? (
                 <CardSimples
                   bg="white"
                   height="auto"
@@ -217,39 +215,39 @@ const DetailWakaf = () => {
                   br="12px"
                   className="shadowCards"
                 >
-                  <Typography color="text03" variant="body3" type="normal">
+                  <Typography color="neutral-40" variant="body3" type="normal">
                     Kategori&nbsp;
-                    <span className="text-sm text-btnColor font-semibold capitalize">
+                    <span className="text-sm text-primary-40 font-semibold capitalize">
                       {wakafById?.category}
                     </span>
                   </Typography>
                   <div className="flex justify-between pt-6">
-                    <Typography color="text03" type="normal" variant="btnXS">
+                    <Typography color="neutral-40" type="normal" variant="btnXS">
                       Terkumpul
                     </Typography>
 
-                    <Typography color="text03" type="normal" variant="btnXS">
+                    <Typography color="neutral-40" type="normal" variant="btnXS">
                       Dana Dibutuhkan
                     </Typography>
                   </div>
                   <div className="flex justify-between pt-2">
-                    <Typography color="primary-90" type="semibold" variant="body1">
+                    <Typography color="primary-40" type="semibold" variant="body1">
                       {format(wakafById?.collected)}
                     </Typography>
 
-                    <Typography color="primary-90" type="semibold" variant="body1">
+                    <Typography color="neutral-60" type="semibold" variant="body1">
                       {format(wakafById?.fund_target)}
                     </Typography>
                   </div>
                   <Progress percent={resultPercent} strokeColor={"#3862A5"} showInfo={false} />
                   <div className="flex justify-end pt-2">
-                    <Typography color="text03" type="normal" variant="btnXS">
+                    <Typography color="neutral-40" type="normal" variant="btnXS">
                       {wakafById?.due_date} Hari lagi
                     </Typography>
                   </div>
                   <div className="flex justify-center pt-6">
                     <Button
-                      color="orange"
+                      color="primary"
                       size="medium"
                       label="Wakaf Sekarang"
                       onClick={() => setShowModal(true)}
@@ -270,7 +268,7 @@ const DetailWakaf = () => {
                     </button>
                   </div>
                 </CardSimples>
-              )}
+              ) : null}
 
               <CardSimples
                 bg="white"
@@ -282,10 +280,10 @@ const DetailWakaf = () => {
                 <div className="flex gap-x-4">
                   <img src={logoAlhambra} alt="logo-alhambra" className="h-12 w-12 " />
                   <div>
-                    <Typography color="text02" type="normal" variant="body3">
+                    <Typography color="neutral-40" type="normal" variant="body3">
                       Penggalangan Wakaf Dimulai
                     </Typography>
-                    <Typography color="text01" type="medium" variant="body2" className="pt-1">
+                    <Typography color="neutral-60" type="medium" variant="body2" className="pt-1">
                       {wakafById?.created_at}
                     </Typography>
                   </div>
@@ -299,7 +297,7 @@ const DetailWakaf = () => {
                 br="12px"
                 className="mt-6 shadowCards"
               >
-                <Typography color="text01" variant="body1" type="medium">
+                <Typography color="neutral-60" variant="body1" type="medium">
                   Doa Wakif
                 </Typography>
                 <div className=" overflow-auto h-[15rem]">
@@ -312,23 +310,23 @@ const DetailWakaf = () => {
                             <div className="overflow-hidden">
                               <div className="flex items-center">
                                 <Typography
-                                  color="text01"
+                                  color="neutral-60"
                                   type="normal"
                                   variant="text"
                                   className="capitalize"
                                 >
                                   {item?.name}
                                 </Typography>
-                                <Typography color="text03" variant="text" className="ml-2">
+                                <Typography color="neutral-40" variant="text" className="ml-2">
                                   {item?.created_at}
                                 </Typography>
                               </div>
 
-                              <Typography color="primary-90" variant="text">
+                              <Typography color="primary-40" variant="text" type="normal">
                                 {format(item?.fund)}
                               </Typography>
 
-                              <Typography color="text02" variant="text" className="">
+                              <Typography color="neutral-50" variant="text" className="">
                                 {item?.doa}
                               </Typography>
                             </div>
@@ -339,13 +337,11 @@ const DetailWakaf = () => {
                     })
                   ) : (
                     <div className="flex justify-center pt-7">
-                      <Typography color="text03" variant="body3">
+                      <Typography color="neutral-30" variant="body3">
                         Belum Ada Komentar
                       </Typography>
                     </div>
                   )}
-
-                  {/* <hr className="my-3 border-t-0 bg-neutral-60 opacity-50 dark:opacity-50" /> */}
                 </div>
               </CardSimples>
             </div>
@@ -353,7 +349,7 @@ const DetailWakaf = () => {
           <section className="py-6 relative md:top-[-9rem]">
             <div className="flex items-center justify-between pb-4">
               <Typography
-                color="text01"
+                color="neutral-60"
                 variant="body1"
                 type="medium"
                 className="text-base leading-6"
@@ -363,7 +359,7 @@ const DetailWakaf = () => {
               <Link to={"/kategori-wakaf"} className="no-underline decoration-inherit">
                 <Typography
                   className="cursor-pointer text-sm leading-5"
-                  color="btnColor"
+                  color="primary-40"
                   variant="body3"
                 >
                   Lihat Lainnya

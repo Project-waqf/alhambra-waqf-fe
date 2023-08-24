@@ -6,7 +6,7 @@ import data from "../data/categories";
 import useWakafPagination from "../api/wakafPagination";
 import { Pagination } from "antd";
 import Slider from "react-slick";
-import chevronLeft from "../assets/svg/chevronLeft.svg";
+import { MdOutlineNavigateNext } from "react-icons/md";
 import { Empty } from "antd";
 import "../styles/category.scss";
 import "slick-carousel/slick/slick.css";
@@ -52,10 +52,10 @@ const Kategori = () => {
     const { onClick } = props;
     return (
       <div
-        className="slickArrow absolute bottom-[4.3rem] md:bottom-[6.5rem] z-10 md:left-[-1rem] left-[-8px]"
+        className="slickArrow rotate-180  absolute bottom-[4.3rem] md:bottom-[6.5rem] z-10 md:left-[-1rem] left-[-8px]"
         onClick={onClick}
       >
-        <img src={chevronLeft} alt="arrow_left" className="h-3 w-3" />
+        <MdOutlineNavigateNext size={25} className="text-primary-40" />
       </div>
     );
   }
@@ -63,10 +63,10 @@ const Kategori = () => {
     const { onClick } = props;
     return (
       <div
-        className="slickArrow rotate-180  absolute right-[-12px] bottom-[4.3rem] md:bottom-[6.5rem]"
+        className="slickArrow  absolute right-[-12px] bottom-[4.3rem] md:bottom-[6.5rem]"
         onClick={onClick}
       >
-        <img src={chevronLeft} alt="arrow_right" className="h-3 w-3" />
+        <MdOutlineNavigateNext size={25} className="text-primary-40" />
       </div>
     );
   }
@@ -127,7 +127,7 @@ const Kategori = () => {
         <div className="maxWidth px-4 md:px-[3.2rem]">
           {!isMobile ? (
             <div className="md:flex justify-center pb-7">
-              <Typography className="md:leading-[55px]" type="bold" variant="h3" color="navy">
+              <Typography className="md:leading-[55px]" type="bold" variant="h3" color="neutral-60">
                 Pilihan Kategori Wakaf
               </Typography>
             </div>
@@ -151,7 +151,7 @@ const Kategori = () => {
       <section className="bg-whiteBg py-6 md:pt-12 md:pb-[6rem] h-full">
         <div className="maxWidth container">
           <div className="md:flex pb-7">
-            <Typography variant="h5" type="bold" color="text01" className="capitalize text-lg">
+            <Typography variant="h4" type="bold" color="neutral-60" className="capitalize text-lg">
               Program Wakaf {selectTitle}
             </Typography>
           </div>

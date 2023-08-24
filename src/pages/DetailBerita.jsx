@@ -18,23 +18,28 @@ export default function DetailBerita() {
   return (
     <section className="md:pt-[3rem] pb-[5rem] bg-whiteBg h-full">
       <div className="container maxWidth ">
-        <div className="w-full">
+        <div className="">
           <img
             src={newsById?.picture}
-            alt="berita"
-            className="w-full h-36 md:h-[25rem] object-cover rounded-[5px]"
+            alt="news-img"
+            className="object-cover max-w-full aspect-video object-center rounded-xl"
           />
         </div>
 
         <article className="pt-5">
-          <Typography variant="h3" type="medium" color="text01" className="capitalize text-base">
+          <Typography
+            variant="h3"
+            type="medium"
+            color="neutral-60"
+            className="capitalize text-base"
+          >
             {newsById?.title}
           </Typography>
           <div className="py-4">
             <Typography
               type="normal"
               variant="body3"
-              color="neutral-80"
+              color="neutral-40"
               className="text-[10px] leading-4"
             >
               {newsById?.created_at}
@@ -43,7 +48,7 @@ export default function DetailBerita() {
           <div className="text-justify">
             <Typography
               variant="body2"
-              color="text02"
+              color="neutral-50"
               type="normal"
               className="text-xs leading-5 break-words"
             >
@@ -51,8 +56,8 @@ export default function DetailBerita() {
             </Typography>
           </div>
         </article>
-        <section className="pt-6 md:pt-20 ">
-          <Typography type="medium" variant="h4" color="text01" className="text-base leading-6">
+        <section className="pt-6 md:mt-20 ">
+          <Typography type="medium" variant="h4" color="neutral-60" className="text-base leading-6">
             Berita Lainnya
           </Typography>
           <div className="pt-6 grid md:grid-cols-2 md:gap-14 gap-6">

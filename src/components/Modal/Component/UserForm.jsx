@@ -42,7 +42,7 @@ export const UserForm = ({
         )}
 
         <Checkbox onChange={onChangeCheckbox} checked={isChecked} className="md:pt-2">
-          <Typography color="text03" variant="body3" className="text-[10px] leading-4">
+          <Typography color="neutral-40" variant="body3" className="text-[10px] leading-4">
             Sembunyikan nama saya (Hamba Allah)
           </Typography>
         </Checkbox>
@@ -87,13 +87,13 @@ export const UserForm = ({
           checked={isCheckboxChecked}
           className="items-center"
         >
-          <Typography color="text03" variant="body3" className="text-[10px] leading-4sss">
+          <Typography color="neutral-40" variant="body3" className="text-[10px] leading-4sss">
             Saya menyetujui syarat dan ketentuan yang berlaku
           </Typography>
         </Checkbox>
 
         <span className="cursor-pointer" onClick={() => setShowTermsAndCons(true)}>
-          <HiOutlineExternalLink color="#f98d3e" />
+          <HiOutlineExternalLink color="#224e9a" />
         </span>
       </div>
     </div>

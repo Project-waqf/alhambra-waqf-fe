@@ -34,11 +34,11 @@ const Search = () => {
                 alt={`program-${item.category}`}
                 fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
                 src={item.picture}
-                className="md:h-[4.5rem] md:w-[8rem] h-[3rem] w-[5rem] object-cover rounded-lg md:rounded-xl "
+                className="aspect-video max-w-[100%] object-center object-cover rounded-lg md:rounded-xl "
               />
             </div>
-            <div className="w-[300px] bg-pink ml-2">
-              <span hidden={false} className="ellipsis break-words capitalize">
+            <div className="w-[300px] ml-2">
+              <span hidden={false} className="ellipsis break-words capitalize text-neutral-60">
                 {item.title}
               </span>
             </div>

@@ -35,13 +35,15 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   const [varTax, setVarTax] = useState(0);
   const [adsPayment, setAdsPayment] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
+  const [labelMerchant, setLabelMerchant] = useState("");
+  const [imgMerchant, setImgMerchant] = useState("");
   const [showTermsAndCons, setShowTermsAndCons] = useState(false);
   const selectRef = useRef(null);
   const maxLength = 80;
   const isLessThanValue = valueWakaf < 1 || NaN;
   // const doaMoreThanValue = count > maxLength;
   const isMoreThanValue = wakadById?.fund_target < valueWakaf;
-  console.log(isCheckboxChecked);
+
   useEffect(() => {
     if (inputRef.current) {
       inputRef.current.value = format(valueWakaf);
@@ -78,6 +80,8 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
     const selectedMerchant = OptionMerchant.find((item) => item.id === value);
     setVarTax(selectedMerchant.tax);
     setMerchant(selectedMerchant.valueMerchant);
+    setLabelMerchant(selectedMerchant.label);
+    setImgMerchant(selectedMerchant.imageUrl);
   };
 
   const handleTextareaChange = (e) => {
@@ -157,7 +161,13 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
       countCharacter={count}
       setShowTermsAndCons={setShowTermsAndCons}
     />,
-    <PaymentDetailForm valueWakaf={totalPayment} wakafById={wakadById} name={fullName} />,
+    <PaymentDetailForm
+      valueWakaf={totalPayment}
+      wakafById={wakadById}
+      name={fullName}
+      labelMerchant={labelMerchant}
+      imgMerchant={imgMerchant}
+    />,
   ]);
 
   const handleCheckOut = useCallback(
@@ -240,7 +250,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
             )}
             <button
               type="submit"
-              className="button-payment flex justify-center items-center  w-full"
+              className="button-payment flex justify-center items-center w-full"
               disabled={isLastStep ? loading : isLessThanValue || isMoreThanValue}
             >
               {loading ? isLastStep ? <Spinner /> : null : null}

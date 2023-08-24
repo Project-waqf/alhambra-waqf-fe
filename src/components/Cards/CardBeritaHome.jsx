@@ -26,26 +26,24 @@ const CardBeritaHome = ({ title, body, picture, id_news }) => {
             <ImageWithFallback
               fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
               src={picture}
-              className="object-cover rounded md:rounded-xl"
+              className="object-fill object-center rounded-lg md:rounded-xl md:aspect-[10/6] aspect-[12/8.5] max-w-[100%]"
               alt="Foto Wakaf"
-              width={isMobile ? 86 : 191}
-              height={isMobile ? 102 : 125}
             />
           </div>
 
           <div className="ml-3 flex flex-col justify-between">
-            <Typography
-              color="text01"
-              type="md:medium"
-              variant="body2"
-              className="text-xs leading-5 capitalize multiline-ellipsis break-words"
-            >
-              {title}
-            </Typography>
-            <div className="py-3 w-[13rem] md:w-[19rem] overflow-hidden">
+            <div className="w-[13rem] md:w-[19rem] overflow-hidden">
               <Typography
-                className="leading-snug multiline-ellipsis text-[10px] break-words"
-                color="neutral-90"
+                color="neutral-60"
+                type="md:medium"
+                variant="body2"
+                className="text-xs leading-5 capitalize multiline-ellipsis break-words"
+              >
+                {title}
+              </Typography>
+              <Typography
+                className="pt-3 leading-snug multiline-ellipsis text-[10px] break-words"
+                color="neutral-30"
                 type="normal"
                 variant="body3"
               >
@@ -55,7 +53,7 @@ const CardBeritaHome = ({ title, body, picture, id_news }) => {
             <div className="flex items-endpt-1">
               <Typography
                 className="text-[10px] leading-4 cursor-pointer items-center flex"
-                color="btnColor"
+                color="primary-40"
                 variant="body3"
               >
                 Baca Selengkapnya
