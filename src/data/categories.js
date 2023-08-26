@@ -1,4 +1,4 @@
-import education from "../assets/education.png";
+import education from "../assets/svg/Graduation.svg";
 import health from "../assets/health.png";
 import build from "../assets/svg/build.svg";
 import marketStall from "../assets/svg/MarketStall.svg";
@@ -6,6 +6,7 @@ import quran from "../assets/svg/Quran.svg";
 import saveEarth from "../assets/svg/saveEarth.svg";
 import lingkungan from "../assets/svg/Lingkungan.svg";
 import shopping from "../assets/svg/ShoppingCalculation.svg";
+
 
 const categories = [
   {
