@@ -19,7 +19,7 @@ const CardBeritaHome = ({ title, body, picture, id_news }) => {
       <Link
         to={`/berita-wakaf/${slug}`}
         preventScrollReset={true}
-        className="no-underline decoration-transparent"
+        className="no-underline decoration-transparent text-neutral-30"
       >
         <div className="flex flex-row w-auto box-border">
           <div className=" flex justify-center">
@@ -35,22 +35,17 @@ const CardBeritaHome = ({ title, body, picture, id_news }) => {
             <div className="w-[13rem] md:w-[19rem] overflow-hidden">
               <Typography
                 color="neutral-60"
-                type="md:medium"
+                type="medium"
                 variant="body2"
                 className="text-xs leading-5 capitalize multiline-ellipsis break-words"
               >
                 {title}
               </Typography>
-              <Typography
-                className="pt-3 leading-snug multiline-ellipsis text-[10px] break-words"
-                color="neutral-30"
-                type="normal"
-                variant="body3"
-              >
+              <span className="text-[10px] md:text-sm break-words text-neutral-40 multiline-ellipsis py-1 h-8 md:h-14  md:pt-4 multiline-ellipsis">
                 {outputText}
-              </Typography>
+              </span>
             </div>
-            <div className="flex items-endpt-1">
+            <div className="flex items-end pt-1">
               <Typography
                 className="text-[10px] leading-4 cursor-pointer items-center flex"
                 color="primary-40"

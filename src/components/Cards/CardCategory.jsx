@@ -11,17 +11,13 @@ const CardCategory = ({ icon, title, category, filterItem, isActive }) => {
       }
       onClick={() => filterItem(category)}
     >
-      <div className="flex flex-col justify-between">
-        <div className="items-center flex justify-center">
-          <img
-            alt="icon-category"
-            src={icon}
-            className="w-12 h-12 md:w-[3.5rem] md:h-[3.5rem] p-2 rounded-full bg-primary-40"
-          />
+      <div className="flex flex-col justify-between items-center">
+        <div className="items-center flex justify-center rounded-full w-12 h-12 p-2 md:w-[5rem] md:h-[5rem] bg-primary-40">
+          <img alt="icon-category" src={icon} className="h-7 w-7 md:h-12 md:w-12" />
         </div>
-        <div className="pt-2 md:pt-5">
+        <div className="pt-2 md:mt-5 ">
           <Typography
-            className="text-xs leading-5 flex justify-center items-center text-center "
+            className="text-xs leading-5 flex justify-center items-center text-center h-12"
             variant="body2"
             type="medium"
             color="neutral-60"

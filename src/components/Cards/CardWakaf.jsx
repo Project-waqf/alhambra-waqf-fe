@@ -27,13 +27,13 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
               src={img}
               fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
               alt="Foto Wakaf"
-              className=" max-w-[100%] md:aspect-[9/6] aspect-[12/8.5] object-fill object-center rounded-lg md:rounded-xl"
+              className=" max-w-[100%] sm:aspect-auto md:aspect-[9/6] aspect-[12/8.5] object-fill object-center rounded-lg md:rounded-xl"
             />
           </div>
-          <div className="w-full flex flex-col justify-between">
+          <div className="w-full flex flex-col justify-between ">
             <div>
               <Typography
-                className="md:py-3 pb-1 capitalize text-xs leading-5"
+                className="md:py-3 pb-2 capitalize text-[10px] leading-3"
                 color="primary-40"
                 type="medium"
               >
@@ -46,7 +46,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
               >
                 <div className="w-[11rem] md:w-full">
                   <Typography
-                    className="text-xs cursor-pointer break-words multiline-ellipsis md:h-10 capitalize"
+                    className="text-xs cursor-pointer break-words multiline-ellipsis-one md:h-10 capitalize"
                     type="medium"
                     color="neutral-60"
                     variant="body3"
@@ -59,7 +59,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
             <div className="md:py-3 pt-2">
               <div className="flex justify-between">
                 <Typography
-                  className="text-[10px] leading-4"
+                  className="text-[10px] leading-3"
                   color="primary-40"
                   type="medium"
                   variant="body3"
@@ -67,7 +67,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
                   {format(collected, { withDashPostfix: false })}
                 </Typography>
                 <Typography
-                  className="text-[10px] leading-4"
+                  className="text-[10px] leading-3"
                   color="neutral-60"
                   type="normal"
                   variant="body3"
@@ -83,7 +83,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
               />
               <div className="flex justify-between">
                 <Typography
-                  className="text-[10px] leading-4"
+                  className="text-[10px] leading-3"
                   color="neutral-40"
                   type="normal"
                   variant="btnXS"
@@ -91,7 +91,7 @@ const CardWakaf = ({ img, category, collected, fundTarget, title, due_date, id_w
                   Terkumpul
                 </Typography>
                 <Typography
-                  className="text-[10px] leading-4"
+                  className="text-[10px] leading-3"
                   color="neutral-40"
                   type="normal"
                   variant="btnXS"

@@ -18,19 +18,19 @@ const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
   }, [body]);
 
   return (
-    <div className="flex">
+    <div className="grid grid-cols-2 md:flex">
       <div className="md:w-[40%]">
         <ImageWithFallback
           src={picture}
-          className="object-cover max-w-[100%] rounded-lg md:rounded-xl aspect-video object-center"
+          className="object-cover max-w-[100%] rounded-lg md:rounded-xl aspect-video  object-center"
           alt="Foto-berita"
           fallbackSrc="https://watchdiana.fail/blog/wp-content/themes/koji/assets/images/default-fallback-image.png"
         />
       </div>
-      <div className="ml-3 md:pl-9 md:w-[60%] flex flex-col justify-between">
+      <div className="ml-2 md:pl-9 md:w-[60%] flex flex-col justify-between">
         <div>
           <Link to={`/berita-wakaf/${slug}`} className="no-underline decoration-transparent">
-            <p className="pb-1 capitalize md:text-base text-xs text-neutral-60 leading-5">
+            <p className="pb-1 capitalize md:text-base text-xs font-medium text-neutral-60 multiline-ellipsis h-8 md:h-auto ">
               {title}
             </p>
           </Link>
@@ -39,15 +39,9 @@ const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {
               {created_at}
             </Typography>
           ) : null}
-          <div className="w-[13rem] md:w-auto overflow-hidden">
-            <Typography
-              className="leading-snug pt-1 md:pt-4 multiline-ellipsis-three text-[10px] break-words"
-              variant="body3"
-              color="neutral-40"
-            >
-              {outputText}
-            </Typography>
-          </div>
+          <span className="text-[10px] md:text-justify md:text-sm break-words text-neutral-40 multiline-ellipsis md:multiline-ellipsis-three pt-1 md:pt-4 ">
+            {outputText}
+          </span>
         </div>
         <div className={`flex ${isMobile ? "justify-start" : "justify-end"}`}>
           <Link to={`/berita-wakaf/${slug}`} className="no-underline decoration-transparent">
