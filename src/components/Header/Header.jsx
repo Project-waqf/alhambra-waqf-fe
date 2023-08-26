@@ -30,7 +30,7 @@ const Header = () => {
     {
       key: "2",
       label: (
-        <NavLink to="/asset-wakaf" className="no-underline">
+        <NavLink to="/aset-wakaf" className="no-underline">
           <li className="text-neutral-40">Asset Wakaf</li>
         </NavLink>
       ),
@@ -87,7 +87,7 @@ const Header = () => {
               <NavLink to="/pembayaran-wakaf" style={navLinkStyle} className="no-underline">
                 <li>Pembayaran Wakaf</li>
               </NavLink>
-              <NavLink to="/asset-wakaf" style={navLinkStyle} className="no-underline">
+              <NavLink to="/aset-wakaf" style={navLinkStyle} className="no-underline">
                 <li>Asset Wakaf</li>
               </NavLink>
               <NavLink to="/tentang-alhambra" style={navLinkStyle} className="no-underline">
