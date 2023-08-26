@@ -32,7 +32,11 @@ const Footer = () => {
               Kompleks BTN Panakukang Indah E2/14, Kelurahan Pandang, Kecamatan Panakkukang, Kota
               Makassar, Provinsi Sulawesi Selatan 90231
             </Typography>
-            <Typography variant="body3" color="white" className="text-[10px] leading-5">
+            <Typography
+              variant="body3"
+              color="white"
+              className="text-[10px] leading-5 no-underline"
+            >
               +628114443999
             </Typography>
           </div>

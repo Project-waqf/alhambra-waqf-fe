@@ -41,7 +41,7 @@ const CardBeritaHome = ({ title, body, picture, id_news }) => {
               >
                 {title}
               </Typography>
-              <span className="text-[10px] md:text-sm break-words text-neutral-40 multiline-ellipsis py-1 h-8 md:h-14  md:pt-4 multiline-ellipsis">
+              <span className="text-[10px] md:text-sm break-words text-neutral-40 multiline-ellipsis py-1 max-h-7 md:h-14  md:pt-4 multiline-ellipsis">
                 {outputText}
               </span>
             </div>

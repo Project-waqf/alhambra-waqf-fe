@@ -134,7 +134,7 @@ const Kategori = () => {
           ) : null}
           <Slider {...settings}>
             {data?.map((item, i) => (
-              <div className="px-3" key={i}>
+              <div className="mx-[13px]" key={i}>
                 <CardCategory
                   id={item.id}
                   title={item.title}
