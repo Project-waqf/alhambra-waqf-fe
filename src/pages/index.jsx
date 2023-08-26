@@ -48,12 +48,12 @@ const Home = () => {
                 variant="h2"
                 type="bold"
                 color="primary-40"
-                className="text-2xl leading-8 w-[80%]"
+                className="text-2xl leading-8 md:w-[80%]"
               >
                 Mari Berlomba Kebaikan dan Ayo Berwakaf
               </Typography>
               <Typography
-                className="py-4 md:py-8 text-xs leading-5 w-[89%]"
+                className="py-4 md:py-8 text-xs leading-5 md:w-[89%] w-full"
                 variant="body3"
                 color="neutral-40"
               >

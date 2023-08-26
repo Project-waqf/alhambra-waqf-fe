@@ -98,9 +98,13 @@ body {
 // --------------- antd search -----------
 
 .ant-progress-line{
-  margin-bottom: 3px !important;
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
 }
 .ant-progress-outer{
   display: block !important;
   height: 0px !important;
+}
+.ant-progress{
+  background-color: #3e6282;
 }

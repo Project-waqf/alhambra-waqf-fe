@@ -195,15 +195,7 @@ const DetailWakaf = () => {
                 >
                   {wakafById?.title}
                 </Typography>
-
-                <Typography
-                  variant="body2"
-                  color="neutral-50"
-                  type="normal"
-                  className="text-justify break-words"
-                >
-                  {outputTextBody}
-                </Typography>
+                <span className="outputTextBody">{outputTextBody}</span>
               </CardSimples>
             </div>
             <div className=" md:w-[35%]">

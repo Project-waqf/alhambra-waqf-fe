@@ -30,7 +30,7 @@ const BeritaWakaf = () => {
         <div className="md:pt-[3rem] md:pb-6">
           <CarouselBerita />
         </div>
-        <div className="space-y-9">
+        <div className="space-y-9 md:mt-11 ">
           {beritaLoading
             ? Array(3)
                 .fill(0)

@@ -28,7 +28,7 @@ const index = () => {
               <Route path="/berita-wakaf/:slug" element={<DetailBerita />} />
               <Route path="/kategori-wakaf" element={<Kategori />} />
               <Route path="/kategori-wakaf/:slug" element={<DetailWakaf />} />
-              <Route path="/asset-wakaf" element={<AssetWakaf />} />
+              <Route path="/aset-wakaf" element={<AssetWakaf />} />
             </Routes>
           </Suspense>
         </Layout>

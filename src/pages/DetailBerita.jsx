@@ -5,6 +5,7 @@ import useNewsSingleById from "../api/beritaSingleById";
 import useNewsSingle from "../api/news";
 import { useParams } from "react-router-dom";
 import parser from "html-react-parser";
+import "../styles/detailWakaf.scss";
 
 export default function DetailBerita() {
   let { slug } = useParams();
@@ -45,16 +46,7 @@ export default function DetailBerita() {
               {newsById?.created_at}
             </Typography>
           </div>
-          <div className="text-justify">
-            <Typography
-              variant="body2"
-              color="neutral-50"
-              type="normal"
-              className="text-xs leading-5 break-words"
-            >
-              {outputText}
-            </Typography>
-          </div>
+          <span className="outputTextBody"> {outputText}</span>
         </article>
         <section className="pt-6 md:mt-20 ">
           <Typography type="medium" variant="h4" color="neutral-60" className="text-base leading-6">

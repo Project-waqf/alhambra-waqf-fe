@@ -63,7 +63,7 @@ const Kategori = () => {
     const { onClick } = props;
     return (
       <div
-        className="slickArrow  absolute right-[-12px] bottom-[4.3rem] md:bottom-[6.5rem]"
+        className="slickArrow absolute right-[-2px] bottom-[4.3rem] md:bottom-[6.5rem]"
         onClick={onClick}
       >
         <MdOutlineNavigateNext size={25} className="text-primary-40" />
