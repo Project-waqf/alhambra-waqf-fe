@@ -4,7 +4,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-.multilineEllipsis {
+
+.multiline-ellipsis-one {
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 1;
@@ -20,10 +21,12 @@ body {
   max-height: 100vh;
   object-position: center;
   border: none;
+
   @media (max-width: 768px) {
     height: 14rem;
   }
 }
+
 .slick-list {
   width: auto;
 }
@@ -32,7 +35,31 @@ body {
   position: relative;
   background: rgba(165, 166, 172, 0.6);
   border-radius: 0px 0px 12px 12px;
-  @media(max-width: 768px){
-  border-radius: 0px 0px 4px 4px;
+
+  @media (max-width: 768px) {
+    border-radius: 0px 0px 4px 4px;
+  }
+}
+
+.slick-dots {
+  bottom: -10px !important;
+  @media (max-width: 768px) {
+    bottom: 32px !important;
+  }
+}
+
+.slick-dots li button:before {
+  color: #d6d7de !important;
+  font-size: 10px !important;
+  @media (max-width: 768px) {
+    font-size: 8px !important;
+  }
+}
+
+li.slick-active > button::before {
+  color: #224e9a !important;
+  font-size: 10px !important;
+  @media (max-width: 768px) {
+    font-size: 8px !important;
   }
 }
