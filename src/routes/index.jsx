@@ -4,6 +4,7 @@ import Layout from "../components/Layout/Layout";
 import { QueryParamProvider } from "use-query-params";
 import { ReactRouter6Adapter } from "use-query-params/adapters/react-router-6";
 import ScrollToTop from "../helpers/onChangeRoutes.js";
+import { NotFound } from "../pages/NotFound";
 
 const Home = lazy(() => import("../pages/index"));
 const Kategori = lazy(() => import("../pages/Kategori"));
@@ -29,6 +30,7 @@ const index = () => {
               <Route path="/kategori-wakaf" element={<Kategori />} />
               <Route path="/kategori-wakaf/:slug" element={<DetailWakaf />} />
               <Route path="/aset-wakaf" element={<AssetWakaf />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </Layout>

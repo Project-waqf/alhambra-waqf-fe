@@ -74,6 +74,9 @@ const Footer = () => {
             </Link>
           </div>
         </div>
+        <Typography variant="btnXS" type="normal" color="primary-20">
+          Copyright ©2023 · Wakaf Al-Hambra · All Right Reserved
+        </Typography>
       </div>
     </footer>
   );

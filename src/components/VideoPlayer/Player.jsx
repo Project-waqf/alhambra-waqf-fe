@@ -7,7 +7,7 @@ const Player = () => {
       <div className="videoThumbnail">
         <iframe
           className="w-full h-[11rem] md:h-[25rem] rounded-lg md:rounded-2xl"
-          src="https://www.youtube.com/embed/Vxsd-LRsCZw"
+          src="https://www.youtube.com/embed/Vxsd-LRsCZ"
           title="YouTube video player"
           frameBorder="0"
           border="0"
