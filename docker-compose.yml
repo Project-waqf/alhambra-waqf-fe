@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  wakaf-fe:
+    image: faturfawkes/alhambra-fe:1.0.9
+    container_name: wakaf-fe
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_REACT_APP_BASE_URL: 
+      REACT_APP_CLIENT_KEY: 
+      VITE_REACT_APP_SNAP: 
+    networks:
+      - wakaf-net
+
+networks:
+  wakaf-net:
+    external: true
