@@ -44,4 +44,4 @@ jobs:
             docker rm wakaf-fe
             docker rmi $(docker images -q faturfawkes/alhambra-wakaf-fe)
             cd wakaf-fe-web
-            docker-compose up -d
+            docker compose up -d
