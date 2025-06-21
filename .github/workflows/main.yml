@@ -43,4 +43,5 @@ jobs:
             docker stop wakaf-fe
             docker rm wakaf-fe
             docker rmi $(docker images -q faturfawkes/alhambra-wakaf-fe)
-            docker-compose -f fe-user-compose.yml up -d
+            cd wakaf-fe-web
+            docker-compose up -d
