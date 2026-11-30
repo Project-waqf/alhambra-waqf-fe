@@ -4,7 +4,7 @@ import CardBeritaWakaf from "../components/Cards/CardBeritaWakaf";
 import useNewsPagination from "../api/newsPagination";
 import { Pagination } from "antd";
 import Skeleton from "../components/Skeleton";
-import ReactResponsive from "react-responsive";
+import * as ReactResponsive from "react-responsive";
 const { useMediaQuery } = ReactResponsive;
 
 const BeritaWakaf = () => {

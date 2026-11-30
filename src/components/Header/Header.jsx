@@ -6,7 +6,7 @@ import { NavLink } from "react-router-dom";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { HiOutlineChevronDown } from "react-icons/hi";
 import { Drawer, Dropdown, message, Space } from "antd";
-import ReactResponsive from "react-responsive";
+import * as ReactResponsive from "react-responsive";
 const { useMediaQuery } = ReactResponsive;
 import clsx from "clsx";
 

@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import Typography from "../Typography/Typography";
 import ImageWithFallback from "../ImageWithFallback";
 import parser from "html-react-parser";
-import ReactResponsive from "react-responsive";
+import * as ReactResponsive from "react-responsive";
 const { useMediaQuery } = ReactResponsive;
 import slugify from "slugify";
 

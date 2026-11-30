@@ -13,7 +13,7 @@ import Button from "../components/Button";
 import "../styles/detailWakaf.scss";
 import format from "../helpers/formatRupiah";
 import ModalPayment from "../components/Modal";
-import ReactResponsive from "react-responsive";
+import * as ReactResponsive from "react-responsive";
 const { useMediaQuery } = ReactResponsive;
 import { Link } from "react-router-dom";
 import parser from "html-react-parser";

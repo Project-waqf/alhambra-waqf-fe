@@ -19,7 +19,7 @@ import format from "../helpers/formatRupiah";
 import hero from "../assets/home2.png";
 import Skeleton from "../components/Skeleton/Skeleton";
 import data from "../data/categories";
-import ReactResponsive from "react-responsive";
+import * as ReactResponsive from "react-responsive";
 const { useMediaQuery } = ReactResponsive;
 import "../components/Cards/Card.scss";
 

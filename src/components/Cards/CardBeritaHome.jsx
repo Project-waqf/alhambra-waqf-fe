@@ -3,7 +3,7 @@ import Typography from "../Typography/Typography";
 import parser from "html-react-parser";
 import ImageWithFallback from "../ImageWithFallback";
 import { Link } from "react-router-dom";
-import ReactResponsive from "react-responsive";
+import * as ReactResponsive from "react-responsive";
 const { useMediaQuery } = ReactResponsive;
 import slugify from "slugify";
 
