@@ -1,10 +1,10 @@
 import useSWR from "swr";
 import axios from "axios";
-
+import { HOST } from "../strings/index";
 
 export const useBeritaSingleById = (slug) => {
   const { data, mutate, error } = useSWR(
-    slug ? `https://wakafalhambra.xyz/news/` + slug : null,
+    slug ? `${HOST}/news/` + slug : null,
     (key) => axios.get(key).then((res) => res.data),
   );
 
