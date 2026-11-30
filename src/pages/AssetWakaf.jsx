@@ -4,7 +4,8 @@ import Typography from "../components/Typography/Typography";
 import useAsset from "../api/asset";
 import { Pagination } from "antd";
 import Skeleton from "../components/Skeleton";
-import { useMediaQuery } from "react-responsive";
+import ReactResponsive from "react-responsive";
+const { useMediaQuery } = ReactResponsive;
 import "../components/Cards/Card.scss";
 
 const AssetWakaf = () => {

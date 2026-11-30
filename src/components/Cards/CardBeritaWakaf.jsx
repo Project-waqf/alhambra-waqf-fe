@@ -4,7 +4,8 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import Typography from "../Typography/Typography";
 import ImageWithFallback from "../ImageWithFallback";
 import parser from "html-react-parser";
-import { useMediaQuery } from "react-responsive";
+import ReactResponsive from "react-responsive";
+const { useMediaQuery } = ReactResponsive;
 import slugify from "slugify";
 
 const CardBeritaWakaf = ({ title, body, picture, created_at, id_news }) => {

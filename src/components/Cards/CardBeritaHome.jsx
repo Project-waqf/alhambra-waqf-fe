@@ -3,7 +3,8 @@ import Typography from "../Typography/Typography";
 import parser from "html-react-parser";
 import ImageWithFallback from "../ImageWithFallback";
 import { Link } from "react-router-dom";
-import { useMediaQuery } from "react-responsive";
+import ReactResponsive from "react-responsive";
+const { useMediaQuery } = ReactResponsive;
 import slugify from "slugify";
 
 const CardBeritaHome = ({ title, body, picture, id_news }) => {

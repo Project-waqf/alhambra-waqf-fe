@@ -4,7 +4,8 @@ import useSearch from "../../api/search";
 import { useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
 import slugify from "slugify";
-import { useMediaQuery } from "react-responsive";
+import ReactResponsive from "react-responsive";
+const { useMediaQuery } = ReactResponsive;
 import "./Search.scss";
 import ImageWithFallback from "../ImageWithFallback/ImageWithFallback";
 
