@@ -51,8 +51,8 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   }, [valueWakaf]);
 
   useEffect(() => {
-    if (varTax === 0.007) {
-      const fee = valueWakaf * 0.007;
+    if (varTax === 0.02) {
+      const fee = valueWakaf * 0.02;
       setPayment({ merchant: merchant, tax: parseInt(fee) });
       setAdsPayment(fee);
     } else {
