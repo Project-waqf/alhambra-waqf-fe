@@ -33,6 +33,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   const [payment, setPayment] = useState({ merchant: "", tax: 0 });
   const [merchant, setMerchant] = useState("");
   const [varTax, setVarTax] = useState(0);
+  const [isPercentageTax, setIsPercentageTax] = useState(false);
   const [adsPayment, setAdsPayment] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
   const [labelMerchant, setLabelMerchant] = useState("");
@@ -51,15 +52,18 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
   }, [valueWakaf]);
 
   useEffect(() => {
-    if (varTax === 0.02) {
-      const fee = valueWakaf * 0.02;
+    // Tax persentase (Gopay, QRIS, dll) dihitung dari nilai wakaf; tax flat
+    // (VA) dipakai apa adanya. Ini cuma estimasi untuk ditampilkan ke user,
+    // nilai final yang sebenarnya ditagihkan tetap dihitung ulang di backend.
+    if (isPercentageTax) {
+      const fee = valueWakaf * varTax;
       setPayment({ merchant: merchant, tax: parseInt(fee) });
       setAdsPayment(fee);
     } else {
       setAdsPayment(varTax);
       setPayment({ merchant: merchant, tax: parseInt(varTax) });
     }
-  }, [varTax, merchant, adsPayment, valueWakaf]);
+  }, [varTax, isPercentageTax, merchant, adsPayment, valueWakaf]);
   const onChangeBtn = ({ target: { value } }) => {
     setValueWakaf(value);
   };
@@ -90,6 +94,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
     setSelectedOption(value);
     const selectedMerchant = OptionMerchant.find((item) => item.id === value);
     setVarTax(selectedMerchant.tax);
+    setIsPercentageTax(!!selectedMerchant.isPercentage);
     setMerchant(selectedMerchant.valueMerchant);
     setLabelMerchant(selectedMerchant.label);
     setImgMerchant(selectedMerchant.imageUrl);
