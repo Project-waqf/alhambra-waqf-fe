@@ -24,7 +24,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
 
   const [error, setError] = useState(false);
   const [loading, setLoading] = useState(false);
-  const { data: wakadById } = useWakafById(slug);
+  const { data: wakadById, mutate: mutateWakaf } = useWakafById(slug);
   const inputRef = useRef(null);
   const [isChecked, setIsChecked] = useState(false);
   const [isCheckboxChecked, setIsCheckboxChecked] = useState(true);
@@ -70,6 +70,17 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
     setEmail("");
     setValueWakaf(0);
     setSelectedOption(null);
+    goTo(0);
+  };
+
+  // Dipanggil setelah Snap memberi status akhir (sukses/pending). Menutup
+  // modal, mengembalikan form ke step awal, dan refresh data wakaf (nominal
+  // terkumpul) di halaman detail supaya perubahan langsung terlihat tanpa
+  // perlu reload manual.
+  const closeAfterPayment = () => {
+    reset();
+    handleCancel();
+    mutateWakaf();
   };
   const isOptionSelected = () => {
     return selectedOption !== null;
@@ -133,7 +144,7 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
     };
   }, []);
 
-  const { currentIndex, step, isFirstStep, back, next, isLastStep, isSecStep } = useMuliStepForm([
+  const { currentIndex, step, isFirstStep, back, next, goTo, isLastStep, isSecStep } = useMuliStepForm([
     <PaymentTotalForm
       onChangeBtn={onChangeBtn}
       valueWakaf={newValueWakaf}
@@ -202,20 +213,24 @@ export const ModalPayment = ({ isModalOpen, handleCancel }) => {
             onSuccess: function (result) {
               console.log("success");
               console.log(result);
+              message.success("Pembayaran berhasil, terima kasih atas wakafnya!");
+              closeAfterPayment();
             },
             onPending: function (result) {
               console.log("pending");
               console.log(result);
+              message.info("Pembayaran kamu sedang diproses, selesaikan pembayaran sesuai instruksi.");
+              closeAfterPayment();
             },
             onError: function (result) {
               console.log("error");
               console.log(result);
+              message.error("Pembayaran gagal, silakan coba lagi.");
             },
             onClose: function () {
               console.log("customer closed the popup without finishing the payment");
             },
           });
-          reset();
         })
         .catch((err) => {
           console.log(err.response);
